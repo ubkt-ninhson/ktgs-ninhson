@@ -1,0 +1,50 @@
+# Nghiệp vụ KTGS - UBKT Đảng ủy xã Ninh Sơn
+
+Cổng tra cứu văn bản, biểu mẫu, hướng dẫn nghiệp vụ kiểm tra, giám sát, kỷ luật đảng và hỏi - đáp. Trang tĩnh HTML/CSS/JavaScript, không cần cài đặt hay build. UBKT cập nhật Google Sheet và Google Drive, trang tự lấy dữ liệu mới.
+
+## Chạy thử trên máy
+
+Mở `index.html` bằng Chrome hoặc Edge. Khi chưa điền link, trang dùng dữ liệu mẫu và có dòng cảnh báo.
+
+| Tệp | Công dụng |
+|---|---|
+| `config.js` | **Tệp duy nhất cần sửa**: 3 link, số ngày gắn nhãn mới, thông tin liên hệ |
+| `HUONG_DAN_VAN_HANH.md` | Tài liệu bàn giao cho cán bộ UBKT |
+| `mau-csv/` | 2 tệp CSV mẫu để nhập vào Google Sheet |
+| `index.html`, `css/style.css` | Nội dung và giao diện |
+| `assets/logo.png` | Logo UBKT. Muốn đổi, thay bằng tệp PNG vuông khác cùng tên |
+| `js/utils.js` | Đọc CSV, ngày tháng, chuẩn hóa link Drive |
+| `js/app.js` | Tải dữ liệu, lọc, hiển thị |
+| `js/mock-data.js` | Dữ liệu mẫu khi chưa cấu hình hoặc mất mạng |
+
+## Triển khai trong 3 bước
+
+1. **Xuất CSV** từ 2 tab `van_ban_bieu_mau` và `hoi_dap_faq` (Tệp > Chia sẻ > Công bố lên web > CSV).
+2. **Nối Google Form** vào Sheet quản lý nội bộ của UBKT, có cột `answer`, `is_public_faq`; chỉ câu đã duyệt được chuyển sang Sheet công khai.
+3. **Thay 3 link** trong `config.js` rồi đưa lên GitHub Pages hoặc Vercel, không cần build:
+
+| Biến | Giá trị |
+|---|---|
+| `CSV_VAN_BAN_URL` | Link CSV của tab `van_ban_bieu_mau` |
+| `CSV_FAQ_URL` | Link CSV của tab `hoi_dap_faq` |
+| `GOOGLE_FORM_URL` | Link Google Form gửi câu hỏi |
+
+Cách làm chi tiết từng bước, danh sách kiểm tra và xử lý sự cố: [HUONG_DAN_VAN_HANH.md](HUONG_DAN_VAN_HANH.md).
+
+## Cấu trúc dữ liệu
+
+- `van_ban_bieu_mau`: `id, doc_number, issued_date, title, category, status, file_type, file_size, drive_url, replaces_doc, updated_at`
+  - `category`: `kiem_tra | giam_sat | ky_luat | bieu_mau | huong_dan`
+  - `status`: `new | active | amended | expired`
+- `hoi_dap_faq`: `ticket_code, created_at, unit_name, category, question, status, answer, is_public_faq`
+  - `status`: `pending | processing | answered`
+- Ngày: `YYYY-MM-DD`. Bắt buộc có cột `title`, `category`; `question`, `is_public_faq`.
+
+## Cách trang xử lý lỗi
+
+- Tải CSV lỗi (mạng, CORS, link sai, thiếu cột bắt buộc): dùng bản dữ liệu thật lưu gần nhất trên máy người dùng; chưa có bản lưu thì dùng dữ liệu mẫu. Cả hai trường hợp đều ghi rõ lý do ở đầu trang và có nút **Thử lại**.
+- Link tệp: chỉ nhận `http/https`; link Google Drive phải có mã tệp hợp lệ, sai thì hiện "Link tệp chưa đúng" thay cho nút tải; link ngoài Google Drive phải xác nhận mới mở. Trình duyệt không cho trang biết tệp Drive đã mở quyền xem hay chưa, nên người đăng phải tự mở thử.
+
+## An toàn nội dung
+
+Đây là kho tra cứu mở. Không đăng văn bản mật, tài liệu ghi "nghiêm cấm phát tán", hồ sơ vụ việc, đơn thư, dữ liệu cá nhân. `is_public_faq` chỉ điều khiển hiển thị, không bảo mật: dòng `FALSE` vẫn đọc được trong CSV, vì vậy không công bố Sheet quản lý nội bộ.

@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Nghiệp vụ KTGS - UBKT Đảng ủy xã Ninh Sơn</title>
+<meta name="description" content="Tra cứu văn bản, biểu mẫu, hướng dẫn nghiệp vụ kiểm tra, giám sát, kỷ luật đảng và hỏi - đáp dành cho các tổ chức đảng trực thuộc Đảng ủy xã Ninh Sơn.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#b91c1c">
+<meta name="format-detection" content="telephone=no">
+<link rel="icon" href="assets/logo.png" type="image/png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body data-view="trang-chu">
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-home" viewBox="0 0 24 24"><path d="m3 11 9-8 9 8M5 9.5V21h5v-6h4v6h5V9.5"/></symbol>
+  <symbol id="i-doc" viewBox="0 0 24 24"><path d="M5 3h9l5 5v13H5zM14 3v5h5M8.5 13h7M8.5 17h7"/></symbol>
+  <symbol id="i-chat" viewBox="0 0 24 24"><path d="M12 4c5 0 9 3.2 9 7.500S17 19 12 19c-1.200 0-2.300-.2-3.300-.5L4 20l1.300-3.700C3.900 15 3 13.400 3 11.500 3 7.200 7 4 12 4z"/></symbol>
+  <symbol id="i-help" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.300 9.300a2.800 2.800 0 1 1 3.900 2.600c-.8.4-1.200.9-1.200 1.900M12 17v.1"/></symbol>
+  <symbol id="i-bell" viewBox="0 0 24 24"><path d="M6 10a6 6 0 0 1 12 0c0 5 2 6 2 7H4c0-1 2-2 2-7M10 20.500h4"/></symbol>
+  <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m16 16 5 5"/></symbol>
+  <symbol id="i-down" viewBox="0 0 24 24"><path d="M12 4v11M7.500 11l4.500 4.500 4.500-4.500M4 17v3h16v-3"/></symbol>
+  <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+</svg>
+<a class="skip" href="#kho">Đến kho văn bản</a>
+
+<header>
+  <div class="strip"><div class="wrap"><img src="assets/logo.png" alt="" width="18" height="18">Đảng Cộng sản Việt Nam • Đảng ủy xã Ninh Sơn</div></div>
+  <div class="mast"><div class="wrap">
+    <img src="assets/logo.png" alt="" width="68" height="68">
+    <div>
+      <p class="over">Cổng thông tin nghiệp vụ kiểm tra, giám sát</p>
+      <h1>UBKT Đảng ủy xã Ninh Sơn</h1>
+      <p class="sub">Hệ thống tra cứu tài liệu, biểu mẫu và giải đáp nghiệp vụ KTGS</p>
+    </div>
+  </div></div>
+</header>
+<nav aria-label="Menu chính"><div class="wrap">
+  <a href="#trang-chu"><svg><use href="#i-home"/></svg><span>Trang chủ</span></a>
+  <a href="#kho"><svg><use href="#i-doc"/></svg><span class="full">Kho Văn bản &amp; Biểu mẫu</span><span class="short">Văn bản</span></a>
+  <a href="#hoi-dap"><svg><use href="#i-chat"/></svg><span class="full">Hỏi đáp - Kiến nghị</span><span class="short">Hỏi đáp</span></a>
+  <a href="#huong-dan"><svg><use href="#i-help"/></svg><span class="full">Hướng dẫn nghiệp vụ</span><span class="short">Hướng dẫn</span></a>
+  <a href="#thong-bao"><svg><use href="#i-bell"/></svg><span class="full">Thông báo mới</span><span class="short">Mới</span><b id="new-count" hidden></b></a>
+  <p class="fresh"><span id="fresh"></span><button id="reload" type="button">Làm mới</button></p>
+</div></nav>
+
+<main class="wrap">
+  <div id="notice" role="status"></div>
+
+  <form id="search" class="panel search" role="search">
+    <div class="search-row">
+      <div class="q"><svg><use href="#i-search"/></svg><label class="sr" for="q">Từ khóa</label>
+        <input id="q" type="search" placeholder="Tìm kiếm số hiệu, trích yếu, từ khóa văn bản, biểu mẫu…" autocomplete="off" enterkeyhint="search"></div>
+      <label class="sel" for="f-field">Lĩnh vực<select id="f-field"><option value="">Tất cả</option></select></label>
+      <label class="sel" for="f-status">Trạng thái<select id="f-status"><option value="">Tất cả</option></select></label>
+      <label class="sel" for="f-year">Năm ban hành<select id="f-year"><option value="">Tất cả</option></select></label>
+      <button class="btn navy" type="submit"><svg><use href="#i-search"/></svg>Tìm kiếm</button>
+    </div>
+    <div class="chips" id="chips" role="group" aria-label="Nghiệp vụ nhanh"></div>
+  </form>
+
+  <div class="cols">
+    <section class="panel" id="v-kho" aria-labelledby="kho-h">
+      <h2 id="kho-h">Kho văn bản &amp; biểu mẫu nghiệp vụ</h2>
+      <div class="tabs" id="tabs" role="group" aria-label="Loại tài liệu"></div>
+      <div class="summary" id="summary" aria-live="polite"></div>
+      <div class="frame">
+        <table class="docs">
+          <thead><tr><th>Số hiệu</th><th>Trích yếu / Nội dung</th><th>Lĩnh vực</th><th>Ngày ban hành</th><th>Trạng thái</th><th>Tải về</th></tr></thead>
+          <tbody id="docs"><tr><td colspan="6" class="empty">Đang tải danh sách văn bản…</td></tr></tbody>
+        </table>
+      </div>
+      <button class="btn line more" id="more" type="button" hidden></button>
+    </section>
+
+    <aside class="panel side" aria-labelledby="side-h">
+      <h2 id="side-h">Hỏi đáp &amp; vướng mắc nghiệp vụ</h2>
+      <button class="btn navy ask" type="button" data-ask><svg><use href="#i-plus"/></svg>Gửi câu hỏi / Vướng mắc mới</button>
+      <p class="ask-note">Giải đáp khó khăn cho các chi bộ</p>
+      <h3>Câu hỏi thường gặp</h3>
+      <div id="faq-side"><p class="empty">Đang tải câu hỏi…</p></div>
+      <a class="all" href="#hoi-dap">Xem tất cả câu hỏi &amp; giải đáp (FAQ) →</a>
+    </aside>
+  </div>
+
+  <section class="panel" id="v-faq" aria-labelledby="faq-h">
+    <div class="faq-head">
+      <div><h2 id="faq-h">Hỏi đáp &amp; vướng mắc nghiệp vụ</h2>
+        <p>UBKT trả lời và chọn những nội dung có ích chung để đăng tại đây.</p></div>
+      <button class="btn navy ask" type="button" data-ask><svg><use href="#i-plus"/></svg>Gửi câu hỏi / Vướng mắc mới</button>
+    </div>
+    <div class="faq-bar">
+      <div class="q"><svg><use href="#i-search"/></svg><label class="sr" for="faq-q">Tìm câu hỏi</label>
+        <input id="faq-q" type="search" placeholder="Tìm trong câu hỏi và nội dung giải đáp…" autocomplete="off"></div>
+      <label class="sel" for="faq-field">Lĩnh vực<select id="faq-field"><option value="">Tất cả</option></select></label>
+    </div>
+    <p class="summary" id="faq-count" aria-live="polite"></p>
+    <div id="faq"></div>
+  </section>
+
+  <section class="panel" id="v-guide" aria-labelledby="guide-h">
+    <h2 id="guide-h">Hướng dẫn nghiệp vụ</h2>
+    <div class="guide-grid">
+      <div>
+        <h3>Văn bản hướng dẫn mới nhất</h3>
+        <ul class="guides" id="guides"></ul>
+        <a class="all" href="#kho" data-cat="huong_dan">Xem tất cả văn bản hướng dẫn →</a>
+      </div>
+      <div>
+        <h3>Cách dùng cổng tra cứu</h3>
+        <dl>
+          <dt>Tìm văn bản</dt>
+          <dd>Nhập một phần số hiệu hoặc vài từ trong trích yếu, có dấu hoặc không dấu. Chọn thêm lĩnh vực, trạng thái, năm để thu hẹp.</dd>
+          <dt>Kiểm tra hiệu lực trước khi dùng</dt>
+          <dd>Xem cột Trạng thái và dòng “Được thay thế bởi” dưới trích yếu. Bấm vào số hiệu để mở văn bản thay thế.</dd>
+          <dt>Tải tệp khi mở từ Zalo</dt>
+          <dd>Nếu bấm “Tải file” không có phản hồi, bấm “Xem” hoặc mở menu của Zalo, chọn mở bằng trình duyệt rồi tải lại.</dd>
+          <dt>Không mở được tệp</dt>
+          <dd>Google Drive báo cần quyền truy cập nghĩa là tệp chưa mở chia sẻ. Đơn vị báo UBKT kèm số hiệu văn bản.</dd>
+        </dl>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer><div class="wrap">
+  <p class="secret"><b>Không đưa văn bản mật lên cổng này.</b> Đây là kho tra cứu mở. Không đăng, không gửi tài liệu có dấu mật, tài liệu ghi “nghiêm cấm phát tán”, hồ sơ vụ việc, đơn thư, thông tin người tố cáo và dữ liệu cá nhân.</p>
+  <p class="org">Ủy ban Kiểm tra Đảng ủy xã Ninh Sơn • Tỉnh Khánh Hòa</p>
+  <p>Hệ thống liên kết và cập nhật tự động từ Google Sheet &amp; Google Drive</p>
+  <p>Nội dung phục vụ tra cứu. Khi áp dụng, đối chiếu với văn bản gốc do cơ quan có thẩm quyền ban hành.</p>
+  <p id="contact"></p>
+</div></footer>
+
+<dialog id="ask-dialog" aria-labelledby="ask-h">
+  <h2 id="ask-h">Trước khi gửi câu hỏi</h2>
+  <ul>
+    <li>Mỗi phiếu hỏi một vấn đề, nêu rõ đơn vị, lĩnh vực và quy định đang vướng.</li>
+    <li>Mô tả tình huống chung. Không ghi họ tên, thông tin cá nhân của đảng viên liên quan.</li>
+    <li>Không gửi nội dung mật hoặc đính kèm hồ sơ vụ việc.</li>
+    <li>Biểu mẫu này không tiếp nhận đơn tố cáo, khiếu nại. Đơn thư gửi trực tiếp đến cơ quan có thẩm quyền theo quy định.</li>
+  </ul>
+  <p id="ask-missing" class="warn" hidden>Chưa cấu hình link Google Form trong tệp config.js.</p>
+  <div class="dialog-actions">
+    <button class="btn line" type="button" id="ask-close">Đóng</button>
+    <a class="btn navy" id="ask-go" target="_blank" rel="noopener">Mở biểu mẫu</a>
+  </div>
+</dialog>
+<div id="toast" role="status"></div>
+
+<noscript><p class="warn">Trang cần bật JavaScript để hiển thị danh sách văn bản.</p></noscript>
+<script src="config.js"></script>
+<script src="js/utils.js"></script>
+<script src="js/mock-data.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
