@@ -1,0 +1,4 @@
+﻿ticket_code,created_at,unit_name,category,question,status,answer,is_public_faq
+HD-001,2026-12-03,Chi bộ thôn (ví dụ),ky_luat,"Câu hỏi ví dụ, có dấu phẩy trong ngoặc kép?",answered,"Nội dung giải đáp ví dụ.
+Có thể xuống dòng trong ô.",TRUE
+HD-002,2026-12-20,Chi bộ trường học (ví dụ),giam_sat,Câu hỏi chưa công khai nên không hiển thị trên cổng,pending,,FALSE

@@ -1,0 +1,4 @@
+﻿id,doc_number,issued_date,title,category,status,file_type,file_size,drive_url,replaces_doc,updated_at
+VB001,Mẫu 05-HD/UBKT,2026-12-17,"Hướng dẫn chi bộ xây dựng kế hoạch kiểm tra, giám sát năm (dòng ví dụ)",huong_dan,new,DOCX,86 KB,,Mẫu 02-HD/UBKT,2026-12-21
+VB002,Mẫu BM-KL-01,2026-08-25,"Biên bản hội nghị chi bộ xem xét, thi hành kỷ luật đảng viên (dòng ví dụ)",bieu_mau,active,DOCX,47 KB,,,2026-10-24
+VB003,Mẫu 02-HD/UBKT,2025-11-18,"Hướng dẫn xây dựng kế hoạch kiểm tra, giám sát năm, bản cũ (dòng ví dụ)",huong_dan,expired,PDF,390 KB,,,
