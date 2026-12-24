@@ -25,7 +25,7 @@ window.APP_CONFIG = {
   // Link này không phải mật khẩu; người không có tài khoản không đọc được số liệu.
   BAO_CAO_API_URL: "https://script.google.com/macros/s/AKfycbz3pAfC7IAzXP1zVBPeClEDMJF8T8fw7kwTCYRJAroq-dQkga3dTGxAOySEEV3Z0FoX/exec",
   // false: mục Báo cáo vẫn hiện biểu mẫu Google cũ. Cấp xong tài khoản cho đơn vị thì đổi thành true.
-  BAO_CAO_DANG_NHAP: false,
+  BAO_CAO_DANG_NHAP: true,
 
   // Số ngày gắn nhãn "Mới cập nhật" tính từ updated_at
   SO_NGAY_MOI: 14,
