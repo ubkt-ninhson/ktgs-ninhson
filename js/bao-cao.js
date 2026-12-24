@@ -99,8 +99,8 @@
   function nhanPhien(h) { if (h.the) sessionStorage.setItem(KHO, h.the); toi = h; dau(); if (h.phaiDoi) veDoiMatKhau(true); else moMuc(dsMuc()[0][0]); }
   function thoat() { sessionStorage.removeItem(KHO); nhapDo = false; dongHop(); veVao(); }
   function dsMuc() {
-    if (toi.vaiTro === "don_vi") return [["nhap", "Báo cáo tháng"], ["daGui", "Báo cáo đã gửi"]];
-    var m = [["tienDo", "Bảng theo dõi"], ["tongHop", "Tổng hợp"]];
+    if (toi.vaiTro === "don_vi") return [["nhap", "Báo cáo tháng"], ["daGui", "Báo cáo đã gửi"]].concat(toi.mau[toi.donVi.loai].phanKy ? [["ky", "Báo cáo quý, năm"]] : []);
+    var m = [["tienDo", "Bảng theo dõi"], ["tongHop", "Tổng hợp"], ["ky", "Báo cáo quý, năm"]];
     return toi.vaiTro === "quan_tri" ? m.concat([["taiKhoan", "Tài khoản"], ["donVi", "Đơn vị báo cáo"], ["quanTri", "Quản trị"]]) : m;
   }
   function dau() {
@@ -109,7 +109,7 @@
     $("toi").innerHTML = "<span><b>" + esc(toi.donVi ? toi.donVi.ten : toi.ten) + "</b>" + esc(toi.dm.vaiTro[toi.vaiTro]) + "</span>" + nut("thoat", "Đăng xuất", "line khong-in");
     $("muc").innerHTML = dsMuc().concat([["matKhau", "Đổi mật khẩu"]]).map(function (m) { return '<button type="button" data-muc="' + m[0] + '" aria-pressed="' + (m[0] === muc) + '">' + m[1] + "</button>"; }).join("");
   }
-  var VE = { nhap: veNhap, daGui: veDaGui, tienDo: veTienDo, tongHop: veTongHop, taiKhoan: veTaiKhoan, donVi: veDonVi, quanTri: veQuanTri, matKhau: function () { veDoiMatKhau(false); } };
+  var VE = { ky: veKy, nhap: veNhap, daGui: veDaGui, tienDo: veTienDo, tongHop: veTongHop, taiKhoan: veTaiKhoan, donVi: veDonVi, quanTri: veQuanTri, matKhau: function () { veDoiMatKhau(false); } };
   function moMuc(m) {
     if (nhapDo && !window.confirm("Số liệu vừa nhập chưa gửi và chưa lưu nháp. Rời khỏi trang này?")) return;
     nhapDo = false; muc = m; dau(); main.innerHTML = '<p class="empty">Đang tải…</p>'; window.scrollTo(0, 0);
@@ -208,8 +208,7 @@
           (m.khieuNai.length ? dai("m-kn", "Giải quyết khiếu nại kỷ luật đảng", kn, bangDoc("Kết quả giải quyết", m.khieuNai, Object.keys(dm.khieuNai).map(function (k) { return [k, dm.khieuNai[k]]; }), ["khieuNai", dl.khieuNai || {}])) : "") +
           dai("m-kl", "Thi hành kỷ luật đảng", kl.length, '<p class="muted">Mỗi dòng là một nhóm giống nhau về hình thức và nội dung vi phạm. Xóa tên, cho rút, đình chỉ sinh hoạt không tính là kỷ luật.</p><div data-ds="kyLuat">' + kl.map(hangKyLuat).join("") + '</div><div class="nut">' + nut("themKyLuat", "Thêm dòng kỷ luật", "line nho") + "</div>") + "</div>" : "") + "</div>" +
         '<div class="phan"><h3>' + (m.toCao.length ? 3 : 2) + '. Tóm tắt</h3><div class="luoi">' + Object.keys(toi.chu).map(function (k) { return o(toi.chu[k], '<textarea name="chu.' + k + '" maxlength="2000">' + esc(chu[k] || "") + "</textarea>", k === "ketQua" ? "Bắt buộc, vài câu là đủ." : "Không có thì để trống."); }).join("") + "</div></div>" +
-        // Tháng cuối quý dùng mẫu báo cáo quý, năm nên không cần phần lời của báo cáo tháng
-        (m.phanLoi && ky.slice(5) % 3 ? '<div class="phan"><h3>' + (m.toCao.length ? 4 : 3) + '. Phần lời báo cáo</h3><p class="muted">Không bắt buộc. Ghi ở đây thì bản Word tải về sau khi UBKT tiếp nhận có sẵn nội dung; ô trống sẽ để dòng chấm.</p>' +
+        (m.phanLoi ? '<div class="phan"><h3>' + (m.toCao.length ? 4 : 3) + '. Phần lời báo cáo</h3><p class="muted">Không bắt buộc. Ghi ở đây thì bản Word tải về sau khi UBKT tiếp nhận có sẵn nội dung; ô trống sẽ để dòng chấm.</p>' +
           dai("m-loi", "Nội dung bằng lời", Object.keys(dl.phanLoi || {}).length, '<div class="luoi">' + m.phanLoi.map(function (x) { return o(x[1], '<textarea name="phanLoi.' + x[0] + '" maxlength="1500">' + esc((dl.phanLoi || {})[x[0]] || "") + "</textarea>"); }).join("") + "</div>") + "</div>" : "") +
         '<p class="warn">Không ghi họ tên đảng viên, người tố cáo, nội dung vụ việc hoặc nội dung mật.</p><div class="nut"><button class="btn red">Gửi báo cáo</button>' + (tt === "da_gui" ? "" : nut("luuNhap", "Lưu nháp")) + "</div></form>");
     tinhTong();
@@ -304,6 +303,46 @@
       }).join("") + "</tbody></table>") + "</div>";
   }
 
+  /* ---------- Báo cáo quý I, 6 tháng, 9 tháng, năm ---------- */
+  var kyDon = "", kyTh = "", xemKy = null, TEN_KY = { q1: "Quý I năm ", t6: "6 tháng đầu năm ", t9: "9 tháng đầu năm ", nam: "Năm " }, SO_THANG = { q1: 3, t6: 6, t9: 9, nam: 12 };
+  /** Năm báo cáo bắt đầu 15/11 năm trước: từ báo cáo tháng 12 đến báo cáo tháng 11. */
+  function namBaoCao() { var d = new Date(), m = d.getMonth() + 1; return d.getFullYear() + (m === 12 || (m === 11 && d.getDate() >= 15) ? 1 : 0); }
+  function dsKyDon() { var ra = {}, n = namBaoCao(); [n, n - 1].forEach(function (y) { if (y >= 2027) Object.keys(TEN_KY).forEach(function (k) { ra[y + "-" + k] = TEN_KY[k] + y; }); }); return ra; }
+  function kyDonNay() { var d = new Date(), n = namBaoCao(), m = d.getMonth() + 1 + (d.getDate() >= 15 ? 1 : 0), i = m % 12 + 1; return n + "-" + (i <= 3 ? "q1" : i <= 6 ? "t6" : i <= 9 ? "t9" : "nam"); }
+  function khoangKy(ma) { var y = +ma.slice(0, 4), a = (y - 1) + "-12", s = SO_THANG[ma.slice(5)], b = y + "-" + ("0" + (s - 1)).slice(-2), nay = Object.keys(dsKy())[0]; return [a, b > nay ? nay : b]; }
+  function veKy() {
+    kyDon = kyDon || kyDonNay();
+    return goi("dsKy", { ky: kyDon }).then(function (x) {
+      xemKy = x;
+      var k = x.ky, dau = '<section class="panel"><div class="loc">' + o("Kỳ báo cáo", '<select data-doi="kyDon">' + chon(dsKyDon(), kyDon) + "</select>") + '</div><p class="muted">Số liệu từ ' + k.tu + " đến " + k.den + ", tự cộng từ báo cáo các tháng đã được UBKT tiếp nhận. Đủ " + k.thang.length + " tháng thì tải được bản Word.</p>";
+      if (toi.vaiTro === "don_vi") return veKyDonVi(x.dong[0], k, dau);
+      if (!x.dong.length) { main.innerHTML = dau + '<p class="empty">Đồng chí chưa được giao phụ trách tổng hợp báo cáo.</p></section>'; return; }
+      main.innerHTML = dau + khung('<table class="so"><thead><tr><th class="trai">Đơn vị</th><th>Đã tiếp nhận</th><th class="trai">Tháng còn thiếu</th><th>Phần lời</th><th></th></tr></thead><tbody>' + nhomDonVi(x.dong, 5, function (d) {
+        var thieu = k.thang.filter(function (t) { return d.thang[t] !== "da_nhan"; });
+        return "<tr><th>" + esc(d.ten) + "</th><td>" + (k.thang.length - thieu.length) + "/" + k.thang.length + '</td><td class="trai">' + (thieu.length ? thieu.map(thang).join(", ") : "Đủ") + "</td><td>" + (Object.keys(d.loi).length || "Chưa ghi") + (Object.keys(d.loi).length ? "/" + toi.mau[d.loai].phanKy.length + " ô" : "") + '</td><td><div class="viec">' +
+          nut("xemKy", "Xem", "line nho", 'data-ma="' + esc(d.donVi) + '"') + (d.du ? nut("wordKy", "Tải Word", "line nho", 'data-ma="' + esc(d.donVi) + '"') : "") + "</div></td></tr>";
+      }) + "</tbody></table>") + "</section>";
+    });
+  }
+  function veKyDonVi(d, k, dau) {
+    var m = toi.mau[d.loai].phanKy, coGoi = m.some(function (x) { return d.goiY[x[0]] && !d.loi[x[0]]; });
+    main.innerHTML = dau + '<div class="thang-ky">' + k.thang.map(function (t) { return "<span>" + thang(t) + " " + nhan(d.thang[t]) + "</span>"; }).join("") + "</div>" +
+      (d.du ? "" : '<p class="warn">Chưa đủ các tháng nên chưa tải được bản Word. Phần lời vẫn ghi và lưu trước được.</p>') + '</section><section class="panel"><h2>Số liệu đã cộng</h2>' + (xemBaoCao(d.duLieu, d.loai) || '<p class="empty">Chưa có số liệu được tiếp nhận.</p>') + "</section>" +
+      '<form class="panel" data-gui="loiKy"><h2>Phần lời báo cáo</h2><p class="muted">Số liệu tự điền vào bản Word. Đơn vị ghi phần nhận xét, đánh giá; ô trống sẽ để dòng chấm.' + (d.luc ? " Đã lưu lúc " + gio(d.luc) + "." : "") + "</p>" + (coGoi ? '<div class="nut">' + nut("chepThang", "Chép lời các tháng vào ô trống", "line nho") + "</div>" : "") +
+      '<div class="luoi">' + m.map(function (x) { return o(x[1], '<textarea name="' + x[0] + '" maxlength="1500">' + esc(d.loi[x[0]] || "") + "</textarea>"); }).join("") + "</div>" +
+      '<p class="warn">Không ghi họ tên đảng viên, người tố cáo, nội dung vụ việc hoặc nội dung mật.</p><div class="nut"><button class="btn red">Lưu phần lời</button>' + (d.du ? nut("wordKy", "Lưu và tải báo cáo Word", "line", 'data-ma="' + esc(d.donVi) + '"') : "") + "</div></form>";
+  }
+  function luuLoiKy(f) { var l = {}; [].forEach.call(f.querySelectorAll("textarea"), function (x) { l[x.name] = x.value; }); return goi("luuLoiKy", { ky: kyDon, loi: l }).then(function () { nhapDo = false; }); }
+  function wordKy(b) {
+    var f = main.querySelector("form[data-gui=loiKy]"), ky2 = kyDon;
+    cho(b, (f ? luuLoiKy(f) : Promise.resolve()).then(function () { return goi("taiWordKy", { ky: ky2, donVi: b.dataset.ma }); })).then(function (v) { WORD.tai(v); bao("Đã tải bản Word. Đơn vị rà soát, điền chỗ trống, ký và gửi kèm biểu số liệu theo quy định."); }).catch(function (e) { if (toi) hienLoi(hop.open ? hop : f || main.firstChild, e); });
+  }
+  /** Chỉ điền ô đang trống, không ghi đè phần đơn vị đã viết. */
+  function chepThang() {
+    var n = 0, dai = 0, g = xemKy.dong[0].goiY; [].forEach.call(main.querySelectorAll("form[data-gui=loiKy] textarea"), function (x) { if (!x.value.trim() && g[x.name]) { x.value = g[x.name].slice(0, 1500); n++; if (g[x.name].length > 1500) dai++; } });
+    if (n) nhapDo = true; bao("Đã chép vào " + n + " ô. " + (dai ? dai + " ô dài quá nên bị cắt bớt. " : "") + "Rà soát, viết gọn lại rồi lưu.");
+  }
+
   /* ---------- UBKT: tiến độ, tổng hợp ---------- */
   var xem = null, tu = "", den = "";
   function taiDs(a, b) { return goi("dsBaoCao", { tu: a, den: b }).then(function (x) { x.donVi.sort(function (p, q) { return p.thuTu - q.thuTu; }); xem = x; }); }
@@ -349,6 +388,7 @@
   function lay(b, khoi, loai) { var g = (b.duLieu.bang || {})[khoi] || {}; return Object.keys(g).filter(function (k) { return k.indexOf(loai) === 0; }).map(function (k) { return g[k]; }); }
   function veTongHop() {
     den = den || kyNay(); tu = tu || den;
+    if (kyTh) { var kh = khoangKy(kyTh); tu = kh[0]; den = kh[1]; }
     if (tu > den) { var t = tu; tu = den; den = t; }
     return taiDs(tu, den).then(function () {
       if (chuaGiao()) return;
@@ -425,8 +465,8 @@
       });
       var gui = {}; bc.forEach(function (b) { gui[b.donVi + b.ky] = 1; });
       var thieu = 0, soKy = (den.slice(0, 4) - tu.slice(0, 4)) * 12 + (den.slice(5) - tu.slice(5)) + 1; phai.forEach(function (d) { thieu += soKy - bc.filter(function (b) { return b.donVi === d.ma; }).length; });
-      main.innerHTML = '<section class="panel khong-in"><div class="loc">' + o("Từ tháng", '<select data-doi="tu">' + chon(dsKy(), tu) + "</select>") + o("Đến tháng", '<select data-doi="den">' + chon(dsKy(), den) + "</select>") + nut("in", "In tổng hợp") + nut("xuat", "Tải bảng Excel") + "</div></section>" +
-        '<section class="panel"><h2>Tổng hợp kiểm tra, giám sát, kỷ luật đảng ' + (tu === den ? "tháng " + thang(tu) : "từ tháng " + thang(tu) + " đến tháng " + thang(den)) + '</h2><p class="muted">Gồm ' + bc.length + " báo cáo đã gửi" + (thieu > 0 ? ", còn thiếu " + thieu + " báo cáo nên số liệu chưa đủ" : ", đủ các đơn vị phải báo cáo") + ".</p>" + h.join("") + "</section>";
+      main.innerHTML = '<section class="panel khong-in"><div class="loc">' + o("Kỳ", '<select data-doi="kyTh">' + chon(dsKyDon(), kyTh, "Chọn theo tháng") + "</select>") + o("Từ tháng", '<select data-doi="tu">' + chon(dsKy(), tu) + "</select>") + o("Đến tháng", '<select data-doi="den">' + chon(dsKy(), den) + "</select>") + nut("in", "In tổng hợp") + nut("xuat", "Tải bảng Excel") + "</div></section>" +
+        '<section class="panel"><h2>Tổng hợp kiểm tra, giám sát, kỷ luật đảng ' + (kyTh ? dsKyDon()[kyTh].charAt(0).toLowerCase() + dsKyDon()[kyTh].slice(1) + " (báo cáo tháng " + thang(tu) + " đến " + thang(den) + ")" : tu === den ? "tháng " + thang(tu) : "từ tháng " + thang(tu) + " đến tháng " + thang(den)) + '</h2><p class="muted">Gồm ' + bc.length + " báo cáo đã gửi" + (thieu > 0 ? ", còn thiếu " + thieu + " báo cáo nên số liệu chưa đủ" : ", đủ các đơn vị phải báo cáo") + ".</p>" + h.join("") + "</section>";
     });
   }
   function khongCo(ten) { return '<div class="phan"><h3>' + ten + "</h3><p>Không phát sinh.</p></div>"; }
@@ -574,6 +614,8 @@
     boHang: function (b) { b.closest(".hang").remove(); nhapDo = true; tinhTong(); },
     xemCuaToi: function (b) { var x = cuaKy(b.dataset.ky); moHop('<h2 id="hop-h">Báo cáo tháng ' + thang(x.ky) + "</h2><p>" + esc(toi.donVi.ten) + " " + nhan(x.trangThai) + "</p>" + xemBaoCao(x.duLieu, toi.donVi.loai) + '<div class="nut khong-in">' + nutWord(x, toi.donVi.loai) + nut("in", "In") + nut("dong", "Đóng") + "</div>", true); },
     taiWord: function (b) { cho(b, goi("taiWord", { khoaBC: b.dataset.khoa })).then(function (v) { WORD.tai(v); bao("Đã tải bản Word. Đơn vị rà soát, điền chỗ trống, ký và gửi kèm biểu số liệu theo quy định."); }).catch(function (e) { if (toi) hienLoi(hop.open ? hop : main.firstChild, e); }); },
+    wordKy: wordKy, chepThang: chepThang,
+    xemKy: function (b) { var d = xemKy.dong.filter(function (x) { return x.donVi === b.dataset.ma; })[0]; moHop('<h2 id="hop-h">' + esc(d.ten) + "</h2><p>Số liệu đã cộng " + esc(xemKy.ky.ten) + "</p>" + (xemBaoCao(d.duLieu, d.loai) || '<p class="empty">Chưa có số liệu được tiếp nhận.</p>') + '<div class="nut khong-in">' + nut("in", "In") + nut("dong", "Đóng") + "</div>", true); },
     suaCuaToi: function (b) { ky = b.dataset.ky; moMuc("nhap"); },
     xemBC: function (b) { hopBaoCao(xem.baoCao.filter(function (x) { return x.khoa === b.dataset.khoa; })[0]); },
     tiepNhan: function (b) { xuLy(b, "tiep_nhan"); }, traLai: function (b) { xuLy(b, "tra_lai"); },
@@ -595,7 +637,7 @@
 
   var DOI = {
     ky: function (x) { if (nhapDo && !window.confirm("Số liệu vừa nhập chưa gửi và chưa lưu nháp. Đổi sang tháng khác?")) { x.value = ky; return; } nhapDo = false; ky = x.value; veMau(); },
-    kyXem: function (x) { ky = x.value; moMuc("tienDo"); }, tu: function (x) { tu = x.value; moMuc("tongHop"); }, den: function (x) { den = x.value; moMuc("tongHop"); },
+    kyXem: function (x) { ky = x.value; moMuc("tienDo"); }, kyDon: function (x) { if (nhapDo && !window.confirm("Phần lời vừa ghi chưa lưu. Đổi sang kỳ khác?")) { x.value = kyDon; return; } nhapDo = false; kyDon = x.value; moMuc("ky"); }, kyTh: function (x) { kyTh = x.value; moMuc("tongHop"); }, tu: function (x) { kyTh = ""; tu = x.value; moMuc("tongHop"); }, den: function (x) { kyTh = ""; den = x.value; moMuc("tongHop"); },
     kps: function (x) { $("so-lieu").hidden = x.checked; },
     vaiTro: function (x) { $("o-dv").hidden = x.value !== "don_vi"; $("o-mail").hidden = x.value === "don_vi"; },
     phuTrach: function (x) { x.disabled = true; goi("phanCong", { uyVien: x.value }).then(function () { bao("Đã giao người phụ trách tổng hợp."); return veDonVi(); }).catch(function (e) { x.disabled = false; if (toi) { bao(e.message); x.value = ch.phuTrach; } }); }
@@ -606,6 +648,7 @@
     khoiPhuc: function (f) { haiKhop(f, f.ma.value); return bam(f.ma.value, f.moi.value).then(function (k) { return goi("khoiPhuc", { maKP: f.kp.value, ma: f.ma.value, khoa: k }); }).then(function (h) { nhanPhien(h); bao("Đã nhận quyền quản trị."); }); },
     doi: function (f) { haiKhop(f, toi.ma); return Promise.all([bam(toi.ma, f.cu.value), bam(toi.ma, f.moi.value)]).then(function (k) { return goi("doiMatKhau", { khoa: k[0], khoaMoi: k[1] }); }).then(function (h) { nhanPhien(h); bao("Đã đổi mật khẩu."); }); },
     baoCao: function (f, b) { return guiMau(b, false); },
+    loiKy: function (f) { return luuLoiKy(f).then(function () { bao("Đã lưu phần lời."); return veKy(); }); },
     luuTK: function (f) { return goi("luuTaiKhoan", { moi: !!f.dataset.moi, tk: { ma: f.ma.value, ten: f.ten.value, vaiTro: f.vaiTro.value, donVi: f.donVi.value, email: f.vaiTro.value === "don_vi" ? "" : f.email.value, hoatDong: f.hoatDong.checked } }).then(function () { dongHop(); bao("Đã lưu tài khoản."); return muc === "donVi" ? veDonVi() : veTaiKhoan(); }); },
     luuDV: function (f) { return goi("luuDonVi", { moi: !!f.dataset.moi, dv: { ma: f.ma.value, ten: f.ten.value, loai: f.loai.value, batBuoc: f.batBuoc.checked, hoatDong: f.hoatDong.checked } }).then(function () { dongHop(); bao("Đã lưu đơn vị."); return veDonVi(); }); },
     chuyen: function (f) {
@@ -631,7 +674,7 @@
     moi.innerHTML = (kl ? hangKyLuat : hangToCao)(r); moi = moi.firstChild; h.replaceWith(moi); moi.querySelector("[name=" + x.name + "]").focus(); tinhTong();
   });
   document.addEventListener("input", function (e) {
-    var f = e.target.closest("form[data-gui=baoCao]"); if (!f) return;
+    if (e.target.closest("form[data-gui=loiKy]")) nhapDo = true; var f = e.target.closest("form[data-gui=baoCao]"); if (!f) return;
     if (e.target.inputMode === "numeric") e.target.value = e.target.value.replace(/\D/g, "");
     nhapDo = true; tinhTong();
   });
