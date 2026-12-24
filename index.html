@@ -12,7 +12,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
-<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/style.css?v=2">
 </head>
 <body data-view="trang-chu">
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -23,18 +23,21 @@
   <symbol id="i-bell" viewBox="0 0 24 24"><path d="M6 10a6 6 0 0 1 12 0c0 5 2 6 2 7H4c0-1 2-2 2-7M10 20.500h4"/></symbol>
   <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m16 16 5 5"/></symbol>
   <symbol id="i-down" viewBox="0 0 24 24"><path d="M12 4v11M7.500 11l4.500 4.500 4.500-4.500M4 17v3h16v-3"/></symbol>
+  <symbol id="i-eye" viewBox="0 0 24 24"><path d="M2.500 12S6 5.500 12 5.500 21.500 12 21.500 12 18 18.500 12 18.500 2.500 12 2.500 12z"/><circle cx="12" cy="12" r="3"/></symbol>
+  <symbol id="i-scale" viewBox="0 0 24 24"><path d="M12 4v16M7 20h10M5 7h14M5 7l-3 7h6zM19 7l-3 7h6z"/></symbol>
+  <symbol id="i-coin" viewBox="0 0 24 24"><path d="M3 7h18v11H3z"/><circle cx="12" cy="12.500" r="2.500"/></symbol>
+  <symbol id="i-form" viewBox="0 0 24 24"><path d="M5 4h14v17H5zM9 2.500h6V6H9zM8.500 11h7M8.500 15h7"/></symbol>
   <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
 </svg>
 <a class="skip" href="#kho">Đến kho văn bản</a>
 
 <header>
-  <div class="strip"><div class="wrap"><img src="assets/logo.png" alt="" width="18" height="18">Đảng Cộng sản Việt Nam • Đảng ủy xã Ninh Sơn</div></div>
   <div class="mast"><div class="wrap">
     <img src="assets/logo.png" alt="" width="68" height="68">
     <div>
-      <p class="over">Cổng thông tin nghiệp vụ kiểm tra, giám sát</p>
+      <p class="over">Đảng Cộng sản Việt Nam • Đảng ủy xã Ninh Sơn</p>
       <h1>UBKT Đảng ủy xã Ninh Sơn</h1>
-      <p class="sub">Hệ thống tra cứu tài liệu, biểu mẫu và giải đáp nghiệp vụ KTGS</p>
+      <p class="sub">Cổng nghiệp vụ kiểm tra, giám sát, kỷ luật của Đảng</p>
     </div>
   </div></div>
 </header>
@@ -47,61 +50,83 @@
   <p class="fresh"><span id="fresh"></span><button id="reload" type="button">Làm mới</button></p>
 </div></nav>
 
+<section class="hero" data-on="trang-chu" aria-labelledby="hero-h"><div class="wrap">
+  <h2 id="hero-h">Tra đúng văn bản,<br>làm đúng quy trình</h2>
+  <p>Văn bản, biểu mẫu và giải đáp nghiệp vụ dành cho các chi bộ, đảng bộ trực thuộc.</p>
+  <form id="home-search" role="search">
+    <div class="q"><svg><use href="#i-search"/></svg><label class="sr" for="home-q">Từ khóa</label>
+      <input id="home-q" type="search" placeholder="Số ký hiệu hoặc từ khóa" autocomplete="off" enterkeyhint="search"></div>
+    <button class="btn gold" type="submit">Tìm văn bản</button>
+  </form>
+  <p class="hints">Thường tìm: <button type="button" data-q="không được làm">Những điều đảng viên không được làm</button><button type="button" data-q="kỷ luật tổ chức đảng">Kỷ luật tổ chức đảng, đảng viên</button><button type="button" data-q="tài sản">Tài sản, thu nhập</button></p>
+</div></section>
+
 <main class="wrap">
   <div id="notice" role="status"></div>
 
-  <form id="search" class="panel search" role="search">
-    <div class="search-row">
-      <div class="q"><svg><use href="#i-search"/></svg><label class="sr" for="q">Từ khóa</label>
-        <input id="q" type="search" placeholder="Tìm kiếm số hiệu, trích yếu, từ khóa văn bản, biểu mẫu…" autocomplete="off" enterkeyhint="search"></div>
-      <label class="sel" for="f-field">Lĩnh vực<select id="f-field"><option value="">Tất cả</option></select></label>
-      <label class="sel" for="f-status">Trạng thái<select id="f-status"><option value="">Tất cả</option></select></label>
-      <label class="sel" for="f-year">Năm ban hành<select id="f-year"><option value="">Tất cả</option></select></label>
-      <button class="btn navy" type="submit"><svg><use href="#i-search"/></svg>Tìm kiếm</button>
-    </div>
-    <div class="chips" id="chips" role="group" aria-label="Nghiệp vụ nhanh"></div>
-  </form>
+  <section class="levels-box" data-on="trang-chu" aria-labelledby="levels-h">
+    <h2 id="levels-h">Tra cứu theo cấp ban hành</h2>
+    <div class="levels" id="levels"></div>
+  </section>
 
-  <div class="cols">
-    <section class="panel" id="v-kho" aria-labelledby="kho-h">
-      <h2 id="kho-h">Kho văn bản &amp; biểu mẫu nghiệp vụ</h2>
-      <div class="tabs" id="tabs" role="group" aria-label="Loại tài liệu"></div>
-      <div class="summary" id="summary" aria-live="polite"></div>
-      <div class="frame">
-        <table class="docs">
-          <thead><tr><th>Số hiệu</th><th>Trích yếu / Nội dung</th><th>Lĩnh vực</th><th>Ngày ban hành</th><th>Trạng thái</th><th>Tải về</th></tr></thead>
-          <tbody id="docs"><tr><td colspan="6" class="empty">Đang tải danh sách văn bản…</td></tr></tbody>
-        </table>
-      </div>
-      <button class="btn line more" id="more" type="button" hidden></button>
+  <div class="cols" data-on="trang-chu">
+    <section class="panel" aria-labelledby="home-docs-h">
+      <h2 id="home-docs-h">Văn bản mới nhất</h2>
+      <ul class="home-docs" id="home-docs"><li class="empty">Đang tải danh sách văn bản…</li></ul>
+      <a class="all" href="#kho">Xem toàn bộ kho văn bản →</a>
     </section>
-
     <aside class="panel side" aria-labelledby="side-h">
-      <h2 id="side-h">Hỏi đáp &amp; vướng mắc nghiệp vụ</h2>
-      <button class="btn navy ask" type="button" data-ask><svg><use href="#i-plus"/></svg>Gửi câu hỏi / Vướng mắc mới</button>
-      <p class="ask-note">Giải đáp khó khăn cho các chi bộ</p>
-      <h3>Câu hỏi thường gặp</h3>
+      <h2 id="side-h">Có vướng mắc nghiệp vụ?</h2>
+      <p class="muted">Chọn nhóm nhiệm vụ, gửi câu hỏi đến UBKT và theo dõi giải đáp.</p>
+      <a class="btn red" href="#hoi-dap">Đặt câu hỏi</a>
+      <h3>Câu hỏi đã đăng</h3>
       <div id="faq-side"><p class="empty">Đang tải câu hỏi…</p></div>
-      <a class="all" href="#hoi-dap">Xem tất cả câu hỏi &amp; giải đáp (FAQ) →</a>
     </aside>
   </div>
 
-  <section class="panel" id="v-faq" aria-labelledby="faq-h">
-    <div class="faq-head">
-      <div><h2 id="faq-h">Hỏi đáp &amp; vướng mắc nghiệp vụ</h2>
-        <p>UBKT trả lời và chọn những nội dung có ích chung để đăng tại đây.</p></div>
-      <button class="btn navy ask" type="button" data-ask><svg><use href="#i-plus"/></svg>Gửi câu hỏi / Vướng mắc mới</button>
+  <section class="panel" id="v-kho" data-on="kho thong-bao" aria-labelledby="kho-h" hidden>
+    <h2 id="kho-h">Kho văn bản và biểu mẫu</h2>
+    <div class="tabs" id="tabs" role="group" aria-label="Hệ thống văn bản"></div>
+    <div class="seg" id="level-tabs" role="group" aria-label="Cấp ban hành"></div>
+    <form id="search" class="search" role="search">
+      <div class="search-row">
+        <div class="q"><svg><use href="#i-search"/></svg><label class="sr" for="q">Từ khóa</label>
+          <input id="q" type="search" placeholder="Số ký hiệu, trích yếu hoặc từ khóa" autocomplete="off" enterkeyhint="search"></div>
+        <label class="sel" for="f-status">Trạng thái<select id="f-status"><option value="">Tất cả</option></select></label>
+        <label class="sel" for="f-year">Năm ban hành<select id="f-year"><option value="">Tất cả</option></select></label>
+      </div>
+    </form>
+    <div class="chips" id="chips" role="group" aria-label="Lĩnh vực"></div>
+    <div class="summary" id="summary" aria-live="polite"></div>
+    <div class="frame">
+      <table class="docs">
+        <thead><tr><th>Số ký hiệu</th><th>Trích yếu</th><th>Lĩnh vực, cấp</th><th>Ngày ban hành</th><th>Trạng thái</th><th>Mở, tải về</th></tr></thead>
+        <tbody id="docs"><tr><td colspan="6" class="empty">Đang tải danh sách văn bản…</td></tr></tbody>
+      </table>
     </div>
-    <div class="faq-bar">
-      <div class="q"><svg><use href="#i-search"/></svg><label class="sr" for="faq-q">Tìm câu hỏi</label>
-        <input id="faq-q" type="search" placeholder="Tìm trong câu hỏi và nội dung giải đáp…" autocomplete="off"></div>
-      <label class="sel" for="faq-field">Lĩnh vực<select id="faq-field"><option value="">Tất cả</option></select></label>
-    </div>
-    <p class="summary" id="faq-count" aria-live="polite"></p>
-    <div id="faq"></div>
+    <button class="btn line more" id="more" type="button" hidden></button>
   </section>
 
-  <section class="panel" id="v-guide" aria-labelledby="guide-h">
+  <div id="v-faq" data-on="hoi-dap" hidden>
+    <section class="panel" aria-labelledby="ask-title">
+      <h2 id="ask-title">Bạn cần hỏi về nhiệm vụ nào?</h2>
+      <p class="muted">Bấm vào một nhóm để mở biểu mẫu, lĩnh vực đã được chọn sẵn.</p>
+      <div class="ask-groups" id="ask-groups"></div>
+    </section>
+    <section class="panel" aria-labelledby="faq-h">
+      <h2 id="faq-h">Theo dõi câu hỏi và giải đáp</h2>
+      <p class="muted">Tìm theo mã phiếu, tên đơn vị hoặc từ khóa. Chỉ câu hỏi được UBKT đăng công khai mới hiện ở đây; các câu khác được trả lời trực tiếp cho người gửi có để lại liên hệ.</p>
+      <div class="faq-bar">
+        <div class="q"><svg><use href="#i-search"/></svg><label class="sr" for="faq-q">Tìm câu hỏi</label>
+          <input id="faq-q" type="search" placeholder="Mã phiếu, đơn vị hoặc từ khóa" autocomplete="off"></div>
+        <label class="sel" for="faq-field">Lĩnh vực<select id="faq-field"><option value="">Tất cả</option></select></label>
+      </div>
+      <div class="seg" id="faq-tabs" role="group" aria-label="Tình trạng xử lý"></div>
+      <div id="faq" aria-live="polite"></div>
+    </section>
+  </div>
+
+  <section class="panel" id="v-guide" data-on="huong-dan" aria-labelledby="guide-h" hidden>
     <h2 id="guide-h">Hướng dẫn nghiệp vụ</h2>
     <div class="guide-grid">
       <div>
@@ -113,7 +138,7 @@
         <h3>Cách dùng cổng tra cứu</h3>
         <dl>
           <dt>Tìm văn bản</dt>
-          <dd>Nhập một phần số hiệu hoặc vài từ trong trích yếu, có dấu hoặc không dấu. Chọn thêm lĩnh vực, trạng thái, năm để thu hẹp.</dd>
+          <dd>Nhập một phần số hiệu hoặc vài từ trong trích yếu, có dấu hoặc không dấu. Chọn Văn bản Đảng hoặc Nhà nước, cấp ban hành, lĩnh vực để thu hẹp.</dd>
           <dt>Kiểm tra hiệu lực trước khi dùng</dt>
           <dd>Xem cột Trạng thái và dòng “Được thay thế bởi” dưới trích yếu. Bấm vào số hiệu để mở văn bản thay thế.</dd>
           <dt>Tải tệp khi mở từ Zalo</dt>
@@ -136,6 +161,7 @@
 
 <dialog id="ask-dialog" aria-labelledby="ask-h">
   <h2 id="ask-h">Trước khi gửi câu hỏi</h2>
+  <p id="ask-group" class="ask-group" hidden></p>
   <ul>
     <li>Mỗi phiếu hỏi một vấn đề, nêu rõ đơn vị, lĩnh vực và quy định đang vướng.</li>
     <li>Mô tả tình huống chung. Không ghi họ tên, thông tin cá nhân của đảng viên liên quan.</li>
@@ -145,15 +171,15 @@
   <p id="ask-missing" class="warn" hidden>Chưa cấu hình link Google Form trong tệp config.js.</p>
   <div class="dialog-actions">
     <button class="btn line" type="button" id="ask-close">Đóng</button>
-    <a class="btn navy" id="ask-go" target="_blank" rel="noopener">Mở biểu mẫu</a>
+    <a class="btn red" id="ask-go" target="_blank" rel="noopener">Mở biểu mẫu</a>
   </div>
 </dialog>
 <div id="toast" role="status"></div>
 
 <noscript><p class="warn">Trang cần bật JavaScript để hiển thị danh sách văn bản.</p></noscript>
-<script src="config.js"></script>
-<script src="js/utils.js"></script>
-<script src="js/mock-data.js"></script>
-<script src="js/app.js"></script>
+<script src="config.js?v=2"></script>
+<script src="js/utils.js?v=2"></script>
+<script src="js/mock-data.js?v=2"></script>
+<script src="js/app.js?v=2"></script>
 </body>
 </html>

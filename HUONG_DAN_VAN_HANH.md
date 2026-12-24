@@ -38,12 +38,15 @@ Dùng **2 bảng tính riêng**. Không cần chia sẻ 2 bảng này bằng lin
 | `file_type`, `file_size` | Ví dụ `DOCX`, `86 KB`. Nhập tay vì Drive không tự cung cấp |
 | `drive_url` | Link chia sẻ của tệp trên Drive |
 | `replaces_doc` | Ghi ở văn bản **mới**: số hiệu hoặc `id` của văn bản cũ, nhiều văn bản cách nhau bằng `;`. Chỉ liên quan thì ghi `liên quan: 05-HD/UBKT` |
+| `he_thong` | Không bắt buộc. `dang` hoặc `nha_nuoc`. Trống thì trang tự nhận theo số ký hiệu |
+| `cap_ban_hanh` | Không bắt buộc. `trung_uong`, `tinh` hoặc `xa`. Trống thì trang tự nhận theo số ký hiệu |
 | `updated_at` | Ngày đăng hoặc sửa, `YYYY-MM-DD`. Bấm `Ctrl + ;` để điền hôm nay. Trống thì sắp xếp theo `issued_date` |
 
 Lưu ý:
 
 - Mỗi văn bản chỉ có một `category`. Biểu mẫu kiểm tra ghi `bieu_mau` thì nằm ở nhóm Biểu mẫu, không hiện khi lọc "Kiểm tra". Nên có chữ "kiểm tra", "giám sát" trong trích yếu để tìm ra bằng từ khóa.
-- Thẻ "Văn bản Đảng" gồm `kiem_tra`, `giam_sat`, `ky_luat`.
+- Trang tự phân loại theo số ký hiệu: `/TW`, `/TU`, `/ĐU` hoặc `/UBKT` là văn bản Đảng cấp Trung ương, tỉnh, xã; `NĐ-CP`, `QĐ-TTg`, `TT-B...`, `QH15` là văn bản Nhà nước cấp Trung ương.
+- Văn bản của UBND, HĐND (ví dụ `12/QĐ-UBND`) và biểu mẫu không có số ký hiệu: trang không đoán được cấp, cần thêm cột `cap_ban_hanh` (và `he_thong` với biểu mẫu) rồi ghi vào. Chưa ghi thì văn bản vẫn hiện ở mục "Mọi cấp".
 - `new` luôn gắn nhãn "Mới cập nhật" cho đến khi đổi. Nên ghi `active` và điền `updated_at`, nhãn sẽ tự hết sau 14 ngày.
 - Khi đăng văn bản mới có `replaces_doc`, nhớ đổi `status` của văn bản cũ: `expired` nếu bị thay thế, `amended` nếu chỉ sửa đổi, bổ sung. Trang dựa vào đó để ghi "Được thay thế bởi" hoặc "Được sửa đổi, bổ sung bởi", không tự đổi trạng thái.
 - Thứ tự cột tùy ý, cột thừa được bỏ qua (nhưng vẫn lộ trong CSV). Không đổi tên cột.
@@ -144,7 +147,7 @@ Gói miễn phí của Vercel dành cho mục đích cá nhân, phi thương m�
 - [ ] Không còn dòng cảnh báo dữ liệu mẫu, không còn văn bản có chữ "Mẫu"
 - [ ] Mở bằng điện thoại từ Zalo: tìm được, bấm **Tải file** và **Xem** được
 - [ ] Mở thử tệp trong cửa sổ ẩn danh, không bị đòi đăng nhập
-- [ ] Nút **Gửi câu hỏi / Vướng mắc mới** mở đúng Form
+- [ ] Ở mục **Hỏi đáp**, bấm một nhóm nhiệm vụ thì mở đúng Form, ô Lĩnh vực đã chọn sẵn
 - [ ] Mở link `CSV_FAQ_URL` trong cửa sổ ẩn danh: không có câu chưa duyệt, tên hoặc số điện thoại người hỏi
 - [ ] Người có thẩm quyền đã đồng ý danh mục văn bản đăng công khai
 
@@ -152,7 +155,7 @@ Gói miễn phí của Vercel dành cho mục đích cá nhân, phi thương m�
 
 Đăng văn bản mới: tải tệp lên thư mục Drive công khai, thêm một dòng vào tab `van_ban_bieu_mau`. Google cập nhật bản CSV công bố sau khoảng 5 phút, đôi khi lâu hơn; người dùng tải lại trang hoặc bấm **Làm mới**.
 
-Gửi link đã lọc sẵn qua Zalo: chọn bộ lọc trên trang rồi sao chép địa chỉ, ví dụ `.../?loai=bieu_mau#kho` hoặc `.../?loai=giam_sat&nam=2026#kho`. Các mục mở thẳng được bằng `#kho`, `#hoi-dap`, `#huong-dan`, `#thong-bao`.
+Gửi link đã lọc sẵn qua Zalo: chọn bộ lọc trên trang rồi sao chép địa chỉ, ví dụ `.../?loai=bieu_mau#kho` hoặc `.../?he=dang&cap=tinh#kho`. Các mục mở thẳng được bằng `#kho`, `#hoi-dap`, `#huong-dan`, `#thong-bao`.
 
 Thứ tự nguồn dữ liệu khi có sự cố: CSV trực tuyến, rồi bản lưu gần nhất trên máy người dùng (ghi rõ giờ lưu), cuối cùng mới đến dữ liệu mẫu (ghi rõ không phải văn bản thật).
 

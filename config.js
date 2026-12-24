@@ -16,6 +16,11 @@ window.APP_CONFIG = {
   // 3. Google Form gửi câu hỏi / vướng mắc
   GOOGLE_FORM_URL: "https://docs.google.com/forms/d/e/1FAIpQLScFQYd8iJfGUnQW3nqbpKvvnXpIZVbpaJ8zlXAZSfiqoWyVyA/viewform",
 
+  // Mã ô trong Form để điền sẵn khi người dùng chọn nhóm nhiệm vụ. Tạo Form mới thì lấy lại
+  // ở menu ba chấm > "Nhận đường liên kết được điền sẵn". Để trống thì mở Form không điền sẵn.
+  FORM_O_LINH_VUC: "entry.911494813",
+  FORM_O_NOI_DUNG: "entry.1546778699",
+
   // Số ngày gắn nhãn "Mới cập nhật" tính từ updated_at
   SO_NGAY_MOI: 14,
 
