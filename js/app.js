@@ -41,7 +41,7 @@
     ["Biểu mẫu, hồ sơ", "Chọn mẫu, cách ghi, lập và nộp lưu", "form", "Biểu mẫu"],
     ["Nội dung khác", "Vướng mắc nghiệp vụ chưa có trong các nhóm", "help", "Hướng dẫn"]
   ];
-  var VIEWS = ["trang-chu", "kho", "hoi-dap", "huong-dan", "thong-bao"];
+  var VIEWS = ["trang-chu", "kho", "hoi-dap", "kien-nghi", "huong-dan", "thong-bao"];
   var HOME_ROWS = 5; // số văn bản mới ở trang chủ
 
   var view = "trang-chu", extra = 0;
@@ -496,6 +496,7 @@
     var t = e.target.closest("button, a");
     if (!t) return;
     var ds = t.dataset;
+    if (ds.scroll != null) { e.preventDefault(); document.querySelector(t.getAttribute("href")).scrollIntoView(); return; }
     if (t.closest("nav") && t.tagName === "A") {
       update(CLEAR);
       if (t.getAttribute("href") === "#" + view) { e.preventDefault(); showTop(); }
