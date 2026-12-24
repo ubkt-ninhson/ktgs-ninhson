@@ -79,6 +79,11 @@ textarea { font: inherit; color: inherit; }
 .ds th { padding: 10px; background: var(--soft); font-size: 14px; font-weight: 600; text-align: left; white-space: nowrap; }
 .ds td { padding: 10px; border-top: 1px solid var(--line); }
 .ds .btn { white-space: nowrap; }
+.theo-doi thead th { font-size: 13px; }
+.theo-doi tbody th { min-width: 190px; }
+.theo-doi td.trai { min-width: 130px; }
+.theo-doi td small { display: block; margin-top: 4px; font-size: 13px; color: var(--muted); }
+.dem + .frame { margin-top: 18px; }
 .ds small { display: block; color: var(--muted); font-size: 14px; }
 .ds .nhom td { background: #fafbfd; font-weight: 600; color: var(--red); }
 .ds .gon { min-width: 190px; min-height: 42px; }
@@ -110,7 +115,13 @@ textarea { font: inherit; color: inherit; }
   .toi { width: 100%; margin: 0; justify-content: space-between; }
   .nut .btn:not(.nho) { width: 100%; }
 }
+@page ngang { size: A4 landscape; margin: 10mm; }
 @media print {
+  .bc main:has(.theo-doi) { page: ngang; width: auto; max-width: none; padding: 0; margin: 0; }
+  .theo-doi, .theo-doi thead th, .theo-doi td small { font-size: 11px; }
+  .theo-doi th, .theo-doi td { padding: 4px 5px; }
+  .theo-doi tbody th { min-width: 150px; }
+  .theo-doi tfoot { display: table-row-group; }
   .bc header, .muc-bao, .bc footer, .khong-in, .bc #toast { display: none !important; }
   .bc { background: #fff; }
   .bc .panel { padding: 0; border: 0; box-shadow: none; }
