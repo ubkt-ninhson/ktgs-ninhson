@@ -11,11 +11,12 @@ Mở `index.html` bằng Chrome hoặc Edge. Khi chưa điền link, trang dùng
 | `config.js` | 3 link dữ liệu và biểu mẫu hỏi đáp, số ngày gắn nhãn mới, thông tin liên hệ |
 | `HUONG_DAN_VAN_HANH.md` | Tài liệu bàn giao cho cán bộ UBKT |
 | `mau-csv/` | 2 tệp CSV mẫu để nhập vào Google Sheet |
-| `index.html`, `css/style.css` | Nội dung và giao diện. Link biểu mẫu Kiến nghị, phản ánh và Báo cáo nhanh nằm trong `index.html` |
+| `index.html`, `css/style.css` | Nội dung và giao diện. Link biểu mẫu Kiến nghị, phản ánh nằm trong `index.html` |
 | `assets/logo.png` | Logo UBKT. Muốn đổi, thay bằng tệp PNG vuông khác cùng tên |
 | `js/utils.js` | Đọc CSV, ngày tháng, chuẩn hóa link Drive |
 | `js/app.js` | Tải dữ liệu, lọc, hiển thị |
 | `bao-cao.html`, `js/bao-cao.js`, `css/bao-cao.css` | Trang báo cáo có đăng nhập. Phần máy chủ (Google Apps Script) và danh sách tài khoản do UBKT giữ, không đưa vào đây |
+| `js/word.js`, `js/excel.js` | Dựng tệp Word, Excel của trang báo cáo. Không chứa câu chữ mẫu báo cáo |
 | `js/mock-data.js` | Dữ liệu mẫu khi chưa cấu hình hoặc mất mạng |
 
 ## Triển khai trong 3 bước

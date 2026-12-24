@@ -157,13 +157,15 @@ Gói miễn phí của Vercel dành cho mục đích cá nhân, phi thương m�
 
 Mục này mở một Google Form riêng, không cần đăng nhập, không có ô tải tệp. Phiếu ghi vào một Sheet nội bộ riêng: không chia sẻ bằng link, không công bố lên web, không nối với `hoi_dap_faq`. Muốn đổi Form, sửa địa chỉ ở nút `Mở biểu mẫu` trong phần `v-pa` của `index.html` (link này không nằm trong `config.js`).
 
-## Mục Báo cáo nhanh hằng tháng
+## Mục Báo cáo
 
-Mục này mở một Google Form riêng cho 07 đảng ủy và 25 chi bộ trực thuộc. Chọn đảng ủy thì Form mở thêm trang nhập kết quả của UBKT đảng ủy. Báo cáo ghi vào một Sheet nội bộ riêng: không chia sẻ bằng link, không công bố lên web. Muốn đổi Form, sửa địa chỉ ở nút `Mở biểu mẫu báo cáo` trong phần `v-bc` của `index.html`.
+Nút **Đăng nhập báo cáo** ở phần `v-bc` của `index.html` mở trang `bao-cao.html`. Trang này cần dòng `BAO_CAO_API_URL` trong `config.js` là link ứng dụng web Apps Script (kết thúc bằng `/exec`).
 
-### Báo cáo có đăng nhập
+- Đơn vị đăng nhập, gửi báo cáo tháng; tải báo cáo Word sau khi UBKT tiếp nhận; lập báo cáo quý I, 6 tháng, 9 tháng, năm từ các tháng đã tiếp nhận.
+- UBKT theo dõi, tiếp nhận, trả lại, tổng hợp, tải Excel và Word.
+- `js/word.js` và `js/excel.js` chỉ dựng tệp trên máy người dùng. Câu chữ mẫu báo cáo do máy chủ trả về sau khi đăng nhập, không đặt trong kho mã.
 
-Trang `bao-cao.html` dùng khi dòng `BAO_CAO_API_URL` trong `config.js` đã có link ứng dụng web Apps Script (kết thúc bằng `/exec`). Đơn vị báo cáo bằng tài khoản đăng nhập. Không đưa mã máy chủ, danh sách tài khoản, mã khôi phục hoặc mật khẩu lên GitHub. Cách cài đặt, cấp tài khoản và chuyển người quản trị nằm trong tài liệu nội bộ của UBKT.
+Không đưa mã máy chủ, danh sách tài khoản, mã khôi phục hoặc mật khẩu lên GitHub. Cách cài đặt, cấp tài khoản và chuyển người quản trị nằm trong tài liệu nội bộ của UBKT.
 
 ## Vận hành hằng ngày
 
