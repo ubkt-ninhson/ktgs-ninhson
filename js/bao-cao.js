@@ -298,7 +298,7 @@
   }
 
   /* ---------- UBKT: tiến độ, tổng hợp ---------- */
-  var xem = null, tu = "", den = "", theoDoi = [];
+  var xem = null, tu = "", den = "";
   function taiDs(a, b) { return goi("dsBaoCao", { tu: a, den: b }).then(function (x) { x.donVi.sort(function (p, q) { return p.thuTu - q.thuTu; }); xem = x; }); }
   function nhomDonVi(ds, cot, f) {
     return Object.keys(toi.dm.loai).map(function (l) { var x = ds.filter(function (d) { return d.loai === l; }); return x.length ? '<tr class="nhom"><td colspan="' + cot + '">' + toi.dm.loai[l] + " (" + x.length + ")</td></tr>" + x.map(f).join("") : ""; }).join("");
@@ -325,9 +325,9 @@
               '<td class="khong-in">' + (b ? nut("xemBC", "Xem", "line nho", 'data-khoa="' + esc(b.khoa) + '"') : "") + "</td></tr>";
           }) + '</tbody><tfoot><tr><th class="trai" colspan="2">Tổng cộng</th>' + cot.map(function (k) { return "<td>" + tong[k] + "</td>"; }).join("") + '<td class="khong-in"></td></tr></tfoot></table>') : "") +
         '<div class="nut khong-in">' + nut("chepChuaGui", "Chép danh sách chưa gửi") + "</div></section>";
-      theoDoi = [["Đơn vị", "Tình trạng", "Lúc gửi"].concat(giaTri(dm.theoDoi))].concat(dv.map(function (d) { var b = cua[d.ma]; return [d.ten, b ? TT[b.trangThai][0] : d.batBuoc ? TT.chua[0] : "Khi có phát sinh", b ? gio(b.luc) : ""].concat(cot.map(function (k) { return tinh(b) ? b.so[k] : ""; })); }), [["Tổng cộng", "", ""].concat(giaTri(tong))]);
     });
-  }  function hopBaoCao(b) {
+  }
+  function hopBaoCao(b) {
     var d = xem.donVi.filter(function (x) { return x.ma === b.donVi; })[0];
     moHop('<h2 id="hop-h">' + esc(d.ten) + "</h2><p>Báo cáo tháng " + thang(b.ky) + ", gửi lúc " + gio(b.luc) + " " + nhan(b.trangThai) + "</p>" + (b.lyDo ? '<p class="warn">Lý do trả lại: ' + esc(b.lyDo) + "</p>" : "") + xemBaoCao(b.duLieu, d.loai) +
       '<div class="khong-in">' + (b.trangThai === "tra_lai" ? "" : '<div class="luoi">' + o("Lý do nếu trả lại", '<input id="ly-do" maxlength="500">') + "</div>") + '<div class="nut">' +
@@ -423,29 +423,58 @@
     });
   }
   function khongCo(ten) { return '<div class="phan"><h3>' + ten + "</h3><p>Không phát sinh.</p></div>"; }
+  /* ---------- Xuất Excel ---------- */
+  function lucXuat() { var d = new Date(), h = function (n) { return ("0" + n).slice(-2); }; return "Xuất lúc " + h(d.getHours()) + ":" + h(d.getMinutes()) + " ngày " + h(d.getDate()) + "/" + h(d.getMonth() + 1) + "/" + d.getFullYear(); }
+  function xuatTheoDoi() {
+    var t = new EXCEL.Trang("Theo dõi " + ky.split("-").reverse().join("-"), [42, 24].concat(giaTri(toi.dm.theoDoi).map(function (x, i) { return i < 6 ? 11 : 14; })));
+    t.dauTrang("BẢNG THEO DÕI, TỔNG HỢP BÁO CÁO THÁNG " + thang(ky), "Số liệu từ " + mocKy(ky) + ". Dòng tổng chỉ cộng báo cáo đã gửi, đã tiếp nhận. " + lucXuat() + ".");
+    var v = EXCEL.chepBang(t, main.querySelector(".theo-doi")); t.giu = v.hetDau; t.lap = [v.dau, v.hetDau];
+    EXCEL.tai([t], "bang-theo-doi-" + ky);
+  }
   function xuat() {
-    var dm = toi.dm, dv = {}, C4 = Object.keys(dm.cot), d = [["Tháng", "Đơn vị", "Phần", "Chủ thể", "Nội dung", "Đối tượng", "Chi tiết 1", "Chi tiết 2", "Chi tiết 3"].concat(giaTri(dm.cot), ["Số lượt, số đơn"])], sau = ["", "", "", ""];
-    xem.donVi.forEach(function (x) { dv[x.ma] = x; });
-    xem.baoCao.forEach(function (b) {
-      if (b.trangThai === "tra_lai") return;
-      var l = b.duLieu, dau = [thang(b.ky), dv[b.donVi].ten];
-      toi.mau[dv[b.donVi].loai].khoi.forEach(function (k) { k[2].forEach(function (h) { var v = (l.bang[k[0]] || {})[h[0]] || {}; if (v.cuoc) d.push(dau.concat(["Kiểm tra, giám sát", k[1], h[1], "", "", "", ""], C4.map(function (c) { return v[c] == null ? "" : v[c]; }), [""])); }); });
-      moiChiTiet(l, dv[b.donVi].loai, function (k, h, dt, q, v) { ["kq", "nd", "them"].forEach(function (p) { Object.keys(q[p] || {}).forEach(function (c) { if (v[p][c]) d.push(dau.concat(["Kiểm tra, giám sát", k[1], h[1], dm.doiTuong[dt], tenPhan(q, p, h[0]), q[p][c], q.ten], sau, [v[p][c]])); }); }); });
-      l.toCao.forEach(function (r) { d.push(dau.concat(["Tố cáo", dm.chuThe[r.ct], dm.ketLuan[r.kl], dm.doiTuong[r.dt], tenNoiDung("toCao", r), dm.xuLy[r.xl], ""], sau, [r.sl])); });
-      Object.keys(l.donThu).forEach(function (c) { [["donLoai", "Phân loại"], ["donXuLy", "Kết quả xử lý"]].forEach(function (n) { Object.keys(dm[n[0]]).forEach(function (k) { if (l.donThu[c][k]) d.push(dau.concat(["Đơn thư", dm.chuThe[c], dm[n[0]][k], "", n[1], "", ""], sau, [l.donThu[c][k]])); }); }); if (l.donThu[c].du) d.push(dau.concat(["Đơn thư", dm.chuThe[c], "Đủ điều kiện xử lý", "", "Điều kiện", "", ""], sau, [l.donThu[c].du])); });
-      Object.keys(l.khieuNai).forEach(function (c) { Object.keys(dm.khieuNai).forEach(function (k) { if (l.khieuNai[c][k]) d.push(dau.concat(["Khiếu nại kỷ luật", dm.chuThe[c], dm.khieuNai[k], "", "", "", ""], sau, [l.khieuNai[c][k]])); }); });
-      l.kyLuat.forEach(function (r) { d.push(dau.concat(["Kỷ luật", dm.chuThe[r.ct], dm.hinhThuc[r.ht], dm.doiTuong[r.dt], tenNoiDung("kyLuat", r), "Hành chính: " + dm.hanhChinh[r.hc], "Hình sự: " + dm.hinhSu[r.hs]], ["", "", "", r.cuv], [r.sl])); });
-      Object.keys(toi.chu).forEach(function (k) { if (l.chu[k]) d.push(dau.concat(["Tóm tắt", "", toi.chu[k], "", l.chu[k], "", ""], sau, [""])); });
+    var dm = toi.dm, K = EXCEL.K, dv = {}, tt = {}, kt = [], ct = [], tc = [], don = [], kn = [], kl = [], yk = [];
+    var kyChu = tu === den ? "Tháng " + thang(tu) : "Từ tháng " + thang(tu) + " đến tháng " + thang(den), phu = kyChu + ". " + lucXuat() + ".", so = function (x) { return x == null ? "" : x; };
+    xem.donVi.forEach(function (x, i) { dv[x.ma] = x; tt[x.ma] = i; });
+    xem.baoCao.filter(function (b) { return b.trangThai !== "tra_lai"; }).sort(function (a, b) { return a.ky === b.ky ? tt[a.donVi] - tt[b.donVi] : a.ky < b.ky ? -1 : 1; }).forEach(function (b) {
+      var l = b.duLieu, loai = dv[b.donVi].loai, dau = [thang(b.ky), dv[b.donVi].ten];
+      toi.mau[loai].khoi.forEach(function (k) { k[2].forEach(function (h) { var v = (l.bang[k[0]] || {})[h[0]] || {}; if (v.cuoc) kt.push(dau.concat([k[1], h[1], v.cuoc, so(v.tcd), so(v.dv), so(v.cuv)])); }); });
+      moiChiTiet(l, loai, function (k, h, dt, q, v) { ["kq", "nd", "them"].forEach(function (p) { Object.keys(q[p] || {}).forEach(function (c) { if ((v[p] || {})[c]) ct.push(dau.concat([k[1], h[1], dm.doiTuong[dt], tenPhan(q, p, h[0]), q[p][c], v[p][c], q.ten])); }); }); });
+      (l.toCao || []).forEach(function (r) { tc.push(dau.concat([dm.chuThe[r.ct], dm.doiTuong[r.dt], tenNoiDung("toCao", r), dm.ketLuan[r.kl], dm.xuLy[r.xl], r.sl])); });
+      Object.keys(l.donThu || {}).forEach(function (c) { var d = l.donThu[c]; if (tongDon(d)) don.push(dau.concat([dm.chuThe[c], tongDon(d)], Object.keys(dm.donLoai).map(function (k) { return d[k] || 0; }), [d.du || 0], Object.keys(dm.donXuLy).map(function (k) { return d[k] || 0; }))); });
+      Object.keys(l.khieuNai || {}).forEach(function (c) { var d = l.khieuNai[c], v = Object.keys(dm.khieuNai).map(function (k) { return d[k] || 0; }); if (v.some(Boolean)) kn.push(dau.concat([dm.chuThe[c]], v)); });
+      (l.kyLuat || []).forEach(function (r) { kl.push(dau.concat([dm.chuThe[r.ct], dm.doiTuong[r.dt], dm.hinhThuc[r.ht], tenNoiDung("kyLuat", r), r.dt === "dv" ? dm.hanhChinh[r.hc] : "", r.dt === "dv" ? dm.hinhSu[r.hs] : "", r.sl, r.cuv || 0])); });
+      Object.keys(toi.chu).forEach(function (k) { if (l.chu && l.chu[k]) yk.push(dau.concat([toi.chu[k], l.chu[k]])); });
     });
-    taiBang(d, "tong-hop-ktgs-" + tu + (tu === den ? "" : "-den-" + den));
+    var trang = [], phan = [].slice.call(main.querySelectorAll(".phan")), laDv = function (p) { return /^7\. /.test(p.querySelector("h3").textContent); };
+    // Trang đầu: các bảng tổng hợp như trên màn hình; phần tóm tắt bằng chữ nằm ở trang riêng
+    var laBieu = function (p) { return /^Biểu /.test(p.querySelector("h3").textContent); }, xep = function (t, ds) {
+      ds.forEach(function (p) {
+        t.them([[p.querySelector("h3").textContent, K.muc]], 26); var b = p.querySelector("table");
+        if (b) { var v = EXCEL.chepBang(t, b); while (t.rong.length < v.soCot) t.rong.push(15); } else t.them([["Không phát sinh.", K.phu]], 20);
+        t.them([], 12);
+      });
+      t.giu = 3; trang.push(t);
+    };
+    var th = new EXCEL.Trang("Tổng hợp", [52].concat("x".repeat(9).split("").map(function () { return 15; })));
+    th.dauTrang("TỔNG HỢP KIỂM TRA, GIÁM SÁT, KỶ LUẬT ĐẢNG", main.querySelectorAll(".panel p.muted")[0].textContent + " " + phu);
+    xep(th, phan.filter(function (p) { return !laDv(p) && !laBieu(p) && !p.querySelector(".y-kien"); }));
+    phan.filter(laDv).forEach(function (p) {
+      var t = new EXCEL.Trang("Theo đơn vị", [42, 10].concat("x".repeat(8).split("").map(function () { return 13; }))); t.dauTrang("SỐ LIỆU KIỂM TRA, GIÁM SÁT TỪNG ĐƠN VỊ", phu);
+      var v = EXCEL.chepBang(t, p.querySelector("table")); t.giu = v.hetDau; t.lap = [v.dau, v.hetDau]; trang.push(t);
+    });
+    if (phan.some(laBieu)) {
+      var bm = new EXCEL.Trang("Theo biểu mẫu", [78, 16, 16, 16, 16]); bm.dauTrang("SỐ LIỆU THEO TỪNG BIỂU MẪU", phu); xep(bm, phan.filter(laBieu));
+    }
+    var hai = [["Tháng", 11, "giua"], ["Đơn vị", 34, "chu"]], C = giaTri(dm.cot), them = function (ten, tieuDe, cot, ds) { if (ds.length) trang.push(EXCEL.danhSach(ten, tieuDe, phu, hai.concat(cot), ds)); }, cs = function (ten, w) { return [ten, w || 13, "so", true]; };
+    them("Kiểm tra, giám sát", "CÁC CUỘC KIỂM TRA, GIÁM SÁT", [["Chủ thể", 34, "chu"], ["Nhiệm vụ", 44, "chu"]].concat(C.map(function (x) { return cs(x); })), kt);
+    them("Kết quả, nội dung", "KẾT QUẢ, NỘI DUNG KIỂM TRA, GIÁM SÁT", [["Chủ thể", 30, "chu"], ["Nhiệm vụ", 34, "chu"], ["Đối tượng", 15, "chu"], ["Phần", 22, "chu"], ["Chỉ tiêu", 56, "chu"], ["Số lượng", 11, "so"], ["Biểu mẫu", 12, "giua"]], ct);
+    them("Tố cáo", "GIẢI QUYẾT TỐ CÁO", [["Nơi giải quyết", 28, "chu"], ["Đối tượng", 15, "chu"], ["Nội dung tố cáo", 48, "chu"], ["Kết luận", 32, "chu"], ["Kết quả xử lý", 28, "chu"], cs("Số lượt", 11)], tc);
+    them("Đơn thư", "TIẾP NHẬN, XỬ LÝ ĐƠN THƯ", [["Nơi tiếp nhận", 28, "chu"], cs("Tổng số đơn")].concat(giaTri(dm.donLoai).map(function (x) { return cs(x, 14); }), [cs("Đủ điều kiện xử lý", 14)], giaTri(dm.donXuLy).map(function (x) { return cs(x, 14); })), don);
+    them("Khiếu nại kỷ luật", "GIẢI QUYẾT KHIẾU NẠI KỶ LUẬT ĐẢNG", [["Nơi giải quyết", 28, "chu"]].concat(giaTri(dm.khieuNai).map(function (x) { return cs(x, 16); })), kn);
+    them("Kỷ luật", "THI HÀNH KỶ LUẬT ĐẢNG", [["Nơi quyết định", 28, "chu"], ["Đối tượng", 15, "chu"], ["Hình thức", 18, "chu"], ["Nội dung vi phạm", 48, "chu"], ["Xử lý hành chính", 20, "chu"], ["Xử lý hình sự", 20, "chu"], cs("Số lượt", 11), cs("Trong đó cấp ủy viên", 13)], kl);
+    them("Tóm tắt, kiến nghị", "TÓM TẮT, KHÓ KHĂN, KIẾN NGHỊ CỦA CÁC ĐƠN VỊ", [["Phần", 28, "chu"], ["Nội dung", 90, "chu"]], yk);
+    EXCEL.tai(trang, "tong-hop-ktgs-" + tu + (tu === den ? "" : "-den-" + den));
   }
-  function taiBang(d, ten) {
-    // UTF-16 và dấu tab: Excel mở đúng tiếng Việt, đúng cột; chặn ô bắt đầu bằng dấu công thức
-    var s = "\ufeff" + d.map(function (r) { return r.map(function (x) { x = String(x); if (/^[=+\-@\t]/.test(x)) x = "'" + x; return /[\t\n"]/.test(x) ? '"' + x.replace(/"/g, '""') + '"' : x; }).join("\t"); }).join("\r\n");
-    var u = new Uint16Array(s.length); for (var i = 0; i < s.length; i++) u[i] = s.charCodeAt(i);
-    var a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([u], { type: "text/csv" })); a.download = ten + ".csv"; a.click(); setTimeout(function () { URL.revokeObjectURL(a.href); }, 5000);
-  }
-
   /* ---------- Quản trị ---------- */
   var ch = null;
   function taiCh() { return goi("dsCauHinh").then(function (x) { x.donVi.sort(function (a, b) { return a.thuTu - b.thuTu; }); ch = x; }); }
@@ -530,7 +559,7 @@
     moKhoiPhuc: function () { dongHop(); veKhoiPhuc(); }, veVao: veVao,
     thoat: function () { if (nhapDo && !window.confirm("Số liệu vừa nhập chưa gửi và chưa lưu nháp. Vẫn đăng xuất?")) return; goi("dangXuat").catch(function () {}); toi = null; thoat(); },
     taiLai: function () { moMuc(muc); },
-    dong: dongHop, in: function () { window.print(); }, xuat: xuat, xuatTheoDoi: function () { taiBang(theoDoi, "bang-theo-doi-" + ky); },
+    dong: dongHop, in: function () { window.print(); }, xuat: xuat, xuatTheoDoi: xuatTheoDoi,
     guiBang: function (b) { cho(b, goi("guiBang", { ky: ky })).then(function (ten) { bao("Đã gửi bảng tháng " + thang(ky) + " đến email của " + ten + "."); }).catch(function (e) { if (toi) hienLoi(main.firstChild, e); }); },
     dongTK: function () { delete hop.dataset.giu; dongHop(); veTaiKhoan(); },
     luuNhap: function (b) { guiMau(b, true); },
