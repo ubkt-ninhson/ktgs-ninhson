@@ -159,7 +159,7 @@ Mục này mở một Google Form riêng, không cần đăng nhập, không có
 
 ## Mục Báo cáo nhanh hằng tháng
 
-Mục này mở một Google Form riêng cho đảng ủy, UBKT đảng ủy và chi bộ trực thuộc. Báo cáo ghi vào một Sheet nội bộ riêng: không chia sẻ bằng link, không công bố lên web. Muốn đổi Form, sửa địa chỉ ở nút `Mở biểu mẫu báo cáo` trong phần `v-bc` của `index.html`.
+Mục này mở một Google Form riêng cho 07 đảng ủy và 25 chi bộ trực thuộc. Chọn đảng ủy thì Form mở thêm trang nhập kết quả của UBKT đảng ủy. Báo cáo ghi vào một Sheet nội bộ riêng: không chia sẻ bằng link, không công bố lên web. Muốn đổi Form, sửa địa chỉ ở nút `Mở biểu mẫu báo cáo` trong phần `v-bc` của `index.html`.
 
 ## Vận hành hằng ngày
 
