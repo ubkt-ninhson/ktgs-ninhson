@@ -206,6 +206,10 @@ summary b { display: block; font-weight: 600; line-height: 1.45; }
 .answer .rel { white-space: normal; }
 
 /* Kiến nghị, phản ánh */
+.band { display: flex; align-items: center; gap: 18px; }
+.band > div { flex: 1; min-width: 0; }
+.band .btn { flex: none; }
+.bc-go { margin-top: 24px; }
 .pa-ways { display: grid; grid-template-columns: 1.3fr 1fr 1fr; gap: 14px; }
 .pa-ways article { display: flex; flex-direction: column; align-items: flex-start; gap: 9px; padding: 20px; border-radius: 12px; background: var(--soft); }
 .pa-ways article > svg { width: 28px; height: 28px; color: var(--navy); }
@@ -325,6 +329,8 @@ dialog li { margin-bottom: 8px; }
   h2 { font-size: 19px; }
   main { padding-block: 18px 28px; }
   .panel { padding: 18px 16px; }
+  .band { flex-wrap: wrap; gap: 14px; }
+  .band .btn, .bc-go .btn { width: 100%; justify-content: center; }
   .hero .wrap { padding-block: 28px 80px; }
   .hero h2 + p { font-size: 16px; }
   #home-search { margin-top: 18px; }
