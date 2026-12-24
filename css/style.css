@@ -272,3 +272,35 @@ dialog li { margin-bottom: 8px; }
 }
 @media (prefers-reduced-motion: reduce) { #toast { transition: none; } }
 @media print { nav, .hero, .search, .seg, .side, .tabs, .file, .more, #toast { display: none !important; } }
+
+/* Kiến nghị, phản ánh */
+#v-pa .panel + .pa-two, #v-pa .pa-two + .panel { margin-top: 18px; }
+.pa-lead { max-width: 75ch; margin-top: 6px; }
+.pa-ways { display: grid; grid-template-columns: 1.25fr 1fr 1fr; gap: 14px; margin-top: 18px; }
+.pa-ways article { display: flex; flex-direction: column; align-items: flex-start; gap: 8px; padding: 18px; border: 1px solid var(--line); border-radius: 8px; background: var(--soft); }
+.pa-ways .pa-main { background: #fff8f6; border-color: #e3aaa5; }
+.pa-ways h3 { font-size: 18px; }
+.pa-how { margin-top: auto; padding-top: 6px; font-weight: 600; }
+.pa-ways a:not(.btn) { display: inline-flex; align-items: center; min-height: 44px; }
+.pa-two { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; align-items: start; }
+.pa-steps { margin: 12px 0 0; padding-left: 22px; }
+.pa-steps li { padding: 0 0 12px 6px; color: #43516a; }
+.pa-steps li::marker { font-weight: 700; color: var(--red); }
+.pa-steps b { display: block; font-weight: 600; color: var(--ink); }
+.pa-where { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px 24px; margin-bottom: 14px; }
+#noi-nhan { scroll-margin-top: 72px; }
+#fresh { display: none; }
+nav a { padding-inline: 10px; }
+@media (max-width: 1240px) {
+  nav .full { display: none; }
+  nav .short { display: inline; }
+}
+@media (max-width: 1080px) {
+  nav a { padding: 2px; }
+  nav .wrap { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+  .pa-ways, .pa-two { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 600px) {
+  nav a { font-size: 12px; }
+  .pa-where { grid-template-columns: minmax(0, 1fr); }
+}
