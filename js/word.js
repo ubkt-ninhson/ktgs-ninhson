@@ -37,18 +37,38 @@
     // Đoạn cuối bắt buộc sau bảng, thu nhỏ để không đẩy thêm trang
     return h + '<w:p><w:pPr><w:spacing w:before="0" w:after="0" w:line="20" w:lineRule="exact"/><w:rPr><w:sz w:val="2"/></w:rPr></w:pPr></w:p>';
   }
-  function tai(v) {
+  /** Phiếu giao tài khoản: mỗi nơi một trang. ds: [{ ma, ten, mk }] */
+  function phieu(ds, url, ngay) {
+    var cach = function (n) { return '<w:spacing w:before="' + n + '" w:after="0"/>'; }, vien = ["top", "left", "bottom", "right", "insideH", "insideV"].map(function (c) { return "<w:" + c + ' w:val="single" w:sz="4" w:space="0" w:color="auto"/>'; }).join("");
+    return ds.map(function (t, i) {
+      var g = function (chu, k, them) { return p(r(chu, k), "center", them); };
+      var dong = [["Đơn vị, cá nhân", t.ten], ["Địa chỉ trang", url], ["Tên đăng nhập", t.ma, 16], ["Mật khẩu tạm", t.mk, 16], ["Ngày cấp", ngay]].map(function (x) {
+        return "<w:tr><w:trPr><w:cantSplit/></w:trPr>" + o(2700, p(r(x[0]), "left")) + o(6655, p(r(x[1], x[2] ? { d: 1, co: x[2] } : {}), "left")) + "</w:tr>";
+      }).join("");
+      return g("ĐẢNG ỦY XÃ NINH SƠN", {}, i ? "<w:pageBreakBefore/>" : "") + g("ỦY BAN KIỂM TRA", { d: 1 }) + g("PHIẾU GIAO TÀI KHOẢN", { d: 1, co: 16 }, cach(360)) + g("Hệ thống báo cáo kiểm tra, giám sát, kỷ luật đảng", { d: 1 }) + p("", "left") +
+        '<w:tbl><w:tblPr><w:tblW w:w="9355" w:type="dxa"/><w:tblBorders>' + vien + '</w:tblBorders><w:tblLayout w:type="fixed"/><w:tblCellMar><w:top w:w="100" w:type="dxa"/><w:left w:w="120" w:type="dxa"/><w:bottom w:w="100" w:type="dxa"/><w:right w:w="120" w:type="dxa"/></w:tblCellMar></w:tblPr><w:tblGrid><w:gridCol w:w="2700"/><w:gridCol w:w="6655"/></w:tblGrid>' + dong + "</w:tbl>" +
+        p(r("Cách dùng", { d: 1 }), "both", cach(240)) + [
+          "1. Mở địa chỉ trang, nhập đúng tên đăng nhập và mật khẩu tạm, kể cả dấu gạch nối. Nhập sai 5 lần thì tài khoản tạm khóa 15 phút.",
+          "2. Lần đăng nhập đầu, hệ thống yêu cầu đổi mật khẩu. Mật khẩu mới có ít nhất 8 ký tự, gồm cả chữ và số, không chứa tên đăng nhập.",
+          "3. Phiếu này chỉ dành cho nơi có tên ở trên. Không chuyển tiếp, không gửi vào nhóm chung; đổi mật khẩu xong thì hủy phiếu.",
+          "4. Quên mật khẩu hoặc đăng nhập không được thì liên hệ Ủy ban Kiểm tra Đảng ủy xã để được cấp lại."
+        ].map(function (c) { return p(r(c), "both", CACH + LUI); }).join("");
+    }).join("");
+  }
+  /** Tệp Word phiếu giao tài khoản, không đánh số trang. */
+  function tepPhieu(ds, url, ngay) { chuThich = []; return dongTep(phieu(ds, url, ngay), true); }
+  function tai(v) { chuThich = []; EXCEL.taiVe(dongTep(noiDung(v)), v.ten + ".docx"); }
+  function dongTep(nd, khongSo) {
     var P = "http://schemas.openxmlformats.org/package/2006/", R = "http://schemas.openxmlformats.org/officeDocument/2006/relationships", M = "application/vnd.openxmlformats-officedocument.wordprocessingml.", F = '<w:rFonts w:ascii="Times New Roman" w:hAnsi="Times New Roman" w:eastAsia="Times New Roman" w:cs="Times New Roman"/>';
-    chuThich = []; var nd = noiDung(v), co = chuThich.length > 0;
-    var b = EXCEL.nen([
+    var co = chuThich.length > 0;
+    return EXCEL.nen([
       ["[Content_Types].xml", D + '<Types xmlns="' + P + 'content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/word/document.xml" ContentType="' + M + 'document.main+xml"/><Override PartName="/word/styles.xml" ContentType="' + M + 'styles+xml"/><Override PartName="/word/header1.xml" ContentType="' + M + 'header+xml"/>' + (co ? '<Override PartName="/word/footnotes.xml" ContentType="' + M + 'footnotes+xml"/><Override PartName="/word/settings.xml" ContentType="' + M + 'settings+xml"/>' : "") + '</Types>'],
       ["_rels/.rels", D + '<Relationships xmlns="' + P + 'relationships"><Relationship Id="rId1" Type="' + R + '/officeDocument" Target="word/document.xml"/></Relationships>'],
       ["word/_rels/document.xml.rels", D + '<Relationships xmlns="' + P + 'relationships"><Relationship Id="rId1" Type="' + R + '/styles" Target="styles.xml"/><Relationship Id="rId2" Type="' + R + '/header" Target="header1.xml"/>' + (co ? '<Relationship Id="rId3" Type="' + R + '/footnotes" Target="footnotes.xml"/><Relationship Id="rId4" Type="' + R + '/settings" Target="settings.xml"/>' : "") + '</Relationships>'],
       ["word/styles.xml", D + "<w:styles" + W + "><w:docDefaults><w:rPrDefault><w:rPr>" + F + '<w:sz w:val="28"/><w:szCs w:val="28"/><w:lang w:val="vi-VN"/></w:rPr></w:rPrDefault><w:pPrDefault><w:pPr><w:spacing w:before="0" w:after="0" w:line="240" w:lineRule="auto"/></w:pPr></w:pPrDefault></w:docDefaults><w:style w:type="paragraph" w:default="1" w:styleId="Normal"><w:name w:val="Normal"/><w:rPr>' + F + '<w:sz w:val="28"/></w:rPr></w:style></w:styles>'],
       ["word/header1.xml", D + "<w:hdr" + W + ">" + p('<w:r><w:fldChar w:fldCharType="begin"/></w:r><w:r><w:instrText xml:space="preserve"> PAGE </w:instrText></w:r><w:r><w:fldChar w:fldCharType="separate"/></w:r><w:r><w:t>2</w:t></w:r><w:r><w:fldChar w:fldCharType="end"/></w:r>', "center") + "</w:hdr>"],
-      ["word/document.xml", D + "<w:document" + W + ' xmlns:r="' + R + '"><w:body>' + nd + '<w:sectPr><w:headerReference w:type="default" r:id="rId2"/><w:pgSz w:w="11906" w:h="16838"/><w:pgMar w:top="1134" w:right="850" w:bottom="1134" w:left="1701" w:header="567" w:footer="567" w:gutter="0"/><w:titlePg/></w:sectPr></w:body></w:document>']
+      ["word/document.xml", D + "<w:document" + W + ' xmlns:r="' + R + '"><w:body>' + nd + '<w:sectPr>' + (khongSo ? "" : '<w:headerReference w:type="default" r:id="rId2"/>') + '<w:pgSz w:w="11906" w:h="16838"/><w:pgMar w:top="1134" w:right="850" w:bottom="1134" w:left="1701" w:header="567" w:footer="567" w:gutter="0"/><w:titlePg/></w:sectPr></w:body></w:document>']
     ].concat(co ? [["word/footnotes.xml", tepChuThich()], ["word/settings.xml", D + "<w:settings" + W + '><w:footnotePr><w:footnote w:id="-1"/><w:footnote w:id="0"/></w:footnotePr><w:compat><w:compatSetting w:name="compatibilityMode" w:uri="http://schemas.microsoft.com/office/word" w:val="15"/></w:compat></w:settings>']] : []), M + "document");
-    EXCEL.taiVe(b, v.ten + ".docx");
   }
-  window.WORD = { tai: tai };
+  window.WORD = { tai: tai, tepPhieu: tepPhieu };
 })();

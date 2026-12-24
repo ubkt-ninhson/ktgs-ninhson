@@ -535,7 +535,7 @@
       var chua = ch.taiKhoan.filter(function (t) { return !t.coMatKhau && t.hoatDong; }), tam = dsTam();
       main.innerHTML = '<section class="panel"><div class="head-row"><h2>Tài khoản (' + ch.taiKhoan.length + ")</h2>" + nut("themTK", "Thêm tài khoản", "red nho") + "</div>" +
         (chua.length ? '<p class="warn">' + chua.length + " tài khoản chưa có mật khẩu nên chưa đăng nhập được.</p>" + '<div class="nut">' + nut("capTatCa", "Cấp mật khẩu tạm cho " + chua.length + " tài khoản", "line nho") + "</div>" : "") +
-        (tam.length ? '<p class="muted">' + tam.length + " tài khoản đang dùng mật khẩu tạm. Mật khẩu đã cấp không xem lại được; mất danh sách thì cấp lại.</p>" + '<div class="nut">' + nut("capLaiTam", "Cấp lại và xem mật khẩu tạm của " + tam.length + " tài khoản", "line nho") + "</div>" : "") +
+        (tam.length ? '<p class="muted">' + tam.length + " tài khoản đang dùng mật khẩu tạm. Mật khẩu đã cấp không xem lại được; mất danh sách thì cấp lại. Cấp xong, tải được phiếu Word để gửi từng nơi.</p>" + '<div class="nut">' + nut("capLaiTam", "Cấp lại và xem mật khẩu tạm của " + tam.length + " tài khoản", "line nho") + "</div>" : "") +
         khung('<table class="ds"><thead><tr><th>Cơ quan, cá nhân</th><th>Vai trò</th><th>Tình trạng</th><th>Đăng nhập gần nhất</th><th></th></tr></thead><tbody>' + ch.taiKhoan.map(function (t) {
           var m = 'data-ma="' + esc(t.ma) + '"';
           return "<tr><td>" + esc(t.ten) + "<small>" + esc(t.ma) + "</small></td><td>" + toi.dm.vaiTro[t.vaiTro] + "</td><td>" + (!t.hoatDong ? '<span class="tag old">Đã khóa</span>' : !t.coMatKhau ? '<span class="tag none">Chưa cấp mật khẩu</span>' : t.phaiDoi ? '<span class="tag new">Đang dùng mật khẩu tạm</span>' : '<span class="tag ok">Đang dùng</span>') +
@@ -554,15 +554,21 @@
       '<div id="o-mail"' + (t.vaiTro === "don_vi" ? " hidden" : "") + ">" + o("Email nhận báo cáo", '<input name="email" type="email" maxlength="120" value="' + esc(t.email) + '">', "Khi đồng chí này phụ trách tổng hợp, mỗi báo cáo đơn vị gửi có thư báo đến địa chỉ này.") + "</div></div>" +
       '<label class="chon"><input type="checkbox" name="hoatDong"' + (t.hoatDong ? " checked" : "") + '>Cho phép đăng nhập</label><div class="nut"><button class="btn red">Lưu</button>' + nut("dong", "Hủy") + (moi || qt ? "" : nut("xoaTK", "Xóa tài khoản", "line xoa", 'data-ma="' + esc(t.ma) + '"')) + "</div></form>");
   }
+  var vuaCap = []; // mật khẩu vừa cấp, chỉ giữ đến khi đóng bảng
+  function wordMK(tach) {
+    var url = location.origin + location.pathname, n = new Date(), hai = function (x) { return ("0" + x).slice(-2); }, ngay = hai(n.getDate()) + "/" + hai(n.getMonth() + 1) + "/" + n.getFullYear();
+    if (!tach) { EXCEL.taiVe(WORD.tepPhieu(vuaCap, url, ngay), "phieu-tai-khoan" + (vuaCap.length === 1 ? "-" + vuaCap[0].ma : "") + ".docx"); return Promise.resolve(); }
+    return Promise.all(vuaCap.map(function (t) { return WORD.tepPhieu([t], url, ngay).arrayBuffer().then(function (x) { return ["phieu-tai-khoan-" + t.ma + ".docx", new Uint8Array(x)]; }); })).then(function (tep) { EXCEL.taiVe(EXCEL.nen(tep, "application/zip"), "phieu-tai-khoan-tung-noi.zip"); });
+  }
   function capMatKhau(b, ds) {
     var ra = [], chu = b.textContent;
     return cho(b, ds.reduce(function (p, t, i) {
       return p.then(function () { b.textContent = "Đang tạo " + (i + 1) + "/" + ds.length; var mk = matKhauTam(); return bam(t.ma, mk).then(function (k) { ra.push({ ma: t.ma, ten: t.ten, mk: mk, khoa: k }); }); });
     }, Promise.resolve()).then(function () { return goi("datMatKhau", { ds: ra.map(function (x) { return { ma: x.ma, khoa: x.khoa }; }) }); })).then(function () {
-      var url = location.origin + location.pathname;
-      moHop('<h2 id="hop-h">Mật khẩu tạm</h2><p class="warn khong-in"><b>Chỉ hiện một lần.</b> In ra rồi giao tận tay từng nơi, không gửi chung vào nhóm. Lần đăng nhập đầu phải đổi mật khẩu.</p>' + ra.map(function (x) {
+      var url = location.origin + location.pathname; vuaCap = ra;
+      moHop('<h2 id="hop-h">Mật khẩu tạm</h2><p class="warn khong-in"><b>Chỉ hiện một lần.</b> Tải phiếu Word hoặc in ngay, rồi giao riêng từng nơi, không gửi chung vào nhóm. Lần đăng nhập đầu phải đổi mật khẩu.</p><div class="nut khong-in" style="margin-bottom:16px">' + (ra.length > 1 ? nut("wordMKTach", "Tải từng tệp Word để gửi riêng", "red") + nut("wordMK", "Tải một tệp Word để in") : nut("wordMK", "Tải phiếu Word", "red")) + nut("in", "In phiếu") + nut("dongTK", "Đã lưu xong, đóng") + "</div>" + ra.map(function (x) {
         return '<div class="hang phieu"><div><b>' + esc(x.ten) + "</b><br>" + esc(url) + '</div><div>Tên đăng nhập<br><span class="mk">' + esc(x.ma) + '</span></div><div>Mật khẩu tạm<br><span class="mk">' + x.mk + "</span></div></div>";
-      }).join("") + '<div class="nut khong-in">' + nut("in", "In phiếu", "red") + nut("dongTK", "Đã lưu xong, đóng") + "</div>", true);
+      }).join(""), true);
       hop.dataset.giu = "1";
     }).catch(function (e) { b.textContent = chu; if (toi) hienLoi(b.closest("section, dialog"), e); });
   }
@@ -611,7 +617,8 @@
     taiLai: function () { moMuc(muc); },
     dong: dongHop, in: function () { window.print(); }, xuat: xuat, xuatTheoDoi: xuatTheoDoi,
     guiBang: function (b) { cho(b, goi("guiBang", { ky: ky })).then(function (ten) { bao("Đã gửi bảng tháng " + thang(ky) + " đến email của " + ten + "."); }).catch(function (e) { if (toi) hienLoi(main.firstChild, e); }); },
-    dongTK: function () { delete hop.dataset.giu; dongHop(); veTaiKhoan(); },
+    wordMK: function () { wordMK(); bao("Đã tải phiếu Word."); }, wordMKTach: function (b) { cho(b, wordMK(true)).then(function () { bao("Đã tải tệp nén gồm " + vuaCap.length + " phiếu. Mở tệp nén rồi gửi mỗi nơi đúng phiếu của mình."); }).catch(function (e) { hienLoi(hop, e); }); },
+    dongTK: function () { vuaCap = []; delete hop.dataset.giu; dongHop(); veTaiKhoan(); },
     luuNhap: function (b) { guiMau(b, true); },
     themToCao: function () { themHang("toCao", hangToCao); }, themKyLuat: function () { themHang("kyLuat", hangKyLuat); },
     boHang: function (b) { b.closest(".hang").remove(); nhapDo = true; tinhTong(); },

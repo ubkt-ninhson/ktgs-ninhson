@@ -106,7 +106,7 @@
   function nen(tep, loai) {
     var ra = [], muc = [], vt = 0, d = new Date(), ngay = ((d.getFullYear() - 1980) << 9) | ((d.getMonth() + 1) << 5) | d.getDate(), gio = (d.getHours() << 11) | (d.getMinutes() << 5);
     tep.forEach(function (f) {
-      var ten = new TextEncoder().encode(f[0]), b = new TextEncoder().encode(f[1]), chung = [[20, 2], [0x800, 2], [0, 2], [gio, 2], [ngay, 2], [crc(b), 4], [b.length, 4], [b.length, 4], [ten.length, 2], [0, 2]];
+      var ten = new TextEncoder().encode(f[0]), b = f[1] instanceof Uint8Array ? f[1] : new TextEncoder().encode(f[1]), chung = [[20, 2], [0x800, 2], [0, 2], [gio, 2], [ngay, 2], [crc(b), 4], [b.length, 4], [b.length, 4], [ten.length, 2], [0, 2]];
       var h = so([[0x04034b50, 4]].concat(chung)); ra.push(h, ten, b);
       muc.push(so([[0x02014b50, 4], [20, 2]].concat(chung, [[0, 2], [0, 2], [0, 2], [0, 4], [vt, 4]])), ten); vt += h.length + ten.length + b.length;
     });
