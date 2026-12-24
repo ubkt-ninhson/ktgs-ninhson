@@ -386,6 +386,9 @@
   function congO(ds) { var t = { cuoc: 0, tcd: 0, dv: 0, cuv: 0 }; ds.forEach(function (x) { Object.keys(t).forEach(function (k) { t[k] += x[k] || 0; }); }); return t; }
   /** Lấy các dòng số của một khối; loai: "kt" cộng mọi loại kiểm tra, "gs" là giám sát. */
   function lay(b, khoi, loai) { var g = (b.duLieu.bang || {})[khoi] || {}; return Object.keys(g).filter(function (k) { return k.indexOf(loai) === 0; }).map(function (k) { return g[k]; }); }
+  function wordTongHop(b, phan) {
+    cho(b, goi("taiWordTongHop", { ky: kyTh, tu: tu, den: den, phan: phan })).then(function (x) { WORD.tai(x.vb); bao("Đã tải bản Word từ " + x.nhan + "/" + x.phai + " báo cáo đã tiếp nhận." + (x.du ? "" : " Số liệu chưa đủ, xem danh sách đơn vị còn thiếu trong bản Word.")); }).catch(function (e) { if (toi) hienLoi(main.firstChild, e); });
+  }
   function veTongHop() {
     den = den || kyNay(); tu = tu || den;
     if (kyTh) { var kh = khoangKy(kyTh); tu = kh[0]; den = kh[1]; }
@@ -465,7 +468,7 @@
       });
       var gui = {}; bc.forEach(function (b) { gui[b.donVi + b.ky] = 1; });
       var thieu = 0, soKy = (den.slice(0, 4) - tu.slice(0, 4)) * 12 + (den.slice(5) - tu.slice(5)) + 1; phai.forEach(function (d) { thieu += soKy - bc.filter(function (b) { return b.donVi === d.ma; }).length; });
-      main.innerHTML = '<section class="panel khong-in"><div class="loc">' + o("Kỳ", '<select data-doi="kyTh">' + chon(dsKyDon(), kyTh, "Chọn theo tháng") + "</select>") + o("Từ tháng", '<select data-doi="tu">' + chon(dsKy(), tu) + "</select>") + o("Đến tháng", '<select data-doi="den">' + chon(dsKy(), den) + "</select>") + nut("in", "In tổng hợp") + nut("xuat", "Tải bảng Excel") + "</div></section>" +
+      main.innerHTML = '<section class="panel khong-in"><div class="loc">' + o("Kỳ", '<select data-doi="kyTh">' + chon(dsKyDon(), kyTh, "Chọn theo tháng") + "</select>") + o("Từ tháng", '<select data-doi="tu">' + chon(dsKy(), tu) + "</select>") + o("Đến tháng", '<select data-doi="den">' + chon(dsKy(), den) + "</select>") + nut("in", "In tổng hợp") + nut("xuat", "Tải bảng Excel") + nut("wordTh", "Tải Word tổng hợp", "red") + nut("nhanXet", "Tải nhận xét của cơ sở") + '</div><p class="muted">Bản Word chỉ cộng báo cáo đã tiếp nhận; phần việc của cấp xã để trống cho UBKT ghi.</p></section>' +
         '<section class="panel"><h2>Tổng hợp kiểm tra, giám sát, kỷ luật đảng ' + (kyTh ? dsKyDon()[kyTh].charAt(0).toLowerCase() + dsKyDon()[kyTh].slice(1) + " (báo cáo tháng " + thang(tu) + " đến " + thang(den) + ")" : tu === den ? "tháng " + thang(tu) : "từ tháng " + thang(tu) + " đến tháng " + thang(den)) + '</h2><p class="muted">Gồm ' + bc.length + " báo cáo đã gửi" + (thieu > 0 ? ", còn thiếu " + thieu + " báo cáo nên số liệu chưa đủ" : ", đủ các đơn vị phải báo cáo") + ".</p>" + h.join("") + "</section>";
     });
   }
@@ -614,7 +617,7 @@
     boHang: function (b) { b.closest(".hang").remove(); nhapDo = true; tinhTong(); },
     xemCuaToi: function (b) { var x = cuaKy(b.dataset.ky); moHop('<h2 id="hop-h">Báo cáo tháng ' + thang(x.ky) + "</h2><p>" + esc(toi.donVi.ten) + " " + nhan(x.trangThai) + "</p>" + xemBaoCao(x.duLieu, toi.donVi.loai) + '<div class="nut khong-in">' + nutWord(x, toi.donVi.loai) + nut("in", "In") + nut("dong", "Đóng") + "</div>", true); },
     taiWord: function (b) { cho(b, goi("taiWord", { khoaBC: b.dataset.khoa })).then(function (v) { WORD.tai(v); bao("Đã tải bản Word. Đơn vị rà soát, điền chỗ trống, ký và gửi kèm biểu số liệu theo quy định."); }).catch(function (e) { if (toi) hienLoi(hop.open ? hop : main.firstChild, e); }); },
-    wordKy: wordKy, chepThang: chepThang,
+    wordKy: wordKy, chepThang: chepThang, wordTh: function (b) { wordTongHop(b, "baoCao"); }, nhanXet: function (b) { wordTongHop(b, "nhanXet"); },
     xemKy: function (b) { var d = xemKy.dong.filter(function (x) { return x.donVi === b.dataset.ma; })[0]; moHop('<h2 id="hop-h">' + esc(d.ten) + "</h2><p>Số liệu đã cộng " + esc(xemKy.ky.ten) + "</p>" + (xemBaoCao(d.duLieu, d.loai) || '<p class="empty">Chưa có số liệu được tiếp nhận.</p>') + '<div class="nut khong-in">' + nut("in", "In") + nut("dong", "Đóng") + "</div>", true); },
     suaCuaToi: function (b) { ky = b.dataset.ky; moMuc("nhap"); },
     xemBC: function (b) { hopBaoCao(xem.baoCao.filter(function (x) { return x.khoa === b.dataset.khoa; })[0]); },
