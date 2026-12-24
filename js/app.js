@@ -19,6 +19,11 @@
     ticket: "ticket_code", created: "created_at", unit: "unit_name", category: "category",
     question: "question", status: "status", answer: "answer", pub: "is_public_faq"
   };
+  // Tiêu đề tiếng Việt của cùng bảng (đã bỏ dấu); trang nhận cả hai cách ghi
+  var FAQ_COLS_VI = {
+    ticket: "ma_phieu", created: "ngay_gui", unit: "don_vi", category: "linh_vuc",
+    question: "cau_hoi", status: "trang_thai", answer: "tra_loi", pub: "dang_cong_khai"
+  };
   var CATS = { kiem_tra: "Kiểm tra", giam_sat: "Giám sát", ky_luat: "Kỷ luật", bieu_mau: "Biểu mẫu", huong_dan: "Hướng dẫn" };
   var SYS = { dang: "Văn bản Đảng", nha_nuoc: "Văn bản Nhà nước" };
   var LEVELS = { trung_uong: "Trung ương", tinh: "Tỉnh", xa: "Đảng ủy xã" };
@@ -124,7 +129,8 @@
     });
   }
   function toFaqs(text) {
-    var all = K.csvToObjects(text, FAQ_COLS, ["question", "pub"]);
+    var vi = fold(text.split("\n")[0]).indexOf("cau hoi") !== -1;
+    var all = K.csvToObjects(text, vi ? FAQ_COLS_VI : FAQ_COLS, ["question", "pub"]);
     var list = all.filter(function (f) { return f.question && K.isTrue(f.pub); });
     list.forEach(function (f) {
       f.cat = slug(f.category);
