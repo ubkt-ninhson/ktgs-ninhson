@@ -103,7 +103,7 @@
   var BANG_CRC = []; for (var i = 0; i < 256; i++) { var c = i; for (var j = 0; j < 8; j++) c = c & 1 ? (c >>> 1) ^ 0xEDB88320 : c >>> 1; BANG_CRC[i] = c >>> 0; }
   function crc(b) { var r = 0xFFFFFFFF; for (var n = 0; n < b.length; n++) r = BANG_CRC[(r ^ b[n]) & 255] ^ (r >>> 8); return (r ^ 0xFFFFFFFF) >>> 0; }
   function so(ds) { var b = []; ds.forEach(function (d) { for (var n = 0; n < d[1]; n++) b.push((d[0] >>> (8 * n)) & 255); }); return new Uint8Array(b); }
-  function nen(tep) {
+  function nen(tep, loai) {
     var ra = [], muc = [], vt = 0, d = new Date(), ngay = ((d.getFullYear() - 1980) << 9) | ((d.getMonth() + 1) << 5) | d.getDate(), gio = (d.getHours() << 11) | (d.getMinutes() << 5);
     tep.forEach(function (f) {
       var ten = new TextEncoder().encode(f[0]), b = new TextEncoder().encode(f[1]), chung = [[20, 2], [0x800, 2], [0, 2], [gio, 2], [ngay, 2], [crc(b), 4], [b.length, 4], [b.length, 4], [ten.length, 2], [0, 2]];
@@ -111,8 +111,9 @@
       muc.push(so([[0x02014b50, 4], [20, 2]].concat(chung, [[0, 2], [0, 2], [0, 2], [0, 4], [vt, 4]])), ten); vt += h.length + ten.length + b.length;
     });
     var dai = muc.reduce(function (s, b) { return s + b.length; }, 0);
-    return new Blob(ra.concat(muc, [so([[0x06054b50, 4], [0, 2], [0, 2], [tep.length, 2], [tep.length, 2], [dai, 4], [vt, 4], [0, 2]])]), { type: "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet" });
+    return new Blob(ra.concat(muc, [so([[0x06054b50, 4], [0, 2], [0, 2], [tep.length, 2], [tep.length, 2], [dai, 4], [vt, 4], [0, 2]])]), { type: loai || "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet" });
   }
+  function taiVe(b, ten) { var a = document.createElement("a"); a.href = URL.createObjectURL(b); a.download = ten; a.click(); setTimeout(function () { URL.revokeObjectURL(a.href); }, 5000); }
   function tai(trang, ten) {
     var P = "http://schemas.openxmlformats.org/package/2006/", R = "http://schemas.openxmlformats.org/officeDocument/2006/relationships", D = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>', M = "application/vnd.openxmlformats-officedocument.spreadsheetml.";
     var lap = trang.map(function (t, i) { return (t.loc ? '<definedName name="_xlnm._FilterDatabase" localSheetId="' + i + '" hidden="1">\'' + x(t.ten) + "'!" + t.loc.replace(/([A-Z]+)(\d+)/g, "$$$1$$$2") + "</definedName>" : "") + (t.lap ? '<definedName name="_xlnm.Print_Titles" localSheetId="' + i + '">\'' + x(t.ten) + "'!$" + t.lap[0] + ":$" + t.lap[1] + "</definedName>" : ""); }).join("");
@@ -123,7 +124,7 @@
       ["xl/_rels/workbook.xml.rels", D + '<Relationships xmlns="' + P + 'relationships">' + trang.map(function (t, i) { return '<Relationship Id="rId' + (i + 1) + '" Type="' + R + '/worksheet" Target="worksheets/sheet' + (i + 1) + '.xml"/>'; }).join("") + '<Relationship Id="rId' + (trang.length + 1) + '" Type="' + R + '/styles" Target="styles.xml"/></Relationships>'],
       ["xl/styles.xml", kieu()]
     ].concat(trang.map(function (t, i) { return ["xl/worksheets/sheet" + (i + 1) + ".xml", t.xml(!i)]; })));
-    var a = document.createElement("a"); a.href = URL.createObjectURL(b); a.download = ten + ".xlsx"; a.click(); setTimeout(function () { URL.revokeObjectURL(a.href); }, 5000);
+    taiVe(b, ten + ".xlsx");
   }
-  window.EXCEL = { K: K, Trang: Trang, danhSach: danhSach, chepBang: chepBang, tai: tai };
+  window.EXCEL = { K: K, Trang: Trang, danhSach: danhSach, chepBang: chepBang, tai: tai, nen: nen, taiVe: taiVe };
 })();
