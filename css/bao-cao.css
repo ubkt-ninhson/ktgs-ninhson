@@ -1,0 +1,105 @@
+/* Trang báo cáo có đăng nhập; dùng chung màu, nút, bảng với style.css */
+textarea { font: inherit; color: inherit; }
+.bc main { min-height: 55vh; outline: 0; }
+.toi { display: flex; align-items: center; gap: 10px; margin-left: auto; font-size: 14px; }
+.toi b { display: block; font-size: 15px; font-weight: 600; }
+.toi .btn { min-height: 42px; padding-inline: 14px; font-size: 15px; white-space: nowrap; }
+.muc-bao { background: #fff; border-top: 1px solid var(--line); box-shadow: 0 4px 12px rgba(15, 45, 79, .05); }
+.muc-bao .tabs { margin-top: 0; border: 0; }
+.bc h2 + .muted { margin-top: 4px; }
+
+/* Ô nhập */
+.o { display: grid; gap: 5px; align-content: start; font-size: 15px; font-weight: 500; }
+.o small { font-weight: 400; font-size: 14px; color: var(--muted); }
+.o input, .o select, .o textarea, .hang select, .hang input, .gon { width: 100%; min-height: 46px; padding: 8px 12px; border: 1px solid var(--edge); border-radius: 10px; background: #fff; font-weight: 400; font-size: 16px; }
+.o textarea { min-height: 92px; line-height: 1.5; resize: vertical; }
+.chon { display: flex; align-items: center; gap: 10px; min-height: 44px; font-size: 16px; }
+.chon input { flex: none; width: 20px; height: 20px; accent-color: var(--red); }
+.luoi { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 16px; margin-top: 16px; }
+.nut { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-top: 20px; }
+.nho { min-height: 40px; padding: 5px 14px; font-size: 15px; }
+.xoa { border-color: #e4b4ae; color: #a01717; }
+.loi { margin-top: 16px; padding: 12px 16px; border: 1px solid #efc3bb; border-radius: 10px; background: #fcebe8; color: #8d1f14; }
+.loi ul { padding-left: 20px; }
+.bc .warn { margin: 16px 0 0; }
+.vao { width: min(440px, 100%); margin: 24px auto; }
+.vao form { display: grid; gap: 16px; margin-top: 18px; }
+.vao .btn { width: 100%; }
+.vao .phu { justify-self: center; border: 0; background: none; color: var(--blue); text-decoration: underline; min-height: 40px; }
+
+/* Bảng số liệu */
+.so { width: 100%; border-collapse: collapse; font-size: 15px; }
+.so th, .so td { padding: 8px; border: 1px solid var(--line); text-align: center; line-height: 1.35; font-variant-numeric: tabular-nums; }
+.so thead th { background: var(--soft); font-size: 14px; font-weight: 600; }
+.so tbody th, .so .trai { text-align: left; font-weight: 500; }
+.so tfoot th, .so tfoot td, .so .cong { background: var(--soft); font-weight: 600; }
+.so input { width: 64px; min-height: 42px; padding: 4px; border: 1px solid var(--edge); border-radius: 8px; background: #fff; font-size: 16px; text-align: center; }
+.so input:not(:placeholder-shown), .hang input:not(:placeholder-shown) { border-color: var(--navy); background: #f3f8fe; font-weight: 600; }
+.so .khong { color: #a3adbb; }
+.phan + .phan, .phan-dau + .phan { margin-top: 22px; }
+.phan h3 { margin-bottom: 10px; }
+.bc h2 + .frame, .head-row + .frame, .bc p + .frame, .nut + .frame, .bc p + .phan { margin-top: 16px; }
+.phan > .muted { margin: -6px 0 10px; font-size: 15px; }
+.bc details { background: #fff; }
+.bc details > div { padding: 4px 16px 16px; }
+.bc summary b { display: inline; margin-right: 8px; }
+
+/* Dòng thêm: tố cáo, kỷ luật */
+.hang { position: relative; display: grid; grid-template-columns: repeat(auto-fit, minmax(185px, 1fr)); gap: 10px 12px; margin-top: 12px; padding: 14px; border: 1px solid var(--line); border-radius: 10px; background: var(--soft); }
+.hang .o { font-size: 14px; }
+.hang .so-luot { max-width: 130px; }
+.hang .btn { align-self: end; justify-self: start; }
+
+/* Danh sách, tổng hợp */
+.loc { display: flex; flex-wrap: wrap; align-items: end; gap: 12px; }
+.loc .o { flex: 0 1 170px; }
+.loc .btn { min-height: 46px; }
+.dem { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; margin-top: 18px; }
+.dem div { padding: 12px 16px; border-radius: 10px; background: var(--soft); font-size: 15px; color: var(--text); }
+.dem b { display: block; font-size: 26px; line-height: 1.25; font-weight: 700; color: var(--ink); font-variant-numeric: tabular-nums; }
+.ds { width: 100%; border-collapse: collapse; font-size: 15px; }
+.ds th { padding: 10px; background: var(--soft); font-size: 14px; font-weight: 600; text-align: left; white-space: nowrap; }
+.ds td { padding: 10px; border-top: 1px solid var(--line); }
+.ds .btn { white-space: nowrap; }
+.ds small { display: block; color: var(--muted); font-size: 14px; }
+.ds .nhom td { background: #fafbfd; font-weight: 600; color: var(--red); }
+.ds .gon { min-width: 190px; min-height: 42px; }
+.ds .viec { display: flex; gap: 8px; justify-content: flex-end; }
+.mk { font-family: Consolas, "Courier New", monospace; font-size: 17px; letter-spacing: .04em; }
+.y-kien { padding-left: 20px; }
+.y-kien li { margin-top: 8px; white-space: pre-line; }
+.bc dialog { width: min(720px, calc(100vw - 32px)); max-height: calc(100vh - 32px); overflow-y: auto; }
+.bc dialog.rong { width: min(1000px, calc(100vw - 32px)); }
+
+@media (max-width: 900px) {
+  .bc { padding-bottom: 0; }
+  .bc #toast { bottom: 24px; }
+  /* Bảng nhập đổi thành từng thẻ, mỗi ô có tên riêng */
+  .nhap thead { display: none; }
+  .nhap, .nhap tbody { display: block; }
+  .nhap tr { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px 14px; padding: 12px 0; border-top: 1px solid var(--line); }
+  .nhap th, .nhap td { padding: 0; border: 0; text-align: left; }
+  .nhap tbody th { grid-column: 1 / -1; font-weight: 600; }
+  .nhap td.khong { display: none; }
+  .nhap td::before { content: attr(data-ten); display: block; margin-bottom: 4px; font-size: 14px; color: var(--text); }
+  .nhap input { width: 100%; }
+  .dem { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .bc .frame { border: 1px solid var(--line); border-radius: 10px; }
+  .bc .frame.trong { border: 0; }
+}
+@media (max-width: 600px) {
+  .bc .mast .wrap { flex-wrap: wrap; }
+  .toi { width: 100%; margin: 0; justify-content: space-between; }
+  .nut .btn:not(.nho) { width: 100%; }
+}
+@media print {
+  .bc header, .muc-bao, .bc footer, .khong-in, .bc #toast { display: none !important; }
+  .bc { background: #fff; }
+  .bc .panel { padding: 0; border: 0; box-shadow: none; }
+  .bc .frame { overflow: visible; }
+  .bc tr { break-inside: avoid; }
+  /* Đang mở hộp thoại thì chỉ in hộp thoại */
+  .bc:has(dialog[open]) main { display: none; }
+  .bc dialog[open] { position: static; width: auto !important; max-height: none; overflow: visible; padding: 0; }
+  .phieu { break-inside: avoid; }
+}

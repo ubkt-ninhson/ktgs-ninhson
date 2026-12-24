@@ -252,6 +252,7 @@ footer { background: var(--navy); color: #ccd8e6; font-size: 15px; }
 .foot a { display: flex; align-items: center; min-height: 34px; color: #ccd8e6; text-decoration: none; }
 .foot a:hover { color: #fff; text-decoration: underline; }
 .foot p + p { margin-top: 6px; }
+.ban-quyen { padding-block: 16px; border-top: 1px solid rgba(255, 255, 255, .18); text-align: center; color: #fff; }
 
 dialog { width: min(560px, calc(100vw - 32px)); padding: 26px; border: 0; border-radius: var(--r); color: var(--ink); }
 dialog::backdrop { background: rgba(6, 22, 43, .6); }
