@@ -30,7 +30,9 @@ window.MOCK = (function () {
     ["VB007", "Mẫu 07-CV/UBKT", ago(100), "Công văn sửa đổi, bổ sung thời hạn nộp lưu hồ sơ kỷ luật", "ky_luat", "active", "PDF", "210 KB", file(7), "Mẫu 04-CV/UBKT", ""],
     ["VB008", "Mẫu 04-CV/UBKT", ago(200), "Công văn về lập, sắp xếp và nộp lưu hồ sơ thi hành kỷ luật", "ky_luat", "amended", "PDF", "1.2 MB", file(8), "", ago(200)],
     ["VB009", "Mẫu 02-HD/UBKT", ago(400), "Hướng dẫn chi bộ xây dựng kế hoạch kiểm tra, giám sát năm (bản cũ)", "huong_dan", "expired", "PDF", "390 KB", file(9), "", ago(400)],
-    ["VB010", "Mẫu 01-TB/UBKT", ago(430), "Thông báo lịch kiểm tra công tác thu, nộp đảng phí", "kiem_tra", "expired", "", "", "", "", ago(430)]
+    ["VB010", "Mẫu 01-TB/UBKT", ago(430), "Thông báo lịch kiểm tra công tác thu, nộp đảng phí", "kiem_tra", "expired", "", "", "", "", ago(430)],
+    ["VB011", "Mẫu 03-HD/UBKTTU", ago(30), "Hướng dẫn nghiệp vụ giám sát chuyên đề của cấp tỉnh", "giam_sat", "active", "PDF", "300 KB", file(11), "", ago(30)],
+    ["VB012", "Mẫu 01/2026/NĐ-CP", ago(60), "Nghị định về kê khai tài sản, thu nhập", "giam_sat", "active", "PDF", "900 KB", file(12), "", ago(60)]
   ]);
 
   var faq = csv([
