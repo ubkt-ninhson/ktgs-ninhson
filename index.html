@@ -12,7 +12,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&display=swap">
-<link rel="stylesheet" href="css/style.css?v=5">
+<link rel="stylesheet" href="css/style.css?v=6">
 </head>
 <body data-view="trang-chu">
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -90,6 +90,13 @@
   </div>
   <div id="notice" role="status"></div>
 
+  <section class="panel band" data-on="trang-chu" aria-labelledby="bc-band-h">
+    <span class="ico"><svg aria-hidden="true"><use href="#i-check"/></svg></span>
+    <div><h2 id="bc-band-h">Báo cáo nhanh hằng tháng</h2>
+      <p class="muted">Đảng ủy, UBKT đảng ủy và chi bộ trực thuộc: chọn tên đơn vị, nhập số liệu rồi gửi.</p></div>
+    <a class="btn red" href="#bao-cao">Vào báo cáo<svg aria-hidden="true"><use href="#i-next"/></svg></a>
+  </section>
+
   <section class="panel" data-on="trang-chu" aria-labelledby="groups-h">
     <h2 id="groups-h">Nhóm tài liệu</h2>
     <div class="groups" id="groups"></div>
@@ -143,6 +150,10 @@
   <div class="page-head" data-on="kien-nghi" hidden>
     <span class="ico"><svg aria-hidden="true"><use href="#i-send"/></svg></span>
     <div><h2 id="pa-h">Gửi kiến nghị, phản ánh đến UBKT Đảng ủy xã</h2><p>Dành cho kiến nghị, phản ánh liên quan đến tổ chức đảng, cơ quan, đơn vị, cán bộ, đảng viên thuộc Đảng bộ xã. Chọn đúng loại nội dung để được xem xét đúng quy định.</p></div>
+  </div>
+  <div class="page-head" data-on="bao-cao" hidden>
+    <span class="ico"><svg aria-hidden="true"><use href="#i-check"/></svg></span>
+    <div><h2 id="bc-h">Báo cáo nhanh hằng tháng</h2><p>Kết quả kiểm tra, giám sát, kỷ luật đảng của đảng ủy, UBKT đảng ủy và chi bộ trực thuộc Đảng ủy xã.</p></div>
   </div>
   <div class="page-head" data-on="huong-dan" hidden>
     <span class="ico"><svg aria-hidden="true"><use href="#i-book"/></svg></span>
@@ -228,6 +239,32 @@
     </section>
   </div>
 
+  <div id="v-bc" data-on="bao-cao" hidden>
+    <section class="panel" aria-labelledby="bc-how-h">
+      <h2 id="bc-how-h">Cách gửi báo cáo</h2>
+      <ol class="pa-steps">
+        <li><b>Chọn đơn vị</b>Chọn tên đơn vị trong danh sách có sẵn, rồi chọn tháng và năm báo cáo.</li>
+        <li><b>Nhập số liệu</b>Chỉ gõ số vào ô có phát sinh. Không phát sinh thì để trống.</li>
+        <li><b>Ghi tóm tắt</b>Nêu ngắn gọn kết quả, khó khăn, vướng mắc và đề xuất, kiến nghị nếu có.</li>
+        <li><b>Bấm Gửi</b>Gửi nhầm thì gửi lại cho cùng tháng. UBKT lấy bản gửi sau cùng.</li>
+      </ol>
+      <p class="bc-go"><a class="btn red" href="https://docs.google.com/forms/d/e/1FAIpQLSe-WIyqVQZK-NHeQBGs69IZvHqJxQy-wg1XwiDjcmm4HtpbuQ/viewform" target="_blank" rel="noopener noreferrer">Mở biểu mẫu báo cáo<svg aria-hidden="true"><use href="#i-out"/></svg></a></p>
+    </section>
+    <section class="panel" aria-labelledby="bc-note-h">
+      <h2 id="bc-note-h">Lưu ý khi nhập</h2>
+      <dl class="tips">
+        <div><svg aria-hidden="true"><use href="#i-clock"/></svg><dt>Kỳ số liệu</dt>
+        <dd>Từ ngày 15 tháng trước đến ngày 14 tháng báo cáo. Ví dụ báo cáo tháng 1 lấy từ ngày 15/12 đến ngày 14/01.</dd></div>
+        <div><svg aria-hidden="true"><use href="#i-check"/></svg><dt>Chỉ tính việc đã xong</dt>
+        <dd>Đã có thông báo kết luận hoặc quyết định trong kỳ. Giám sát chỉ tính giám sát chuyên đề. Việc đang làm ghi ở phần tóm tắt.</dd></div>
+        <div><svg aria-hidden="true"><use href="#i-lock"/></svg><dt>Chỉ ghi số và nhận xét chung</dt>
+        <dd>Không ghi họ tên đảng viên, nội dung vụ việc, đơn thư hoặc thông tin mật.</dd></div>
+        <div><svg aria-hidden="true"><use href="#i-doc"/></svg><dt>Không thay báo cáo theo mẫu</dt>
+        <dd>Báo cáo nhanh giúp UBKT nắm tình hình sớm. Đơn vị vẫn gửi báo cáo định kỳ theo mẫu quy định.</dd></div>
+      </dl>
+    </section>
+  </div>
+
   <div id="v-guide" data-on="huong-dan" hidden>
     <section class="panel" aria-labelledby="use-h">
       <h2 id="use-h">Cách dùng cổng tra cứu</h2>
@@ -256,7 +293,7 @@
     <div><h3>Ủy ban Kiểm tra Đảng ủy xã Ninh Sơn</h3>
       <p>219 Lê Duẩn, thôn Tân Sơn, xã Ninh Sơn, tỉnh Khánh Hòa</p><p id="contact"></p></div>
     <div><h3>Truy cập nhanh</h3>
-      <a href="#kho" data-sys="">Kho văn bản và biểu mẫu</a><a href="#hoi-dap">Hỏi đáp nghiệp vụ</a><a href="#kien-nghi">Kiến nghị, phản ánh</a></div>
+      <a href="#kho" data-sys="">Kho văn bản và biểu mẫu</a><a href="#hoi-dap">Hỏi đáp nghiệp vụ</a><a href="#kien-nghi">Kiến nghị, phản ánh</a><a href="#bao-cao">Báo cáo nhanh hằng tháng</a></div>
     <div><h3>Khi áp dụng</h3>
       <p>Nội dung phục vụ tra cứu. Đối chiếu với văn bản gốc do cơ quan có thẩm quyền ban hành.</p>
       <p>Hệ thống liên kết và cập nhật tự động từ Google Sheet &amp; Google Drive. <span id="fresh"></span></p></div>
@@ -281,9 +318,9 @@
 <div id="toast" role="status"></div>
 
 <noscript><p class="warn">Trang cần bật JavaScript để hiển thị danh sách văn bản.</p></noscript>
-<script src="config.js?v=5"></script>
-<script src="js/utils.js?v=5"></script>
-<script src="js/mock-data.js?v=5"></script>
-<script src="js/app.js?v=5"></script>
+<script src="config.js?v=6"></script>
+<script src="js/utils.js?v=6"></script>
+<script src="js/mock-data.js?v=6"></script>
+<script src="js/app.js?v=6"></script>
 </body>
 </html>

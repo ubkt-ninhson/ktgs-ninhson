@@ -8,10 +8,10 @@ Mở `index.html` bằng Chrome hoặc Edge. Khi chưa điền link, trang dùng
 
 | Tệp | Công dụng |
 |---|---|
-| `config.js` | **Tệp duy nhất cần sửa**: 3 link, số ngày gắn nhãn mới, thông tin liên hệ |
+| `config.js` | 3 link dữ liệu và biểu mẫu hỏi đáp, số ngày gắn nhãn mới, thông tin liên hệ |
 | `HUONG_DAN_VAN_HANH.md` | Tài liệu bàn giao cho cán bộ UBKT |
 | `mau-csv/` | 2 tệp CSV mẫu để nhập vào Google Sheet |
-| `index.html`, `css/style.css` | Nội dung và giao diện |
+| `index.html`, `css/style.css` | Nội dung và giao diện. Link biểu mẫu Kiến nghị, phản ánh và Báo cáo nhanh nằm trong `index.html` |
 | `assets/logo.png` | Logo UBKT. Muốn đổi, thay bằng tệp PNG vuông khác cùng tên |
 | `js/utils.js` | Đọc CSV, ngày tháng, chuẩn hóa link Drive |
 | `js/app.js` | Tải dữ liệu, lọc, hiển thị |
@@ -20,7 +20,7 @@ Mở `index.html` bằng Chrome hoặc Edge. Khi chưa điền link, trang dùng
 ## Triển khai trong 3 bước
 
 1. **Xuất CSV** từ 2 tab `van_ban_bieu_mau` và `hoi_dap_faq` (Tệp > Chia sẻ > Công bố lên web > CSV).
-2. **Nối Google Form** vào Sheet quản lý nội bộ của UBKT, có cột `answer`, `is_public_faq`; chỉ câu đã duyệt được chuyển sang Sheet công khai.
+2. **Nối Google Form** vào Sheet quản lý nội bộ của UBKT, có cột `Trả lời`, `Đăng công khai`; chỉ câu đã duyệt được chuyển sang Sheet công khai.
 3. **Thay 3 link** trong `config.js` rồi đưa lên GitHub Pages hoặc Vercel, không cần build:
 
 | Biến | Giá trị |
@@ -36,9 +36,9 @@ Cách làm chi tiết từng bước, danh sách kiểm tra và xử lý sự c�
 - `van_ban_bieu_mau`: `id, doc_number, issued_date, title, category, status, file_type, file_size, drive_url, replaces_doc, updated_at`
   - `category`: `kiem_tra | giam_sat | ky_luat | bieu_mau | huong_dan`
   - `status`: `new | active | amended | expired`
-- `hoi_dap_faq`: `ticket_code, created_at, unit_name, category, question, status, answer, is_public_faq`
-  - `status`: `pending | processing | answered`
-- Ngày: `YYYY-MM-DD`. Bắt buộc có cột `title`, `category`; `question`, `is_public_faq`.
+- `hoi_dap_faq`: `Mã phiếu, Ngày gửi, Đơn vị, Lĩnh vực, Câu hỏi, Trạng thái, Trả lời, Đăng công khai` (trang vẫn nhận tên tiếng Anh cũ như trong tệp mẫu)
+  - `Trạng thái`: `pending | processing | answered`
+- Ngày: `YYYY-MM-DD`. Bắt buộc có cột `title`, `category`; `Câu hỏi`, `Đăng công khai`.
 
 ## Cách trang xử lý lỗi
 
@@ -47,4 +47,4 @@ Cách làm chi tiết từng bước, danh sách kiểm tra và xử lý sự c�
 
 ## An toàn nội dung
 
-Đây là kho tra cứu mở. Không đăng văn bản mật, tài liệu ghi "nghiêm cấm phát tán", hồ sơ vụ việc, đơn thư, dữ liệu cá nhân. `is_public_faq` chỉ điều khiển hiển thị, không bảo mật: dòng `FALSE` vẫn đọc được trong CSV, vì vậy không công bố Sheet quản lý nội bộ.
+Đây là kho tra cứu mở. Không đăng văn bản mật, tài liệu ghi "nghiêm cấm phát tán", hồ sơ vụ việc, đơn thư, dữ liệu cá nhân. Cột `Đăng công khai` chỉ điều khiển hiển thị, không bảo mật: dòng `FALSE` vẫn đọc được trong CSV, vì vậy không công bố Sheet quản lý nội bộ.

@@ -11,7 +11,7 @@ Dành cho cán bộ UBKT phụ trách cổng, không cần biết lập trình. 
 ## Quy tắc an toàn nội dung: đọc trước khi làm
 
 - Trang, bản CSV công bố và tệp Drive chia sẻ bằng link đều **mở cho bất kỳ ai có link**. Không đưa lên văn bản có dấu mật, tài liệu ghi "nghiêm cấm phát tán", hồ sơ vụ việc, đơn thư, thông tin người tố cáo, dữ liệu cá nhân.
-- Cột `is_public_faq` chỉ quyết định **trang có hiển thị hay không**. Dòng ghi `FALSE` vẫn nằm trong tệp CSV và ai có link CSV đều đọc được. Vì vậy phải tách Sheet nội bộ và Sheet công khai như bước 2.
+- Cột `Đăng công khai` chỉ quyết định **trang có hiển thị hay không**. Dòng ghi `FALSE` vẫn nằm trong tệp CSV và ai có link CSV đều đọc được. Vì vậy phải tách Sheet nội bộ và Sheet công khai như bước 2.
 - Muốn gỡ một văn bản: xóa dòng trong Sheet **và** tắt chia sẻ tệp trên Drive. Chỉ xóa dòng thì người có link cũ vẫn mở được tệp.
 - Bật xác minh 2 bước cho tài khoản Google, GitHub quản lý cổng; chỉ cấp quyền sửa cho người được phân công.
 - Trước khi dán một link Drive vào Sheet, mở thử link đó trong **cửa sổ ẩn danh**. Mở và tải được thì mới đăng. Trang chỉ kiểm tra được link đúng dạng hay không, không biết tệp đã mở quyền xem hay nội dung có được phép đăng hay không.
@@ -59,14 +59,16 @@ Tạo bảng tính thứ hai, đặt tên "KTGS - FAQ (CÔNG KHAI)", đổi tên
 
 | Cột | Cách ghi |
 |---|---|
-| `ticket_code` | Mã phiếu, ví dụ `HD-001` |
-| `created_at` | Ngày gửi, `YYYY-MM-DD` |
-| `unit_name` | Đơn vị hỏi |
-| `category` | Dùng cùng 5 mã ở mục 1.1 |
-| `question` | Câu hỏi đã biên tập. **Bắt buộc** |
-| `status` | `pending` (mới tiếp nhận), `processing` (đang xử lý), `answered` (đã giải đáp) |
-| `answer` | Nội dung giải đáp |
-| `is_public_faq` | `TRUE` thì hiển thị, `FALSE` hoặc trống thì không. **Bắt buộc có cột này** |
+| `Mã phiếu` | Mã phiếu, ví dụ `HD-001` |
+| `Ngày gửi` | Ngày gửi, `YYYY-MM-DD` |
+| `Đơn vị` | Đơn vị hỏi |
+| `Lĩnh vực` | Dùng cùng 5 mã ở mục 1.1 |
+| `Câu hỏi` | Câu hỏi đã biên tập. **Bắt buộc** |
+| `Trạng thái` | `pending` (mới tiếp nhận), `processing` (đang xử lý), `answered` (đã giải đáp) |
+| `Trả lời` | Nội dung giải đáp |
+| `Đăng công khai` | `TRUE` thì hiển thị, `FALSE` hoặc trống thì không. **Bắt buộc có cột này** |
+
+Trang nhận cả tên cột tiếng Việt ở trên và tên tiếng Anh cũ như trong tệp mẫu. Không trộn hai cách trong một bảng.
 
 ### 1.3. Lấy link CSV, làm với từng bảng tính
 
@@ -90,21 +92,21 @@ Trong Form, mở **Câu trả lời > Liên kết với Trang tính**, đặt t�
 | Cột | Nội dung |
 |---|---|
 | A - E | Dấu thời gian, Đơn vị, Lĩnh vực, Nội dung câu hỏi, Người liên hệ |
-| F | `ticket_code` |
-| G | `category`, một trong 5 mã |
-| H | `question`: câu hỏi đăng công khai, đã bỏ chi tiết nhận diện |
-| I | `status` |
-| J | `answer` |
-| K | `is_public_faq`: **Chèn > Hộp kiểm** |
+| F | `Mã phiếu` |
+| G | `Phân loại`, một trong 5 mã |
+| H | `Câu hỏi đăng công khai`: câu hỏi đăng công khai, đã bỏ chi tiết nhận diện |
+| I | `Trạng thái` |
+| J | `Trả lời` |
+| K | `Đăng công khai`: **Chèn > Hộp kiểm** |
 
-Xử lý một phiếu: ghi mã phiếu, chọn `category`, biên tập `question`, chuyển `status` sang `processing`. Khi có giải đáp đã được duyệt thì điền `answer`, chuyển `status` sang `answered`, rồi mới tích `is_public_faq`.
+Xử lý một phiếu: ghi mã phiếu, chọn `Phân loại`, biên tập `Câu hỏi đăng công khai`, chuyển `Trạng thái` sang `processing`. Khi có giải đáp đã được duyệt thì điền `Trả lời`, chuyển `Trạng thái` sang `answered`, rồi mới tích `Đăng công khai`.
 
 ### 2.3. Đưa câu đã duyệt sang tab `hoi_dap_faq`
 
 Mở bảng "KTGS - FAQ (CÔNG KHAI)", vào **Tệp > Cài đặt**, chọn khu vực **Việt Nam** (công thức dưới dùng dấu `;`). Xóa toàn bộ nội dung tab `hoi_dap_faq`, dán vào ô A1, thay `LINK_SHEET_NOI_BO` bằng địa chỉ Sheet quản lý:
 
 ```
-=QUERY(IMPORTRANGE("LINK_SHEET_NOI_BO"; "PhieuHoi!A:K"); "select Col6, Col1, Col2, Col7, Col8, Col9, Col10, Col11 where Col11 = TRUE label Col6 'ticket_code', Col1 'created_at', Col2 'unit_name', Col7 'category', Col8 'question', Col9 'status', Col10 'answer', Col11 'is_public_faq' format Col1 'yyyy-mm-dd'"; 1)
+=QUERY(IMPORTRANGE("LINK_SHEET_NOI_BO"; "PhieuHoi!A:K"); "select Col6, Col1, Col2, Col7, Col8, Col9, Col10, Col11 where Col11 = TRUE label Col6 'Mã phiếu', Col1 'Ngày gửi', Col2 'Đơn vị', Col7 'Lĩnh vực', Col8 'Câu hỏi', Col9 'Trạng thái', Col10 'Trả lời', Col11 'Đăng công khai' format Col1 'yyyy-mm-dd'"; 1)
 ```
 
 Bấm **Cho phép truy cập** khi được hỏi. Từ đây chỉ phiếu đã tích cột K mới sang bảng công khai; câu hỏi gốc và người liên hệ không sang theo. Kiểm tra bảng có đúng 8 cột và không có dữ liệu thừa. Link CSV đã lấy ở bước 1 giữ nguyên.
@@ -151,11 +153,19 @@ Gói miễn phí của Vercel dành cho mục đích cá nhân, phi thương m�
 - [ ] Mở link `CSV_FAQ_URL` trong cửa sổ ẩn danh: không có câu chưa duyệt, tên hoặc số điện thoại người hỏi
 - [ ] Người có thẩm quyền đã đồng ý danh mục văn bản đăng công khai
 
+## Mục Kiến nghị, phản ánh
+
+Mục này mở một Google Form riêng, không cần đăng nhập, không có ô tải tệp. Phiếu ghi vào một Sheet nội bộ riêng: không chia sẻ bằng link, không công bố lên web, không nối với `hoi_dap_faq`. Muốn đổi Form, sửa địa chỉ ở nút `Mở biểu mẫu` trong phần `v-pa` của `index.html` (link này không nằm trong `config.js`).
+
+## Mục Báo cáo nhanh hằng tháng
+
+Mục này mở một Google Form riêng cho đảng ủy, UBKT đảng ủy và chi bộ trực thuộc. Báo cáo ghi vào một Sheet nội bộ riêng: không chia sẻ bằng link, không công bố lên web. Muốn đổi Form, sửa địa chỉ ở nút `Mở biểu mẫu báo cáo` trong phần `v-bc` của `index.html`.
+
 ## Vận hành hằng ngày
 
 Đăng văn bản mới: tải tệp lên thư mục Drive công khai, thêm một dòng vào tab `van_ban_bieu_mau`. Google cập nhật bản CSV công bố sau khoảng 5 phút, đôi khi lâu hơn; người dùng tải lại trang hoặc bấm **Làm mới**.
 
-Gửi link đã lọc sẵn qua Zalo: chọn bộ lọc trên trang rồi sao chép địa chỉ, ví dụ `.../?loai=bieu_mau#kho` hoặc `.../?he=dang&cap=tinh#kho`. Các mục mở thẳng được bằng `#kho`, `#hoi-dap`, `#huong-dan`, `#thong-bao`.
+Gửi link đã lọc sẵn qua Zalo: chọn bộ lọc trên trang rồi sao chép địa chỉ, ví dụ `.../?loai=bieu_mau#kho` hoặc `.../?he=dang&cap=tinh#kho`. Các mục mở thẳng được bằng `#kho`, `#hoi-dap`, `#kien-nghi`, `#bao-cao`, `#huong-dan`, `#thong-bao`.
 
 Thứ tự nguồn dữ liệu khi có sự cố: CSV trực tuyến, rồi bản lưu gần nhất trên máy người dùng (ghi rõ giờ lưu), cuối cùng mới đến dữ liệu mẫu (ghi rõ không phải văn bản thật).
 
