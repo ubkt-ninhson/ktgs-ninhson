@@ -100,7 +100,7 @@
   function thoat() { sessionStorage.removeItem(KHO); nhapDo = false; dongHop(); veVao(); }
   function dsMuc() {
     if (toi.vaiTro === "don_vi") return [["nhap", "Báo cáo tháng"], ["daGui", "Báo cáo đã gửi"]];
-    var m = [["tienDo", "Báo cáo của đơn vị"], ["tongHop", "Tổng hợp"]];
+    var m = [["tienDo", "Bảng theo dõi"], ["tongHop", "Tổng hợp"]];
     return toi.vaiTro === "quan_tri" ? m.concat([["taiKhoan", "Tài khoản"], ["donVi", "Đơn vị báo cáo"], ["quanTri", "Quản trị"]]) : m;
   }
   function dau() {
@@ -298,7 +298,7 @@
   }
 
   /* ---------- UBKT: tiến độ, tổng hợp ---------- */
-  var xem = null, tu = "", den = "";
+  var xem = null, tu = "", den = "", theoDoi = [];
   function taiDs(a, b) { return goi("dsBaoCao", { tu: a, den: b }).then(function (x) { x.donVi.sort(function (p, q) { return p.thuTu - q.thuTu; }); xem = x; }); }
   function nhomDonVi(ds, cot, f) {
     return Object.keys(toi.dm.loai).map(function (l) { var x = ds.filter(function (d) { return d.loai === l; }); return x.length ? '<tr class="nhom"><td colspan="' + cot + '">' + toi.dm.loai[l] + " (" + x.length + ")</td></tr>" + x.map(f).join("") : ""; }).join("");
@@ -309,19 +309,25 @@
     ky = ky || kyNay();
     return taiDs(ky, ky).then(function () {
       if (chuaGiao()) return;
-      var cua = {}, dv; xem.baoCao.forEach(function (b) { cua[b.donVi] = b; });
+      var cua = {}, dv, dm = toi.dm; xem.baoCao.forEach(function (b) { cua[b.donVi] = b; });
       dv = xem.donVi.filter(function (d) { return d.hoatDong || cua[d.ma]; });
       var phai = dv.filter(function (d) { return d.batBuoc && d.hoatDong; }), dem = function (t) { return phai.filter(function (d) { return (cua[d.ma] ? cua[d.ma].trangThai : "chua") === t; }).length; };
-      main.innerHTML = '<section class="panel"><div class="loc">' + o("Tháng báo cáo", '<select data-doi="kyXem">' + chon(dsKy(), ky) + "</select>") + '</div><p class="muted">Số liệu từ ' + mocKy(ky) + ". Phụ trách tổng hợp: " + esc(xem.phuTrach || "chưa giao") + ".</p>" +
-        '<div class="dem"><div><b>' + dem("da_gui") + "</b>Chờ tiếp nhận</div><div><b>" + dem("da_nhan") + "</b>Đã tiếp nhận</div><div><b>" + dem("tra_lai") + "</b>Trả lại để sửa</div><div><b>" + dem("chua") + "</b>Chưa gửi, trên " + phai.length + " đơn vị</div></div></section>" +
-        '<section class="panel"><h2>' + "Các đơn vị</h2>" + (dv.length ? khung('<table class="ds"><thead><tr><th>Đơn vị</th><th>Tình trạng</th><th>Lúc gửi</th><th></th></tr></thead><tbody>' + nhomDonVi(dv, 4, function (d) {
-          var b = cua[d.ma];
-          return "<tr><td>" + esc(d.ten) + "</td><td>" + (b || d.batBuoc ? nhan(b ? b.trangThai : "chua") : '<span class="muted">Báo cáo khi có phát sinh</span>') + "</td><td>" + (b ? gio(b.luc) : "") + '</td><td><div class="viec">' + (b ? nut("xemBC", "Xem", "line nho", 'data-khoa="' + esc(b.khoa) + '"') : "") + "</div></td></tr>";
-        }) + "</tbody></table>") : "") +
-        '<div class="nut">' + nut("chepChuaGui", "Chép danh sách chưa gửi") + "</div></section>";
+      var cot = Object.keys(dm.theoDoi), tong = {}, tinh = function (b) { return b && (b.trangThai === "da_gui" || b.trangThai === "da_nhan"); }; cot.forEach(function (k) { tong[k] = 0; });
+      dv.forEach(function (d) { if (tinh(cua[d.ma])) cot.forEach(function (k) { tong[k] += cua[d.ma].so[k]; }); });
+      main.innerHTML = '<section class="panel khong-in"><div class="loc">' + o("Tháng báo cáo", '<select data-doi="kyXem">' + chon(dsKy(), ky) + "</select>") + nut("in", "In bảng") + nut("xuatTheoDoi", "Tải bảng Excel") + nut("guiBang", "Gửi bảng cho người phụ trách", "red") + "</div>" +
+        '<p class="muted">Phụ trách tổng hợp: ' + esc(xem.phuTrach || "chưa giao") + ". " + (xem.nhanThu ? "Mỗi khi đơn vị gửi báo cáo, người phụ trách nhận thư có báo cáo đó và bảng này." : "Người phụ trách chưa có email nên chưa nhận được thư.") + "</p></section>" +
+        '<section class="panel"><h2>Bảng theo dõi, tổng hợp báo cáo tháng ' + thang(ky) + '</h2><p class="muted">Số liệu từ ' + mocKy(ky) + ". Dòng tổng chỉ cộng báo cáo đã gửi, đã tiếp nhận.</p>" +
+        '<div class="dem"><div><b>' + dem("da_gui") + "</b>Chờ tiếp nhận</div><div><b>" + dem("da_nhan") + "</b>Đã tiếp nhận</div><div><b>" + dem("tra_lai") + "</b>Trả lại để sửa</div><div><b>" + dem("chua") + "</b>Chưa gửi, trên " + phai.length + " đơn vị</div></div>" +
+        (dv.length ? khung('<table class="so theo-doi"><thead><tr><th rowspan="2" class="trai">Đơn vị</th><th rowspan="2" class="trai">Tình trạng</th><th colspan="3">Kiểm tra</th><th colspan="3">Giám sát chuyên đề</th>' + cot.slice(6).map(function (k) { return '<th rowspan="2">' + dm.theoDoi[k] + "</th>"; }).join("") + '<th rowspan="2" class="khong-in">Báo cáo</th></tr><tr>' +
+          "xx".split("").map(function () { return "<th>Số cuộc</th><th>Tổ chức đảng</th><th>Đảng viên</th>"; }).join("") + "</tr></thead><tbody>" + nhomDonVi(dv, cot.length + 3, function (d) {
+            var b = cua[d.ma];
+            return "<tr><th>" + esc(d.ten) + '</th><td class="trai">' + (b || d.batBuoc ? nhan(b ? b.trangThai : "chua") : '<span class="muted">Khi có phát sinh</span>') + (b ? "<small>" + gio(b.luc) + "</small>" : "") + "</td>" + cot.map(function (k) { return "<td>" + (tinh(b) ? b.so[k] : "") + "</td>"; }).join("") +
+              '<td class="khong-in">' + (b ? nut("xemBC", "Xem", "line nho", 'data-khoa="' + esc(b.khoa) + '"') : "") + "</td></tr>";
+          }) + '</tbody><tfoot><tr><th class="trai" colspan="2">Tổng cộng</th>' + cot.map(function (k) { return "<td>" + tong[k] + "</td>"; }).join("") + '<td class="khong-in"></td></tr></tfoot></table>') : "") +
+        '<div class="nut khong-in">' + nut("chepChuaGui", "Chép danh sách chưa gửi") + "</div></section>";
+      theoDoi = [["Đơn vị", "Tình trạng", "Lúc gửi"].concat(giaTri(dm.theoDoi))].concat(dv.map(function (d) { var b = cua[d.ma]; return [d.ten, b ? TT[b.trangThai][0] : d.batBuoc ? TT.chua[0] : "Khi có phát sinh", b ? gio(b.luc) : ""].concat(cot.map(function (k) { return tinh(b) ? b.so[k] : ""; })); }), [["Tổng cộng", "", ""].concat(giaTri(tong))]);
     });
-  }
-  function hopBaoCao(b) {
+  }  function hopBaoCao(b) {
     var d = xem.donVi.filter(function (x) { return x.ma === b.donVi; })[0];
     moHop('<h2 id="hop-h">' + esc(d.ten) + "</h2><p>Báo cáo tháng " + thang(b.ky) + ", gửi lúc " + gio(b.luc) + " " + nhan(b.trangThai) + "</p>" + (b.lyDo ? '<p class="warn">Lý do trả lại: ' + esc(b.lyDo) + "</p>" : "") + xemBaoCao(b.duLieu, d.loai) +
       '<div class="khong-in">' + (b.trangThai === "tra_lai" ? "" : '<div class="luoi">' + o("Lý do nếu trả lại", '<input id="ly-do" maxlength="500">') + "</div>") + '<div class="nut">' +
@@ -431,10 +437,13 @@
       l.kyLuat.forEach(function (r) { d.push(dau.concat(["Kỷ luật", dm.chuThe[r.ct], dm.hinhThuc[r.ht], dm.doiTuong[r.dt], tenNoiDung("kyLuat", r), "Hành chính: " + dm.hanhChinh[r.hc], "Hình sự: " + dm.hinhSu[r.hs]], ["", "", "", r.cuv], [r.sl])); });
       Object.keys(toi.chu).forEach(function (k) { if (l.chu[k]) d.push(dau.concat(["Tóm tắt", "", toi.chu[k], "", l.chu[k], "", ""], sau, [""])); });
     });
+    taiBang(d, "tong-hop-ktgs-" + tu + (tu === den ? "" : "-den-" + den));
+  }
+  function taiBang(d, ten) {
     // UTF-16 và dấu tab: Excel mở đúng tiếng Việt, đúng cột; chặn ô bắt đầu bằng dấu công thức
     var s = "\ufeff" + d.map(function (r) { return r.map(function (x) { x = String(x); if (/^[=+\-@\t]/.test(x)) x = "'" + x; return /[\t\n"]/.test(x) ? '"' + x.replace(/"/g, '""') + '"' : x; }).join("\t"); }).join("\r\n");
     var u = new Uint16Array(s.length); for (var i = 0; i < s.length; i++) u[i] = s.charCodeAt(i);
-    var a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([u], { type: "text/csv" })); a.download = "tong-hop-ktgs-" + tu + (tu === den ? "" : "-den-" + den) + ".csv"; a.click(); setTimeout(function () { URL.revokeObjectURL(a.href); }, 5000);
+    var a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([u], { type: "text/csv" })); a.download = ten + ".csv"; a.click(); setTimeout(function () { URL.revokeObjectURL(a.href); }, 5000);
   }
 
   /* ---------- Quản trị ---------- */
@@ -521,7 +530,8 @@
     moKhoiPhuc: function () { dongHop(); veKhoiPhuc(); }, veVao: veVao,
     thoat: function () { if (nhapDo && !window.confirm("Số liệu vừa nhập chưa gửi và chưa lưu nháp. Vẫn đăng xuất?")) return; goi("dangXuat").catch(function () {}); toi = null; thoat(); },
     taiLai: function () { moMuc(muc); },
-    dong: dongHop, in: function () { window.print(); }, xuat: xuat,
+    dong: dongHop, in: function () { window.print(); }, xuat: xuat, xuatTheoDoi: function () { taiBang(theoDoi, "bang-theo-doi-" + ky); },
+    guiBang: function (b) { cho(b, goi("guiBang", { ky: ky })).then(function (ten) { bao("Đã gửi bảng tháng " + thang(ky) + " đến email của " + ten + "."); }).catch(function (e) { if (toi) hienLoi(main.firstChild, e); }); },
     dongTK: function () { delete hop.dataset.giu; dongHop(); veTaiKhoan(); },
     luuNhap: function (b) { guiMau(b, true); },
     themToCao: function () { themHang("toCao", hangToCao); }, themKyLuat: function () { themHang("kyLuat", hangKyLuat); },
