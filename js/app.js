@@ -33,26 +33,40 @@
     expired: ["Hết hiệu lực", "old"], unknown: ["Chưa xác định", "none"]
   };
   var FAQ_STATUS = { pending: ["Mới tiếp nhận", "none"], processing: ["Đang xử lý", "new"], answered: ["Đã giải đáp", "ok"] };
-  var TABS = [["", "Mới cập nhật"], ["dang", "Văn bản Đảng"], ["nha_nuoc", "Văn bản Nhà nước"], ["bieu_mau", "Biểu mẫu"]];
+  var TABS = [["", "Tất cả"], ["dang", "Văn bản Đảng"], ["nha_nuoc", "Văn bản Nhà nước"], ["bieu_mau", "Biểu mẫu"]];
   var CHIPS = [["", "Mọi lĩnh vực"], ["kiem_tra", "Kiểm tra"], ["giam_sat", "Giám sát"], ["ky_luat", "Kỷ luật"], ["huong_dan", "Hướng dẫn"]];
   /* Nhóm nhiệm vụ khi đặt câu hỏi: [tên, gợi ý, biểu tượng, giá trị ô "Lĩnh vực" trong Google Form] */
   var ASK = [
-    ["Kiểm tra", "Kế hoạch, quy trình, kiểm tra khi có dấu hiệu vi phạm", "search", "Kiểm tra"],
+    ["Kiểm tra", "Kế hoạch, quy trình, kiểm tra khi có dấu hiệu vi phạm", "check", "Kiểm tra"],
     ["Giám sát", "Giám sát thường xuyên, giám sát chuyên đề", "eye", "Giám sát"],
     ["Thi hành kỷ luật", "Thẩm quyền, trình tự, bỏ phiếu, thời hiệu", "scale", "Kỷ luật"],
-    ["Quy trình tố cáo, khiếu nại", "Chỉ hỏi về quy trình, không gửi đơn thư", "doc", "Kiểm tra"],
+    ["Quy trình tố cáo, khiếu nại", "Chỉ hỏi về quy trình, không gửi đơn thư", "mail", "Kiểm tra"],
     ["Tài chính đảng, đảng phí", "Thu, nộp, sử dụng và kiểm tra tài chính", "coin", "Kiểm tra"],
-    ["Tài sản, thu nhập", "Kê khai, công khai, kiểm soát", "home", "Giám sát"],
+    ["Tài sản, thu nhập", "Kê khai, công khai, kiểm soát", "case", "Giám sát"],
     ["Biểu mẫu, hồ sơ", "Chọn mẫu, cách ghi, lập và nộp lưu", "form", "Biểu mẫu"],
     ["Nội dung khác", "Vướng mắc nghiệp vụ chưa có trong các nhóm", "help", "Hướng dẫn"]
   ];
   var VIEWS = ["trang-chu", "kho", "hoi-dap", "kien-nghi", "huong-dan", "thong-bao"];
+  /* Nhóm tài liệu: [mã, tên, biểu tượng, điều kiện]. Bốn nhóm cấp ban hành xét theo số ký hiệu, ba nhóm sau xét theo loại nên một văn bản có thể nằm ở hai nhóm. */
+  function ofUbkt(d) { return /\/ubkt/.test(fold(d.number).replace(/\s+/g, "")); }
+  var GROUPS = [
+    ["tw", "Văn bản Trung ương", "star", function (d) { return d.level === "trung_uong" && !ofUbkt(d); }],
+    ["ubkttw", "Văn bản UBKT Trung ương", "check", function (d) { return d.level === "trung_uong" && ofUbkt(d); }],
+    ["tinh", "Văn bản Tỉnh ủy, UBKT Tỉnh ủy", "gov", function (d) { return d.level === "tinh"; }],
+    ["dang_uy", "Văn bản Đảng ủy, BTV, Thường trực", "flag", function (d) { return d.level === "xa" && !ofUbkt(d); }],
+    ["ubkt_xa", "Văn bản UBKT Đảng ủy xã", "scale", function (d) { return d.level === "xa" && ofUbkt(d); }],
+    ["quy_trinh", "Quy trình nghiệp vụ", "steps", function (d) { return /quy trinh/.test(fold(d.title)); }],
+    ["bieu_mau", "Biểu mẫu", "form", function (d) { return d.cat === "bieu_mau"; }],
+    ["huong_dan", "Hướng dẫn, sổ tay, tài liệu tập huấn", "book", function (d) { return d.cat === "huong_dan"; }]
+  ];
+  function group(key) { return GROUPS.filter(function (g) { return g[0] === key; })[0]; }
+  function inGroup(d) { return !st.group || group(st.group)[3](d); }
   var HOME_ROWS = 5; // số văn bản mới ở trang chủ
 
   var view = "trang-chu", extra = 0;
   var docs = [], faqs = [], lastLoad = 0, loading = false;
   var source = { docs: null, faq: null }; // { mode: live|cache|sample, error, at }
-  var st = { q: "", sys: "", level: "", cat: "", status: "", year: "", faqCat: "", faqQ: "", faqStatus: "" };
+  var st = { q: "", group: "", sys: "", level: "", cat: "", status: "", year: "", faqCat: "", faqQ: "", faqStatus: "" };
 
   /* ---------- Chuẩn hóa dữ liệu ---------- */
   /** "Kiểm tra", "kiem-tra", "KIEM_TRA" đều về mã kiem_tra. */
@@ -212,19 +226,19 @@
     if (loading) return Promise.resolve();
     loading = true;
     $("reload").disabled = true;
-    $("reload").textContent = "Đang tải…";
+    $("reload").lastElementChild.textContent = "Đang tải…";
     return Promise.all([loadOne("docs", C.CSV_VAN_BAN_URL), loadOne("faq", C.CSV_FAQ_URL)]).then(function () {
       loading = false;
       lastLoad = Date.now();
       $("reload").disabled = false;
-      $("reload").textContent = "Làm mới";
+      $("reload").lastElementChild.textContent = "Làm mới";
     });
   }
 
   /* ---------- Lọc ---------- */
   function inSys(d, sys) { return !sys || (sys === "bieu_mau" ? d.cat === sys : d.sys === sys); }
   function countDocs(sys, level) {
-    return docs.filter(function (d) { return inSys(d, sys) && (!level || d.level === level); }).length;
+    return docs.filter(function (d) { return inGroup(d) && inSys(d, sys) && (!level || d.level === level); }).length;
   }
   function matchQ(hay, q) {
     return fold(q).split(" ").every(function (w) { return hay.indexOf(w) !== -1; });
@@ -232,7 +246,7 @@
   function filterDocs() {
     return docs.filter(function (d) {
       return (view !== "thong-bao" || d.isNew) &&
-        inSys(d, st.sys) && (!st.level || d.level === st.level) && (!st.cat || d.cat === st.cat) &&
+        inGroup(d) && inSys(d, st.sys) && (!st.level || d.level === st.level) && (!st.cat || d.cat === st.cat) &&
         (!st.status || (st.status === "new" ? d.isNew : d.state === st.status)) &&
         (!st.year || (d.issuedAt && String(d.issuedAt.getFullYear()) === st.year)) &&
         matchQ(d.hay, st.q);
@@ -255,6 +269,7 @@
   function buildDocFilters() {
     var states = Object.keys(STATUS).filter(function (s) { return docs.some(function (d) { return d.state === s; }); });
     fillSelect("f-status", [["new", "Mới cập nhật"]].concat(states.map(function (s) { return [s, STATUS[s][0]]; })), st.status);
+    fillSelect("f-group", GROUPS.map(function (g) { return [g[0], g[1]]; }), st.group);
     var years = {};
     docs.forEach(function (d) { if (d.issuedAt) years[d.issuedAt.getFullYear()] = 1; });
     fillSelect("f-year", Object.keys(years).sort().reverse().map(function (y) { return [y, y]; }), st.year);
@@ -278,8 +293,8 @@
     var a = function (cls, href, label, html) {
       return '<a class="' + cls + '" target="_blank" rel="noopener" href="' + esc(href) + '" aria-label="' + esc(label) + " " + name + '">' + html + "</a>";
     };
-    if (d.links.folder) return a("btn get", d.links.view, "Mở thư mục", "Mở thư mục");
-    if (d.links.external) return a("btn get", d.links.view, "Mở liên kết ngoài " + d.links.external, "Mở liên kết ngoài");
+    if (d.links.folder) return a("btn get", d.links.view, "Mở thư mục", icon("out") + "Mở thư mục");
+    if (d.links.external) return a("btn get", d.links.view, "Mở liên kết ngoài " + d.links.external, icon("out") + "Mở liên kết ngoài");
     var text = "Tải file" + (d.format ? " ." + d.format.replace(/^\./, "").toUpperCase() : "") + (d.size ? " (" + d.size + ")" : "");
     return a("btn get", d.links.download, text, icon("down") + esc(text)) + a("view", d.links.view, "Xem", "Xem");
   }
@@ -337,7 +352,7 @@
     [].forEach.call(document.querySelectorAll("[data-on]"), function (el) {
       el.hidden = el.getAttribute("data-on").split(" ").indexOf(view) === -1;
     });
-    [].forEach.call(document.querySelectorAll("nav a"), function (a) {
+    [].forEach.call(document.querySelectorAll("nav a, .bell"), function (a) {
       if (a.getAttribute("href") === "#" + view) a.setAttribute("aria-current", "page"); else a.removeAttribute("aria-current");
     });
     if (source.docs) { renderDocs(); renderHome(); }
@@ -351,14 +366,11 @@
     }).join("");
   }
   function renderHome() {
-    $("levels").innerHTML = Object.keys(LEVELS).map(function (l) {
-      return '<div class="level"><h3>' + (l === "tinh" ? "Cấp tỉnh" : LEVELS[l]) + "</h3>" + Object.keys(SYS).map(function (s) {
-        var n = countDocs(s, l);
-        // Cấp xã trên cổng này là văn bản của Đảng ủy; văn bản Nhà nước cấp xã chỉ hiện khi có
-        if (l === "xa" && s === "nha_nuoc" && !n) return "";
-        return '<a href="#kho" data-sys="' + s + '" data-level="' + l + '"><span>' + SYS[s] + "</span><b>" + n + "</b></a>";
-      }).join("") + "</div>";
-    }).join("");
+    var tile = function (attr, name, ic, n) { return "<a " + attr + ">" + icon(ic) + "<span>" + name + "</span><b>" + n + "</b></a>"; };
+    $("groups").innerHTML = GROUPS.map(function (g) {
+      return tile('href="#kho" data-group="' + g[0] + '"', g[1], g[2], docs.filter(g[3]).length);
+    }).join("") + tile('href="#hoi-dap"', "Hỏi đáp thường gặp", "chat", faqs.filter(function (f) { return f.answer; }).length);
+    $("quick-docs").textContent = docs.length + " văn bản Đảng, Nhà nước";
     $("home-docs").innerHTML = docs.slice(0, HOME_ROWS).map(function (d) {
       return '<li><div><p class="no">' + esc(d.number || "Không số") + (d.issuedAt ? "<span>" + K.formatDate(d.issuedAt) + "</span>" : "") +
         (d.isNew ? '<span class="tag new">Mới cập nhật</span>' : "") + (d.state === "active" ? "" : '<span class="tag ' + STATUS[d.state][1] + '">' + STATUS[d.state][0] + "</span>") +
@@ -367,8 +379,13 @@
   }
   function renderDocs() {
     var list = filterDocs(), max = PAGE + extra, fresh = docs.filter(function (d) { return d.isNew; }).length;
-    var news = view === "thong-bao", filtered = st.q || st.level || st.cat || st.status || st.year;
+    var news = view === "thong-bao", filtered = st.q || st.group || st.level || st.cat || st.status || st.year;
     $("kho-h").textContent = news ? "Văn bản mới cập nhật trong " + NEW_DAYS + " ngày" : "Kho văn bản và biểu mẫu";
+    $("kho-sub").textContent = news ? "Các văn bản UBKT vừa đăng hoặc sửa đổi." : "Tìm theo số ký hiệu, từ khóa hoặc chọn nhóm bên dưới.";
+    $("kho-icon").setAttribute("href", news ? "#i-bell" : "#i-doc");
+    var used = [st.group, st.level, st.cat, st.status, st.year].filter(Boolean).length;
+    $("filter-count").hidden = !used;
+    $("filter-count").textContent = used;
     var none = !docs.length ? "Kho chưa có văn bản."
       : news && !fresh ? "Chưa có văn bản nào được cập nhật trong " + NEW_DAYS + " ngày qua."
       : !countDocs(st.sys, st.level) ? "Kho chưa có văn bản thuộc nhóm này. UBKT sẽ bổ sung khi có văn bản được phép công khai."
@@ -379,6 +396,7 @@
 
     var pills = [];
     if (st.q) pills.push(["q", "Từ khóa: " + st.q]);
+    if (st.group) pills.push(["group", group(st.group)[1]]);
     if (st.status) pills.push(["status", st.status === "new" ? "Mới cập nhật" : STATUS[st.status][0]]);
     if (st.year) pills.push(["year", "Năm " + st.year]);
     var fq = st.q ? filterFaqs(st.q, "").length : 0;
@@ -398,8 +416,7 @@
         return '<li><button type="button" data-doc="' + esc(d.number || d.title) + '"><span>' + esc(d.title) + "</span><small>" +
           esc([d.number, K.formatDate(d.sortAt)].filter(Boolean).join(", ")) + "</small></button></li>";
       }).join("") || '<li class="muted">Chưa có hướng dẫn.</li>';
-    $("new-count").hidden = !fresh;
-    $("new-count").textContent = fresh;
+    [].forEach.call(document.querySelectorAll("[data-new]"), function (b) { b.hidden = !fresh; b.textContent = fresh; });
   }
   function renderFaqs() {
     var found = filterFaqs(st.faqQ, st.faqCat);
@@ -414,7 +431,7 @@
   }
 
   /* ---------- Địa chỉ trang: #mục và bộ lọc, để gửi link đã lọc qua Zalo ---------- */
-  var URL_KEYS = { q: "q", sys: "he", level: "cap", cat: "loai", status: "trangthai", year: "nam" };
+  var URL_KEYS = { q: "q", group: "nhom", sys: "he", level: "cap", cat: "loai", status: "trangthai", year: "nam" };
   function readUrl() {
     var p = new URLSearchParams(location.search);
     Object.keys(URL_KEYS).forEach(function (k) { st[k] = p.get(URL_KEYS[k]) || ""; });
@@ -425,6 +442,7 @@
     if (!CATS[st.cat]) st.cat = "";
     if (st.sys !== "bieu_mau" && !SYS[st.sys]) st.sys = "";
     if (!LEVELS[st.level]) st.level = "";
+    if (!group(st.group)) st.group = "";
   }
   function saveUrl() {
     var p = new URLSearchParams();
@@ -438,12 +456,12 @@
   }
 
   /* ---------- Sự kiện ---------- */
-  var CLEAR = { q: "", sys: "", level: "", cat: "", status: "", year: "" };
+  var CLEAR = { q: "", group: "", sys: "", level: "", cat: "", status: "", year: "" };
   function update(patch) {
     Object.keys(patch).forEach(function (k) { st[k] = patch[k]; });
     extra = 0;
     if (document.activeElement !== $("q")) $("q").value = st.q;
-    $("f-status").value = st.status; $("f-year").value = st.year;
+    $("f-group").value = st.group; $("f-status").value = st.status; $("f-year").value = st.year;
     render();
   }
   /** Mở một mục; không đổi mục thì chỉ cuộn lên đầu nội dung. */
@@ -452,7 +470,9 @@
     else showTop();
   }
   function showTop() {
-    var y = document.querySelector("main").getBoundingClientRect().top + window.pageYOffset - document.querySelector("nav").offsetHeight;
+    // Trên điện thoại menu nằm ở cạnh dưới nên không che đầu nội dung
+    var nav = document.querySelector("nav"), over = getComputedStyle(nav).position === "fixed" ? 0 : nav.offsetHeight;
+    var y = view === "trang-chu" ? 0 : document.querySelector("main").getBoundingClientRect().top + window.pageYOffset - over;
     if (window.pageYOffset > y) window.scrollTo(0, y);
   }
   function openDoc(no) {
@@ -503,13 +523,15 @@
     if (!t) return;
     var ds = t.dataset;
     if (ds.scroll != null) { e.preventDefault(); document.querySelector(t.getAttribute("href")).scrollIntoView(); return; }
-    if (t.closest("nav") && t.tagName === "A") {
+    if (t.id === "to-top") { window.scrollTo({ top: 0, behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" }); return; }
+    if (t.id === "filter-toggle") { t.setAttribute("aria-expanded", $("filters").classList.toggle("open")); return; }
+    if (t.closest("nav, .bell, .brand") && t.tagName === "A") {
       update(CLEAR);
       if (t.getAttribute("href") === "#" + view) { e.preventDefault(); showTop(); }
     }
-    else if (ds.sys != null || ds.level != null || ds.cat != null) {
+    else if (ds.group != null || ds.sys != null || ds.level != null || ds.cat != null) {
       var box = t.closest("#tabs, #level-tabs, #chips"), patch = {};
-      ["sys", "level", "cat"].forEach(function (k) { if (ds[k] != null) patch[k] = ds[k]; });
+      ["group", "sys", "level", "cat"].forEach(function (k) { if (ds[k] != null) patch[k] = ds[k]; });
       if (ds.sys === "bieu_mau") patch.cat = "";
       update(box ? patch : Object.assign({}, CLEAR, patch));
       if (box) refocus("#" + box.id + ' [aria-pressed="true"]');
@@ -553,9 +575,10 @@
   });
   $("faq-q").addEventListener("input", function () { st.faqQ = this.value.trim(); renderFaqs(); });
   $("faq-field").addEventListener("change", function () { st.faqCat = this.value; renderFaqs(); });
-  [["f-status", "status"], ["f-year", "year"]].forEach(function (x) {
+  [["f-group", "group"], ["f-status", "status"], ["f-year", "year"]].forEach(function (x) {
     $(x[0]).addEventListener("change", function () { var p = {}; p[x[1]] = this.value; update(p); });
   });
+  window.addEventListener("scroll", function () { $("to-top").hidden = window.pageYOffset < 900; }, { passive: true });
   window.addEventListener("hashchange", function () { view = viewFromHash(); extra = 0; render(); showTop(); });
   document.addEventListener("visibilitychange", function () {
     var configured = K.isHttp(C.CSV_VAN_BAN_URL) || K.isHttp(C.CSV_FAQ_URL);
