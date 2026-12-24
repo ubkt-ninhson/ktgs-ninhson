@@ -46,7 +46,7 @@
     ["Biểu mẫu, hồ sơ", "Chọn mẫu, cách ghi, lập và nộp lưu", "form", "Biểu mẫu"],
     ["Nội dung khác", "Vướng mắc nghiệp vụ chưa có trong các nhóm", "help", "Hướng dẫn"]
   ];
-  var VIEWS = ["trang-chu", "kho", "hoi-dap", "kien-nghi", "huong-dan", "thong-bao"];
+  var VIEWS = ["trang-chu", "kho", "hoi-dap", "kien-nghi", "bao-cao", "huong-dan", "thong-bao"];
   /* Nhóm tài liệu: [mã, tên, biểu tượng, điều kiện]. Bốn nhóm cấp ban hành xét theo số ký hiệu, ba nhóm sau xét theo loại nên một văn bản có thể nằm ở hai nhóm. */
   function ofUbkt(d) { return /\/ubkt/.test(fold(d.number).replace(/\s+/g, "")); }
   var GROUPS = [
