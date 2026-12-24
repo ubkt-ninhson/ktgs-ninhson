@@ -16,6 +16,7 @@ Mở `index.html` bằng Chrome hoặc Edge. Khi chưa điền link, trang dùng
 | `js/utils.js` | Đọc CSV, ngày tháng, chuẩn hóa link Drive |
 | `js/app.js` | Tải dữ liệu, lọc, hiển thị |
 | `bao-cao.html`, `js/bao-cao.js`, `css/bao-cao.css` | Trang báo cáo có đăng nhập. Phần máy chủ (Google Apps Script) và danh sách tài khoản do UBKT giữ, không đưa vào đây |
+| `js/ten-nguoi.js` | Nhận ra tên người trong báo cáo để cảnh báo, chặn gửi. Máy chủ có một bản giống hệt; sửa thì sửa cả hai nơi |
 | `js/word.js`, `js/excel.js` | Dựng tệp Word, Excel của trang báo cáo. Không chứa câu chữ mẫu báo cáo |
 | `js/mock-data.js` | Dữ liệu mẫu khi chưa cấu hình hoặc mất mạng |
 
