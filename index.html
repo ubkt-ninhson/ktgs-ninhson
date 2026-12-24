@@ -12,7 +12,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
-<link rel="stylesheet" href="css/style.css?v=2">
+<link rel="stylesheet" href="css/style.css?v=3">
 </head>
 <body data-view="trang-chu">
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -44,7 +44,8 @@
 <nav aria-label="Menu chính"><div class="wrap">
   <a href="#trang-chu"><svg><use href="#i-home"/></svg><span>Trang chủ</span></a>
   <a href="#kho"><svg><use href="#i-doc"/></svg><span class="full">Kho Văn bản &amp; Biểu mẫu</span><span class="short">Văn bản</span></a>
-  <a href="#hoi-dap"><svg><use href="#i-chat"/></svg><span class="full">Hỏi đáp - Kiến nghị</span><span class="short">Hỏi đáp</span></a>
+  <a href="#hoi-dap"><svg><use href="#i-chat"/></svg><span class="full">Hỏi đáp nghiệp vụ</span><span class="short">Hỏi đáp</span></a>
+  <a href="#kien-nghi"><svg><use href="#i-form"/></svg><span class="full">Kiến nghị, phản ánh</span><span class="short">Phản ánh</span></a>
   <a href="#huong-dan"><svg><use href="#i-help"/></svg><span class="full">Hướng dẫn nghiệp vụ</span><span class="short">Hướng dẫn</span></a>
   <a href="#thong-bao"><svg><use href="#i-bell"/></svg><span class="full">Thông báo mới</span><span class="short">Mới</span><b id="new-count" hidden></b></a>
   <p class="fresh"><span id="fresh"></span><button id="reload" type="button">Làm mới</button></p>
@@ -126,6 +127,68 @@
     </section>
   </div>
 
+  <div id="v-pa" data-on="kien-nghi" hidden>
+    <section class="panel" aria-labelledby="pa-h">
+      <h2 id="pa-h">Gửi kiến nghị, phản ánh đến UBKT Đảng ủy xã</h2>
+      <p class="muted pa-lead">Dành cho kiến nghị, phản ánh liên quan đến tổ chức đảng, cơ quan, đơn vị, cán bộ, đảng viên thuộc Đảng bộ xã. Chọn đúng loại nội dung để được xem xét đúng quy định.</p>
+      <div class="pa-ways">
+        <article class="pa-main">
+          <h3>Kiến nghị, phản ánh</h3>
+          <p>Góp ý, đề xuất hoặc cung cấp thông tin về việc chấp hành chủ trương, quy định của Đảng, pháp luật của Nhà nước.</p>
+          <p class="pa-how">Gửi qua biểu mẫu trên mạng, không cần đăng nhập</p>
+          <a class="btn red" href="https://docs.google.com/forms/d/e/1FAIpQLSf1WJaH4-NZoi2t2UZBa_kioDlGpqEP1y7Imbp8rh6V_mIWnA/viewform" target="_blank" rel="noopener noreferrer">Mở biểu mẫu</a>
+        </article>
+        <article>
+          <h3>Tố cáo</h3>
+          <p>Báo hành vi vi phạm của tổ chức đảng, đảng viên cụ thể và yêu cầu giải quyết. Người tố cáo phải trực tiếp ký hoặc điểm chỉ vào đơn, mỗi đơn một người đứng tên.</p>
+          <p class="pa-how">Nộp trực tiếp hoặc gửi bưu điện, không gửi qua mạng</p>
+          <a href="#noi-nhan" data-scroll>Xem nơi nhận đơn</a>
+        </article>
+        <article>
+          <h3>Khiếu nại kỷ luật đảng</h3>
+          <p>Không đồng ý với quyết định kỷ luật đối với chính mình hoặc tổ chức đảng mình. Gửi trong 30 ngày kể từ ngày nhận quyết định.</p>
+          <p class="pa-how">Nộp trực tiếp hoặc gửi bưu điện, không gửi qua mạng</p>
+          <a href="#noi-nhan" data-scroll>Xem nơi nhận đơn</a>
+        </article>
+      </div>
+    </section>
+
+    <div class="pa-two">
+      <section class="panel" aria-labelledby="pa-write-h">
+        <h2 id="pa-write-h">Viết thế nào để xem xét được</h2>
+        <dl>
+          <dt>Nêu sự việc cụ thể</dt>
+          <dd>Việc gì, liên quan tổ chức đảng, cơ quan, đơn vị hoặc cán bộ, đảng viên nào, xảy ra khi nào, ở đâu.</dd>
+          <dt>Nói rõ vì sao bạn biết</dt>
+          <dd>Trực tiếp chứng kiến, có tài liệu hay nghe người khác kể lại. Có hình ảnh, tài liệu thì mô tả trong biểu mẫu, UBKT sẽ liên hệ nhận; hoặc nộp trực tiếp, gửi bưu điện.</dd>
+          <dt>Không ghi nội dung mật</dt>
+          <dd>Không chép nội dung tài liệu có dấu mật, số căn cước, số tài khoản hoặc thông tin sức khỏe của người khác.</dd>
+          <dt>Để lại liên hệ nếu muốn nhận trả lời</dt>
+          <dd>Họ tên, địa chỉ, số điện thoại không bắt buộc. Không có liên hệ thì UBKT không thể hỏi thêm hoặc trả lời, nhưng nội dung rõ ràng vẫn được dùng để nắm tình hình.</dd>
+        </dl>
+      </section>
+      <section class="panel" aria-labelledby="pa-after-h">
+        <h2 id="pa-after-h">Sau khi bạn gửi</h2>
+        <ol class="pa-steps">
+          <li><b>Tiếp nhận</b>Chỉ cán bộ UBKT được phân công đọc được. Nội dung không hiển thị trên trang này.</li>
+          <li><b>Phân loại</b>Thuộc thẩm quyền thì xem xét; không thuộc thẩm quyền thì chuyển hoặc hướng dẫn đến đúng nơi.</li>
+          <li><b>Xem xét</b>Nắm tình hình, đối chiếu quy định. Có dấu hiệu vi phạm thì báo cáo cấp có thẩm quyền quyết định kiểm tra.</li>
+          <li><b>Trả lời</b>Trả lời riêng cho người gửi có để lại liên hệ.</li>
+        </ol>
+      </section>
+    </div>
+
+    <section class="panel" id="noi-nhan" aria-labelledby="pa-where-h">
+      <h2 id="pa-where-h">Nơi nhận đơn và tiếp trực tiếp</h2>
+      <dl class="pa-where">
+        <div><dt>Nơi nhận</dt><dd>Ủy ban Kiểm tra Đảng ủy xã, 219 Lê Duẩn, thôn Tân Sơn, xã Ninh Sơn, tỉnh Khánh Hòa</dd></div>
+        <div><dt>Lịch tiếp</dt><dd>Trong giờ hành chính các ngày làm việc trong tuần, theo lịch tiếp công dân thường xuyên hoặc đột xuất</dd></div>
+        <div><dt>Nội dung liên quan đến cán bộ UBKT Đảng ủy xã</dt><dd>Gửi Thường trực Đảng ủy xã, 219 Lê Duẩn, thôn Tân Sơn, xã Ninh Sơn, tỉnh Khánh Hòa (cùng khối nhà làm việc với UBKT). Ngoài phong bì ghi rõ “Thường trực Đảng ủy xã”.</dd></div>
+      </dl>
+      <p class="muted">Gửi UBKT qua bưu điện: ghi ngoài phong bì “Ủy ban Kiểm tra Đảng ủy xã” và địa chỉ trên, dán kín.</p>
+    </section>
+  </div>
+
   <section class="panel" id="v-guide" data-on="huong-dan" aria-labelledby="guide-h" hidden>
     <h2 id="guide-h">Hướng dẫn nghiệp vụ</h2>
     <div class="guide-grid">
@@ -152,7 +215,7 @@
 </main>
 
 <footer><div class="wrap">
-  <p class="secret"><b>Không đưa văn bản mật lên cổng này.</b> Đây là kho tra cứu mở. Không đăng, không gửi tài liệu có dấu mật, tài liệu ghi “nghiêm cấm phát tán”, hồ sơ vụ việc, đơn thư, thông tin người tố cáo và dữ liệu cá nhân.</p>
+  <p class="secret"><b>Không đưa văn bản mật lên cổng này.</b> Đây là kho tra cứu mở. Không đăng, không gửi tài liệu có dấu mật, tài liệu ghi “nghiêm cấm phát tán”, hồ sơ vụ việc, đơn thư, thông tin người tố cáo và dữ liệu cá nhân. Riêng kiến nghị, phản ánh gửi tại mục <a href="#kien-nghi">Kiến nghị, phản ánh</a>.</p>
   <p class="org">Ủy ban Kiểm tra Đảng ủy xã Ninh Sơn • Tỉnh Khánh Hòa</p>
   <p>Hệ thống liên kết và cập nhật tự động từ Google Sheet &amp; Google Drive</p>
   <p>Nội dung phục vụ tra cứu. Khi áp dụng, đối chiếu với văn bản gốc do cơ quan có thẩm quyền ban hành.</p>
@@ -166,7 +229,7 @@
     <li>Mỗi phiếu hỏi một vấn đề, nêu rõ đơn vị, lĩnh vực và quy định đang vướng.</li>
     <li>Mô tả tình huống chung. Không ghi họ tên, thông tin cá nhân của đảng viên liên quan.</li>
     <li>Không gửi nội dung mật hoặc đính kèm hồ sơ vụ việc.</li>
-    <li>Biểu mẫu này không tiếp nhận đơn tố cáo, khiếu nại. Đơn thư gửi trực tiếp đến cơ quan có thẩm quyền theo quy định.</li>
+    <li>Biểu mẫu này không tiếp nhận đơn tố cáo, khiếu nại. Kiến nghị, phản ánh về tổ chức đảng, cơ quan, đơn vị, cán bộ, đảng viên gửi tại mục Kiến nghị, phản ánh.</li>
   </ul>
   <p id="ask-missing" class="warn" hidden>Chưa cấu hình link Google Form trong tệp config.js.</p>
   <div class="dialog-actions">
@@ -177,9 +240,9 @@
 <div id="toast" role="status"></div>
 
 <noscript><p class="warn">Trang cần bật JavaScript để hiển thị danh sách văn bản.</p></noscript>
-<script src="config.js?v=2"></script>
-<script src="js/utils.js?v=2"></script>
-<script src="js/mock-data.js?v=2"></script>
-<script src="js/app.js?v=2"></script>
+<script src="config.js?v=3"></script>
+<script src="js/utils.js?v=3"></script>
+<script src="js/mock-data.js?v=3"></script>
+<script src="js/app.js?v=3"></script>
 </body>
 </html>
