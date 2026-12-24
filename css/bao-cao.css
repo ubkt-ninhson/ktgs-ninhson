@@ -135,3 +135,4 @@ textarea { font: inherit; color: inherit; }
   .bc dialog[open] { position: static; width: auto !important; max-height: none; overflow: visible; padding: 0; }
   .phieu { break-inside: avoid; }
 }
+.thang-ky { display: flex; flex-wrap: wrap; gap: 8px 20px; margin-top: 14px; }
