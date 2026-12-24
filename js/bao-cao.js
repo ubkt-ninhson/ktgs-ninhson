@@ -632,7 +632,7 @@
   window.addEventListener("beforeunload", function (e) { if (nhapDo) e.preventDefault(); });
 
   /* ---------- Khởi động ---------- */
-  if (!K.isHttp(C.BAO_CAO_API_URL)) main.innerHTML = '<section class="panel vao"><h2>Trang báo cáo đang được chuẩn bị</h2><p class="muted">Trong thời gian này, đơn vị gửi báo cáo bằng biểu mẫu ở mục Báo cáo nhanh hằng tháng.</p><p style="margin-top:16px"><a class="btn red" href="index.html#bao-cao">Đến mục báo cáo</a></p></section>';
+  if (!K.isHttp(C.BAO_CAO_API_URL)) main.innerHTML = '<section class="panel vao"><h2>Trang báo cáo đang được chuẩn bị</h2><p class="muted">Đơn vị cần gửi báo cáo ngay thì liên hệ UBKT Đảng ủy xã.</p><p style="margin-top:16px"><a class="btn red" href="index.html#bao-cao">Đến mục báo cáo</a></p></section>';
   else if (!window.crypto || !crypto.subtle) main.innerHTML = '<section class="panel vao"><h2>Trình duyệt không hỗ trợ</h2><p class="muted">Mở trang bằng Chrome, Edge hoặc Safari bản mới.</p></section>';
   else if (sessionStorage.getItem(KHO)) goi("toi").then(nhanPhien, function (e) { sessionStorage.removeItem(KHO); veVao(); bao(e.message); });
   else veVao();
