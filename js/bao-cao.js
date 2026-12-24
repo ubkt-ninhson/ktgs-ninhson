@@ -66,6 +66,25 @@
     el.insertAdjacentHTML("beforeend", '<div class="loi" role="alert" tabindex="-1">' + esc(e.message) + (e.ds && e.ds.length ? "<ul>" + e.ds.map(function (x) { return "<li>" + esc(x) + "</li>"; }).join("") + "</ul>" : "") + "</div>");
     el.querySelector(".loi").focus();
   }
+  /** Đánh dấu ô chữ có tên người, trả về tên các ô đó. Máy chủ kiểm tra lại lần nữa. */
+  function soatTen(f, chiO) {
+    return TEN_NGUOI.loi([].slice.call(f.querySelectorAll("textarea")).filter(function (x) { return !chiO || x === chiO; }).map(function (x) {
+      var ten = x.closest(".o").querySelector("span").textContent, r = TEN_NGUOI.tim(x.value), nhac = x.parentNode.querySelector(".co-ten");
+      if (!r.length) { x.removeAttribute("aria-invalid"); if (nhac) nhac.remove(); }
+      else {
+        x.setAttribute("aria-invalid", "true");
+        if (!nhac) { nhac = document.createElement("small"); nhac.className = "co-ten"; nhac.setAttribute("role", "alert"); x.insertAdjacentElement("afterend", nhac); }
+        var c = "Có tên người: " + r.join(", ") + ". Xóa tên thì mới gửi, lưu được."; if (nhac.textContent !== c) nhac.textContent = c;
+      }
+      return [ten, x.value];
+    }));
+  }
+  /** Còn tên người thì dừng, không gửi gì lên máy chủ. */
+  function chanTen(f) {
+    var ds = soatTen(f); if (!ds.length) return;
+    [].forEach.call(f.querySelectorAll("textarea[aria-invalid]"), function (x) { var d = x.closest("details"); if (d) d.open = true; });
+    var e = new Error(TEN_NGUOI.nhac); e.ds = ds; throw e;
+  }
   /** Khóa nút trong lúc chờ để không gửi hai lần. */
   function cho(b, p) {
     if (b) b.disabled = true;
@@ -210,8 +229,8 @@
         '<div class="phan"><h3>' + (m.toCao.length ? 3 : 2) + '. Tóm tắt</h3><div class="luoi">' + Object.keys(toi.chu).map(function (k) { return o(toi.chu[k], '<textarea name="chu.' + k + '" maxlength="2000">' + esc(chu[k] || "") + "</textarea>", k === "ketQua" ? "Bắt buộc, vài câu là đủ." : "Không có thì để trống."); }).join("") + "</div></div>" +
         (m.phanLoi ? '<div class="phan"><h3>' + (m.toCao.length ? 4 : 3) + '. Phần lời báo cáo</h3><p class="muted">Không bắt buộc. Ghi ở đây thì bản Word tải về sau khi UBKT tiếp nhận có sẵn nội dung; ô trống sẽ để dòng chấm.</p>' +
           dai("m-loi", "Nội dung bằng lời", Object.keys(dl.phanLoi || {}).length, '<div class="luoi">' + m.phanLoi.map(function (x) { return o(x[1], '<textarea name="phanLoi.' + x[0] + '" maxlength="1500">' + esc((dl.phanLoi || {})[x[0]] || "") + "</textarea>"); }).join("") + "</div>") + "</div>" : "") +
-        '<p class="warn">Không ghi họ tên đảng viên, người tố cáo, nội dung vụ việc hoặc nội dung mật.</p><div class="nut"><button class="btn red">Gửi báo cáo</button>' + (tt === "da_gui" ? "" : nut("luuNhap", "Lưu nháp")) + "</div></form>");
-    tinhTong();
+        '<p class="warn">Không ghi tên đảng viên, người phản ánh, khiếu nại, tố cáo, nội dung vụ việc hoặc nội dung mật. Có tên người thì hệ thống không cho gửi, không cho lưu.</p><div class="nut"><button class="btn red">Gửi báo cáo</button>' + (tt === "da_gui" ? "" : nut("luuNhap", "Lưu nháp")) + "</div></form>");
+    tinhTong(); soatTen(main.querySelector("form[data-gui=baoCao]") || main);
   }
   function docMau() {
     var f = main.querySelector("form"), dl = { bang: {}, donThu: {}, khieuNai: {}, chu: {}, toCao: [], kyLuat: [], khongPhatSinh: f.kps.checked };
@@ -257,6 +276,7 @@
   }
   function guiMau(b, nhap) {
     var f = main.querySelector("form"), p = f.querySelector(".loi"); if (p) p.remove();
+    try { chanTen(f); } catch (e) { hienLoi(f, e); return Promise.resolve(); }
     return cho(b, goi("guiBaoCao", { ky: ky, duLieu: docMau(), nhap: nhap })).then(function () {
       nhapDo = false; bao(nhap ? "Đã lưu nháp." : "Đã gửi báo cáo tháng " + thang(ky) + "."); return veNhap();
     }).catch(function (e) { if (toi) hienLoi(f, e); });
@@ -330,9 +350,9 @@
       (d.du ? "" : '<p class="warn">Chưa đủ các tháng nên chưa tải được bản Word. Phần lời vẫn ghi và lưu trước được.</p>') + '</section><section class="panel"><h2>Số liệu đã cộng</h2>' + (xemBaoCao(d.duLieu, d.loai) || '<p class="empty">Chưa có số liệu được tiếp nhận.</p>') + "</section>" +
       '<form class="panel" data-gui="loiKy"><h2>Phần lời báo cáo</h2><p class="muted">Số liệu tự điền vào bản Word. Đơn vị ghi phần nhận xét, đánh giá; ô trống sẽ để dòng chấm.' + (d.luc ? " Đã lưu lúc " + gio(d.luc) + "." : "") + "</p>" + (coGoi ? '<div class="nut">' + nut("chepThang", "Chép lời các tháng vào ô trống", "line nho") + "</div>" : "") +
       '<div class="luoi">' + m.map(function (x) { return o(x[1], '<textarea name="' + x[0] + '" maxlength="1500">' + esc(d.loi[x[0]] || "") + "</textarea>"); }).join("") + "</div>" +
-      '<p class="warn">Không ghi họ tên đảng viên, người tố cáo, nội dung vụ việc hoặc nội dung mật.</p><div class="nut"><button class="btn red">Lưu phần lời</button>' + (d.du ? nut("wordKy", "Lưu và tải báo cáo Word", "line", 'data-ma="' + esc(d.donVi) + '"') : "") + "</div></form>";
+      '<p class="warn">Không ghi tên đảng viên, người phản ánh, khiếu nại, tố cáo, nội dung vụ việc hoặc nội dung mật. Có tên người thì hệ thống không cho gửi, không cho lưu.</p><div class="nut"><button class="btn red">Lưu phần lời</button>' + (d.du ? nut("wordKy", "Lưu và tải báo cáo Word", "line", 'data-ma="' + esc(d.donVi) + '"') : "") + "</div></form>"; soatTen(main.querySelector("form[data-gui=loiKy]"));
   }
-  function luuLoiKy(f) { var l = {}; [].forEach.call(f.querySelectorAll("textarea"), function (x) { l[x.name] = x.value; }); return goi("luuLoiKy", { ky: kyDon, loi: l }).then(function () { nhapDo = false; }); }
+  function luuLoiKy(f) { try { chanTen(f); } catch (e) { return Promise.reject(e); } var l = {}; [].forEach.call(f.querySelectorAll("textarea"), function (x) { l[x.name] = x.value; }); return goi("luuLoiKy", { ky: kyDon, loi: l }).then(function () { nhapDo = false; }); }
   function wordKy(b) {
     var f = main.querySelector("form[data-gui=loiKy]"), ky2 = kyDon;
     cho(b, (f ? luuLoiKy(f) : Promise.resolve()).then(function () { return goi("taiWordKy", { ky: ky2, donVi: b.dataset.ma }); })).then(function (v) { WORD.tai(v); bao("Đã tải bản Word. Đơn vị rà soát, điền chỗ trống, ký và gửi kèm biểu số liệu theo quy định."); }).catch(function (e) { if (toi) hienLoi(hop.open ? hop : f || main.firstChild, e); });
@@ -340,7 +360,7 @@
   /** Chỉ điền ô đang trống, không ghi đè phần đơn vị đã viết. */
   function chepThang() {
     var n = 0, dai = 0, g = xemKy.dong[0].goiY; [].forEach.call(main.querySelectorAll("form[data-gui=loiKy] textarea"), function (x) { if (!x.value.trim() && g[x.name]) { x.value = g[x.name].slice(0, 1500); n++; if (g[x.name].length > 1500) dai++; } });
-    if (n) nhapDo = true; bao("Đã chép vào " + n + " ô. " + (dai ? dai + " ô dài quá nên bị cắt bớt. " : "") + "Rà soát, viết gọn lại rồi lưu.");
+    if (n) nhapDo = true; soatTen(main.querySelector("form[data-gui=loiKy]")); bao("Đã chép vào " + n + " ô. " + (dai ? dai + " ô dài quá nên bị cắt bớt. " : "") + "Rà soát, viết gọn lại rồi lưu.");
   }
 
   /* ---------- UBKT: tiến độ, tổng hợp ---------- */
@@ -684,6 +704,7 @@
     moi.innerHTML = (kl ? hangKyLuat : hangToCao)(r); moi = moi.firstChild; h.replaceWith(moi); moi.querySelector("[name=" + x.name + "]").focus(); tinhTong();
   });
   document.addEventListener("input", function (e) {
+    var q = e.target.closest("form[data-gui=loiKy], form[data-gui=baoCao]"); if (q && e.target.tagName === "TEXTAREA") soatTen(q, e.target);
     if (e.target.closest("form[data-gui=loiKy]")) nhapDo = true; var f = e.target.closest("form[data-gui=baoCao]"); if (!f) return;
     if (e.target.inputMode === "numeric") e.target.value = e.target.value.replace(/\D/g, "");
     nhapDo = true; tinhTong();
