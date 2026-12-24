@@ -373,11 +373,13 @@
   var ch = null;
   function taiCh() { return goi("dsCauHinh").then(function (x) { x.donVi.sort(function (a, b) { return a.thuTu - b.thuTu; }); ch = x; }); }
   function canBo(chiHoatDong) { var r = {}; ch.taiKhoan.forEach(function (t) { if (t.vaiTro !== "don_vi" && (!chiHoatDong || t.hoatDong)) r[t.ma] = t.ten; }); return r; }
+  function dsTam() { return ch.taiKhoan.filter(function (t) { return t.coMatKhau && t.phaiDoi && t.hoatDong && t.ma !== toi.ma; }); }
   function veTaiKhoan() {
     return taiCh().then(function () {
-      var chua = ch.taiKhoan.filter(function (t) { return !t.coMatKhau && t.hoatDong; });
+      var chua = ch.taiKhoan.filter(function (t) { return !t.coMatKhau && t.hoatDong; }), tam = dsTam();
       main.innerHTML = '<section class="panel"><div class="head-row"><h2>Tài khoản (' + ch.taiKhoan.length + ")</h2>" + nut("themTK", "Thêm tài khoản", "red nho") + "</div>" +
         (chua.length ? '<p class="warn">' + chua.length + " tài khoản chưa có mật khẩu nên chưa đăng nhập được.</p>" + '<div class="nut">' + nut("capTatCa", "Cấp mật khẩu tạm cho " + chua.length + " tài khoản", "line nho") + "</div>" : "") +
+        (tam.length ? '<p class="muted">' + tam.length + " tài khoản đang dùng mật khẩu tạm. Mật khẩu đã cấp không xem lại được; mất danh sách thì cấp lại.</p>" + '<div class="nut">' + nut("capLaiTam", "Cấp lại và xem mật khẩu tạm của " + tam.length + " tài khoản", "line nho") + "</div>" : "") +
         khung('<table class="ds"><thead><tr><th>Cơ quan, cá nhân</th><th>Vai trò</th><th>Tình trạng</th><th>Đăng nhập gần nhất</th><th></th></tr></thead><tbody>' + ch.taiKhoan.map(function (t) {
           var m = 'data-ma="' + esc(t.ma) + '"';
           return "<tr><td>" + esc(t.ten) + "<small>" + esc(t.ma) + "</small></td><td>" + toi.dm.vaiTro[t.vaiTro] + "</td><td>" + (!t.hoatDong ? '<span class="tag old">Đã khóa</span>' : !t.coMatKhau ? '<span class="tag none">Chưa cấp mật khẩu</span>' : t.phaiDoi ? '<span class="tag new">Đang dùng mật khẩu tạm</span>' : '<span class="tag ok">Đang dùng</span>') +
@@ -468,6 +470,7 @@
     },
     themTK: function () { hopTK(); }, suaTK: function (b) { hopTK(timTK(b.dataset.ma)); },
     capMot: function (b) { var t = timTK(b.dataset.ma); if (!t.coMatKhau || window.confirm("Mật khẩu hiện tại của " + t.ten + " sẽ hết tác dụng. Cấp mật khẩu tạm mới?")) capMatKhau(b, [t]); },
+    capLaiTam: function (b) { var ds = dsTam(); if (window.confirm("Mật khẩu tạm đã cấp trước đó của " + ds.length + " tài khoản sẽ hết tác dụng. Nơi đã tự đổi mật khẩu không bị ảnh hưởng. Cấp lại?")) capMatKhau(b, ds); },
     capTatCa: function (b) { capMatKhau(b, ch.taiKhoan.filter(function (t) { return !t.coMatKhau && t.hoatDong; })); },
     xoaTK: function (b) { xoaCauHinh(b, "xoaTaiKhoan", "Xóa hẳn tài khoản " + b.dataset.ma + "? Báo cáo đã gửi vẫn giữ nguyên.", veTaiKhoan); },
     themDV: function () { hopDV(); }, suaDV: function (b) { hopDV(timDV(b.dataset.ma)); },
