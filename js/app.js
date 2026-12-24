@@ -594,7 +594,7 @@
   }).join("");
   if (!K.isHttp(C.GOOGLE_FORM_URL)) { $("ask-go").hidden = true; $("ask-missing").hidden = false; }
   // Có hệ thống đăng nhập thì thay biểu mẫu báo cáo cũ
-  if (K.isHttp(C.BAO_CAO_API_URL)) { $("bc-moi").hidden = false; $("bc-cu").hidden = true; }
+  if (C.BAO_CAO_DANG_NHAP && K.isHttp(C.BAO_CAO_API_URL)) { $("bc-moi").hidden = false; $("bc-cu").hidden = true; }
   var lh = C.LIEN_HE || {};
   $("contact").textContent = [lh.dia_chi, lh.dien_thoai && "Điện thoại: " + lh.dien_thoai, lh.email && "Email: " + lh.email].filter(Boolean).join(" • ");
   // Có bản lưu thì hiện ngay trong lúc chờ mạng
