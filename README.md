@@ -15,6 +15,7 @@ Mở `index.html` bằng Chrome hoặc Edge. Khi chưa điền link, trang dùng
 | `assets/logo.png` | Logo UBKT. Muốn đổi, thay bằng tệp PNG vuông khác cùng tên |
 | `js/utils.js` | Đọc CSV, ngày tháng, chuẩn hóa link Drive |
 | `js/app.js` | Tải dữ liệu, lọc, hiển thị |
+| `bao-cao.html`, `js/bao-cao.js`, `css/bao-cao.css` | Trang báo cáo có đăng nhập. Phần máy chủ (Google Apps Script) và danh sách tài khoản do UBKT giữ, không đưa vào đây |
 | `js/mock-data.js` | Dữ liệu mẫu khi chưa cấu hình hoặc mất mạng |
 
 ## Triển khai trong 3 bước

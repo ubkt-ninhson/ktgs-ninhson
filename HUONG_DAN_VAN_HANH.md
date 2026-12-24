@@ -161,6 +161,10 @@ Mục này mở một Google Form riêng, không cần đăng nhập, không có
 
 Mục này mở một Google Form riêng cho 07 đảng ủy và 25 chi bộ trực thuộc. Chọn đảng ủy thì Form mở thêm trang nhập kết quả của UBKT đảng ủy. Báo cáo ghi vào một Sheet nội bộ riêng: không chia sẻ bằng link, không công bố lên web. Muốn đổi Form, sửa địa chỉ ở nút `Mở biểu mẫu báo cáo` trong phần `v-bc` của `index.html`.
 
+### Báo cáo có đăng nhập
+
+Trang `bao-cao.html` dùng khi dòng `BAO_CAO_API_URL` trong `config.js` đã có link ứng dụng web Apps Script (kết thúc bằng `/exec`). Để trống thì mục Báo cáo vẫn dùng biểu mẫu Google. Không đưa mã máy chủ, danh sách tài khoản, mã khôi phục hoặc mật khẩu lên GitHub. Cách cài đặt, cấp tài khoản và chuyển người quản trị nằm trong tài liệu nội bộ của UBKT.
+
 ## Vận hành hằng ngày
 
 Đăng văn bản mới: tải tệp lên thư mục Drive công khai, thêm một dòng vào tab `van_ban_bieu_mau`. Google cập nhật bản CSV công bố sau khoảng 5 phút, đôi khi lâu hơn; người dùng tải lại trang hoặc bấm **Làm mới**.

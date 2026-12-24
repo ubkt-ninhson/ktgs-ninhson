@@ -12,7 +12,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&display=swap">
-<link rel="stylesheet" href="css/style.css?v=6">
+<link rel="stylesheet" href="css/style.css?v=7">
 </head>
 <body data-view="trang-chu">
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -240,7 +240,17 @@
   </div>
 
   <div id="v-bc" data-on="bao-cao" hidden>
-    <section class="panel" aria-labelledby="bc-how-h">
+    <section class="panel" id="bc-moi" aria-labelledby="bc-new-h" hidden>
+      <h2 id="bc-new-h">Cách gửi báo cáo</h2>
+      <ol class="pa-steps">
+        <li><b>Đăng nhập</b>Dùng tài khoản UBKT cấp cho đơn vị. Lần đầu phải đổi mật khẩu.</li>
+        <li><b>Nhập số liệu</b>Chọn tháng, gõ số vào ô có phát sinh. Báo cáo của đảng ủy gồm cả chi bộ thuộc đảng ủy và UBKT đảng ủy.</li>
+        <li><b>Bấm Gửi</b>Hệ thống kiểm tra số liệu rồi chuyển đến đồng chí phụ trách.</li>
+        <li><b>Theo dõi</b>Xem báo cáo đã được tiếp nhận hay cần sửa. Gửi lại được khi chưa tiếp nhận.</li>
+      </ol>
+      <p class="bc-go"><a class="btn red" href="bao-cao.html">Đăng nhập báo cáo<svg aria-hidden="true"><use href="#i-next"/></svg></a></p>
+    </section>
+    <section class="panel" id="bc-cu" aria-labelledby="bc-how-h">
       <h2 id="bc-how-h">Cách gửi báo cáo</h2>
       <ol class="pa-steps">
         <li><b>Chọn đơn vị</b>Chọn tên đơn vị trong danh sách có sẵn, rồi chọn tháng và năm báo cáo.</li>
@@ -298,6 +308,7 @@
       <p>Nội dung phục vụ tra cứu. Đối chiếu với văn bản gốc do cơ quan có thẩm quyền ban hành.</p>
       <p>Hệ thống liên kết và cập nhật tự động từ Google Sheet &amp; Google Drive. <span id="fresh"></span></p></div>
   </div>
+  <p class="wrap ban-quyen">Sản phẩm bản quyền của Ủy ban Kiểm tra Đảng ủy xã Ninh Sơn, tỉnh Khánh Hòa.</p>
 </footer>
 <button id="to-top" type="button" aria-label="Lên đầu trang" hidden><svg aria-hidden="true"><use href="#i-up"/></svg></button>
 <dialog id="ask-dialog" aria-labelledby="ask-h">
@@ -318,9 +329,9 @@
 <div id="toast" role="status"></div>
 
 <noscript><p class="warn">Trang cần bật JavaScript để hiển thị danh sách văn bản.</p></noscript>
-<script src="config.js?v=6"></script>
-<script src="js/utils.js?v=6"></script>
-<script src="js/mock-data.js?v=6"></script>
-<script src="js/app.js?v=6"></script>
+<script src="config.js?v=7"></script>
+<script src="js/utils.js?v=7"></script>
+<script src="js/mock-data.js?v=7"></script>
+<script src="js/app.js?v=7"></script>
 </body>
 </html>
