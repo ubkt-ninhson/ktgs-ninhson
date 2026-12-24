@@ -163,7 +163,7 @@ Mục này mở một Google Form riêng cho 07 đảng ủy và 25 chi bộ tr�
 
 ### Báo cáo có đăng nhập
 
-Trang `bao-cao.html` dùng khi dòng `BAO_CAO_API_URL` trong `config.js` đã có link ứng dụng web Apps Script (kết thúc bằng `/exec`). Để trống thì mục Báo cáo vẫn dùng biểu mẫu Google. Không đưa mã máy chủ, danh sách tài khoản, mã khôi phục hoặc mật khẩu lên GitHub. Cách cài đặt, cấp tài khoản và chuyển người quản trị nằm trong tài liệu nội bộ của UBKT.
+Trang `bao-cao.html` dùng khi dòng `BAO_CAO_API_URL` trong `config.js` đã có link ứng dụng web Apps Script (kết thúc bằng `/exec`). Khi `BAO_CAO_DANG_NHAP` là `false`, mục Báo cáo vẫn dùng biểu mẫu Google; cấp xong tài khoản cho đơn vị thì đổi thành `true`. Không đưa mã máy chủ, danh sách tài khoản, mã khôi phục hoặc mật khẩu lên GitHub. Cách cài đặt, cấp tài khoản và chuyển người quản trị nằm trong tài liệu nội bộ của UBKT.
 
 ## Vận hành hằng ngày
 

@@ -22,9 +22,10 @@ window.APP_CONFIG = {
   FORM_O_NOI_DUNG: "entry.1546778699",
 
   // 4. Hệ thống báo cáo có đăng nhập: dán link ứng dụng web Apps Script (kết thúc bằng /exec).
-  // Để trống thì mục Báo cáo vẫn dùng biểu mẫu Google cũ. Link này không phải mật khẩu;
-  // người không có tài khoản không đọc được số liệu.
-  BAO_CAO_API_URL: "",
+  // Link này không phải mật khẩu; người không có tài khoản không đọc được số liệu.
+  BAO_CAO_API_URL: "https://script.google.com/macros/s/AKfycbz3pAfC7IAzXP1zVBPeClEDMJF8T8fw7kwTCYRJAroq-dQkga3dTGxAOySEEV3Z0FoX/exec",
+  // false: mục Báo cáo vẫn hiện biểu mẫu Google cũ. Cấp xong tài khoản cho đơn vị thì đổi thành true.
+  BAO_CAO_DANG_NHAP: false,
 
   // Số ngày gắn nhãn "Mới cập nhật" tính từ updated_at
   SO_NGAY_MOI: 14,
