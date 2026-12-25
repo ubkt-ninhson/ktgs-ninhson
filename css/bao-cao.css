@@ -147,12 +147,6 @@ textarea { font: inherit; color: inherit; }
 }
 .thang-ky { display: flex; flex-wrap: wrap; gap: 8px 20px; margin-top: 14px; }
 
-/* Xác thực 02 lớp */
-.buoc .qr { display: block; width: min(230px, 100%); height: auto; aspect-ratio: 1; margin: 12px auto; stroke: none; }
 .dem + .muted, .dem + .warn { margin-top: 16px; }
 @media (min-width: 901px) { .muc-bao .tabs button { padding-inline: 10px; } .muc-bao .ve-chu { margin-right: 4px; padding-right: 12px; } }
-.buoc { padding-left: 20px; margin-top: 14px; }
-.buoc li + li { margin-top: 12px; }
-.buoc .mk { font-size: 15px; overflow-wrap: anywhere; }
-.o .ma-so { font-size: 22px; letter-spacing: .2em; text-align: center; }
 .vao + .vao { margin-top: 0; }
