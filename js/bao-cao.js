@@ -380,8 +380,8 @@
       var phai = dv.filter(function (d) { return d.batBuoc && d.hoatDong; }), dem = function (t) { return phai.filter(function (d) { return (cua[d.ma] ? cua[d.ma].trangThai : "chua") === t; }).length; };
       var cot = Object.keys(dm.theoDoi), tong = {}, tinh = function (b) { return b && (b.trangThai === "da_gui" || b.trangThai === "da_nhan"); }; cot.forEach(function (k) { tong[k] = 0; });
       dv.forEach(function (d) { if (tinh(cua[d.ma])) cot.forEach(function (k) { tong[k] += cua[d.ma].so[k]; }); });
-      main.innerHTML = '<section class="panel khong-in"><div class="loc">' + o("Tháng báo cáo", '<select data-doi="kyXem">' + chon(dsKy(), ky) + "</select>") + nut("in", "In bảng") + nut("xuatTheoDoi", "Tải bảng Excel") + nut("guiBang", "Gửi bảng cho người phụ trách", "red") + "</div>" +
-        '<p class="muted">Phụ trách tổng hợp: ' + esc(xem.phuTrach || "chưa giao") + ". " + (xem.nhanThu ? "Mỗi khi đơn vị gửi báo cáo, người phụ trách nhận thư có báo cáo đó và bảng này." : "Người phụ trách chưa có email nên chưa nhận được thư.") + "</p></section>" +
+      main.innerHTML = '<section class="panel khong-in"><div class="loc">' + o("Tháng báo cáo", '<select data-doi="kyXem">' + chon(dsKy(), ky) + "</select>") + nut("in", "In bảng") + nut("xuatTheoDoi", "Tải bảng Excel") + nut("guiBang", "Nhắc người phụ trách xem bảng", "red") + "</div>" +
+        '<p class="muted">Phụ trách tổng hợp: ' + esc(xem.phuTrach || "chưa giao") + ". " + (xem.nhanThu ? "Mỗi khi đơn vị gửi báo cáo, người phụ trách nhận thư báo tên đơn vị, kỳ báo cáo và địa chỉ đăng nhập để xem; thư không kèm số liệu." : "Người phụ trách chưa có email nên chưa nhận được thư.") + "</p></section>" +
         '<section class="panel"><h2>Bảng theo dõi, tổng hợp báo cáo tháng ' + thang(ky) + '</h2><p class="muted">Số liệu từ ' + mocKy(ky) + ". Dòng tổng chỉ cộng báo cáo đã gửi, đã tiếp nhận.</p>" +
         '<div class="dem"><div><b>' + dem("da_gui") + "</b>Chờ tiếp nhận</div><div><b>" + dem("da_nhan") + "</b>Đã tiếp nhận</div><div><b>" + dem("tra_lai") + "</b>Trả lại để sửa</div><div><b>" + dem("chua") + "</b>Chưa gửi, trên " + phai.length + " đơn vị</div></div>" +
         (dv.length ? khung('<table class="so theo-doi"><thead><tr><th rowspan="2" class="trai">Đơn vị</th><th rowspan="2" class="trai">Tình trạng</th><th colspan="3">Kiểm tra</th><th colspan="3">Giám sát chuyên đề</th>' + cot.slice(6).map(function (k) { return '<th rowspan="2">' + dm.theoDoi[k] + "</th>"; }).join("") + '<th rowspan="2" class="khong-in">Báo cáo</th></tr><tr>' +
@@ -636,7 +636,7 @@
     thoat: function () { if (nhapDo && !window.confirm("Số liệu vừa nhập chưa gửi và chưa lưu nháp. Vẫn đăng xuất?")) return; goi("dangXuat").catch(function () {}); toi = null; thoat(); },
     taiLai: function () { moMuc(muc); },
     dong: dongHop, in: function () { window.print(); }, xuat: xuat, xuatTheoDoi: xuatTheoDoi,
-    guiBang: function (b) { cho(b, goi("guiBang", { ky: ky })).then(function (ten) { bao("Đã gửi bảng tháng " + thang(ky) + " đến email của " + ten + "."); }).catch(function (e) { if (toi) hienLoi(main.firstChild, e); }); },
+    guiBang: function (b) { cho(b, goi("guiBang", { ky: ky })).then(function (ten) { bao("Đã gửi thư nhắc xem bảng tháng " + thang(ky) + " cho " + ten + "."); }).catch(function (e) { if (toi) hienLoi(main.firstChild, e); }); },
     wordMK: function () { wordMK(); bao("Đã tải phiếu Word."); }, wordMKTach: function (b) { cho(b, wordMK(true)).then(function () { bao("Đã tải tệp nén gồm " + vuaCap.length + " phiếu. Mở tệp nén rồi gửi mỗi nơi đúng phiếu của mình."); }).catch(function (e) { hienLoi(hop, e); }); },
     dongTK: function () { vuaCap = []; delete hop.dataset.giu; dongHop(); veTaiKhoan(); },
     luuNhap: function (b) { guiMau(b, true); },
