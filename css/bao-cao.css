@@ -1,14 +1,21 @@
 /* Trang báo cáo có đăng nhập; dùng chung màu, nút, bảng với style.css */
 textarea { font: inherit; color: inherit; }
 .bc main { min-height: 55vh; outline: 0; }
+/* Trang đăng nhập: nền sơn mài, mặt trống đồng sau khung */
+.bc:has(.vao) { display: flex; flex-direction: column; min-height: 100vh; background: url(../assets/trong-dong-mo.svg) 50% 118px / 860px no-repeat, linear-gradient(rgba(138, 11, 17, .66), rgba(76, 5, 9, .8)), var(--lac); }
+.bc:has(.vao) main { flex: 1; width: 100%; }
+.bc .vao { border: 0; box-shadow: 0 0 0 3px var(--gold), 0 24px 60px rgba(30, 0, 2, .5); }
 .toi { display: flex; align-items: center; gap: 10px; margin-left: auto; font-size: 14px; }
 .toi b { display: block; font-size: 15px; font-weight: 600; }
 .toi .btn { min-height: 42px; padding-inline: 14px; font-size: 15px; white-space: nowrap; }
-.muc-bao { background: #fff; border-top: 1px solid var(--line); box-shadow: 0 4px 12px rgba(15, 45, 79, .05); }
+.muc-bao { background: var(--night); border-top: 1px solid rgba(244, 207, 106, .45); }
+.muc-bao .tabs button { color: #fff; }
+.muc-bao .tabs button:hover { color: var(--gold); }
+.muc-bao .tabs button[aria-pressed=true] { border-color: var(--gold); color: var(--gold); }
 .muc-bao .thanh { display: flex; align-items: center; }
 .muc-bao .tabs { flex: 1; min-width: 0; margin: 0; border: 0; }
-.ve-chu { display: inline-flex; align-items: center; gap: 8px; flex: none; min-height: 48px; margin-right: 12px; padding-right: 16px; border-right: 1px solid var(--line); color: var(--navy); font-weight: 600; text-decoration: none; white-space: nowrap; }
-.ve-chu:hover { color: #b91c1c; }
+.ve-chu { display: inline-flex; align-items: center; gap: 8px; flex: none; min-height: 48px; margin-right: 12px; padding-right: 16px; border-right: 1px solid rgba(244, 207, 106, .4); color: #fff; font-weight: 600; text-decoration: none; white-space: nowrap; }
+.ve-chu:hover { color: var(--gold); }
 .bc h2 + .muted { margin-top: 4px; }
 
 /* Ô nhập */
@@ -35,11 +42,11 @@ textarea { font: inherit; color: inherit; }
 /* Bảng số liệu */
 .so { width: 100%; border-collapse: collapse; font-size: 15px; }
 .so th, .so td { padding: 8px; border: 1px solid var(--line); text-align: center; line-height: 1.35; font-variant-numeric: tabular-nums; }
-.so thead th { background: var(--soft); font-size: 14px; font-weight: 600; }
+.so thead th { background: #f6e3df; color: var(--deep); font-size: 14px; font-weight: 600; }
 .so tbody th, .so .trai { text-align: left; font-weight: 500; }
 .so tfoot th, .so tfoot td, .so .cong { background: var(--soft); font-weight: 600; }
 .so input { width: 64px; min-height: 42px; padding: 4px; border: 1px solid var(--edge); border-radius: 8px; background: #fff; font-size: 16px; text-align: center; }
-.so input:not(:placeholder-shown), .hang input:not(:placeholder-shown) { border-color: var(--navy); background: #f3f8fe; font-weight: 600; }
+.so input:not(:placeholder-shown), .hang input:not(:placeholder-shown) { border-color: #b98a24; background: #fff8e2; font-weight: 600; }
 .so .khong { color: #a3adbb; }
 .phan + .phan, .phan-dau + .phan { margin-top: 22px; }
 .phan h3 { margin-bottom: 10px; }
@@ -63,7 +70,7 @@ textarea { font: inherit; color: inherit; }
 .dong-so, .noi-dung { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(340px, 100%), 1fr)); column-gap: 28px; }
 .dong-so label { display: flex; align-items: center; justify-content: space-between; gap: 14px; padding: 6px 0; border-bottom: 1px solid var(--line); font-size: 15px; line-height: 1.4; }
 .dong-so input { flex: none; width: 64px; min-height: 42px; padding: 4px; border: 1px solid var(--edge); border-radius: 8px; background: #fff; font-size: 16px; text-align: center; }
-.dong-so input:not(:placeholder-shown) { border-color: var(--navy); background: #f3f8fe; font-weight: 600; }
+.dong-so input:not(:placeholder-shown) { border-color: #b98a24; background: #fff8e2; font-weight: 600; }
 .bc .con-thieu { color: #a01717; }
 .noi-dung { grid-column: 1 / -1; min-width: 0; margin: 0; padding: 0; border: 0; }
 .noi-dung legend { padding: 0 0 4px; font-size: 14px; font-weight: 500; }
@@ -71,7 +78,7 @@ textarea { font: inherit; color: inherit; }
 .hang .noi-dung input { flex: none; width: 20px; min-height: 20px; height: 20px; margin: 0; padding: 0; accent-color: var(--red); }
 .chi-tiet-xem td { vertical-align: top; }
 .chi-tiet-xem ul { padding-left: 18px; }
-.so .nhom td { background: #fafbfd; font-weight: 600; color: var(--red); }
+.so .nhom td { background: #fdf6ee; font-weight: 600; color: var(--red); }
 
 /* Danh sách, tổng hợp */
 .loc { display: flex; flex-wrap: wrap; align-items: end; gap: 12px; }
@@ -79,9 +86,9 @@ textarea { font: inherit; color: inherit; }
 .loc .btn { min-height: 46px; }
 .dem { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; margin-top: 18px; }
 .dem div { padding: 12px 16px; border-radius: 10px; background: var(--soft); font-size: 15px; color: var(--text); }
-.dem b { display: block; font-size: 26px; line-height: 1.25; font-weight: 700; color: var(--ink); font-variant-numeric: tabular-nums; }
+.dem b { display: block; font-size: 30px; line-height: 1.25; font-weight: 800; color: var(--red); font-variant-numeric: tabular-nums; }
 .ds { width: 100%; border-collapse: collapse; font-size: 15px; }
-.ds th { padding: 10px; background: var(--soft); font-size: 14px; font-weight: 600; text-align: left; white-space: nowrap; }
+.ds th { padding: 11px 10px; background: var(--lac); color: #fff; font-size: 14px; font-weight: 600; text-align: left; white-space: nowrap; }
 .ds td { padding: 10px; border-top: 1px solid var(--line); }
 .ds .btn { white-space: nowrap; }
 .theo-doi thead th { font-size: 13px; }
@@ -90,7 +97,7 @@ textarea { font: inherit; color: inherit; }
 .theo-doi td small { display: block; margin-top: 4px; font-size: 13px; color: var(--muted); }
 .dem + .frame { margin-top: 18px; }
 .ds small { display: block; color: var(--muted); font-size: 14px; }
-.ds .nhom td { background: #fafbfd; font-weight: 600; color: var(--red); }
+.ds .nhom td { background: #fdf6ee; font-weight: 600; color: var(--red); }
 .ds .gon { min-width: 190px; min-height: 42px; }
 .ds .viec { display: flex; gap: 8px; justify-content: flex-end; }
 .mk { font-family: Consolas, "Courier New", monospace; font-size: 17px; letter-spacing: .04em; }
@@ -130,6 +137,7 @@ textarea { font: inherit; color: inherit; }
   .bc header, .muc-bao, .bc footer, .khong-in, .bc #toast { display: none !important; }
   .bc { background: #fff; }
   .bc .panel { padding: 0; border: 0; box-shadow: none; }
+  .ds th, .so thead th { color: #000; }
   .bc .frame { overflow: visible; }
   .bc tr { break-inside: avoid; }
   /* Đang mở hộp thoại thì chỉ in hộp thoại */
