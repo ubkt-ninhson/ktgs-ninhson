@@ -116,40 +116,22 @@
       '<form data-gui="doi"><input type="text" name="u" value="' + esc(toi.ma) + '" autocomplete="username" hidden>' +
       o(batBuoc ? "Mật khẩu tạm" : "Mật khẩu hiện tại", '<input name="cu" type="password" required autocomplete="current-password">') + haiMatKhau() + '<button class="btn red">Đổi mật khẩu</button></form></section>';
   }
-  /* Lớp thứ hai: mã 6 số. Khóa mật khẩu chỉ giữ trong bộ nhớ đến khi nhập xong mã. */
-  var cho2 = null, KHO_MAY = "ktgs:may:";
-  function oMa() { return o("Mã 6 số", '<input name="otp" required inputmode="numeric" autocomplete="one-time-code" maxlength="7" class="ma-so">', "Mở ứng dụng xác thực trên điện thoại, nhập mã đang hiện."); }
-  function veMa() {
-    main.innerHTML = '<section class="panel vao"><h2>Nhập mã xác thực</h2><p class="muted">Mật khẩu đúng. Cần thêm mã của lớp thứ hai.</p><form data-gui="ma2">' + oMa() +
-      '<label class="chon"><input type="checkbox" name="nho">Không hỏi lại trên máy này trong 30 ngày</label><p class="muted">Chỉ chọn trên máy của riêng mình.</p>' +
-      '<button class="btn red">Đăng nhập</button><button type="button" class="phu" data-viec="matMay">Mất hoặc đổi điện thoại</button></form></section>';
-    main.querySelector("input").focus();
-  }
   function veKhai() {
     main.innerHTML = '<section class="panel vao"><h2>Người sử dụng tài khoản</h2><p class="muted">Mỗi tài khoản do một người được phân công sử dụng và chịu trách nhiệm. Thông tin chỉ UBKT Đảng ủy xã xem được. Thay người thì báo UBKT cấp lại mật khẩu.</p><form data-gui="khai">' +
       o("Họ và tên", '<input name="hoTen" required maxlength="60" autocomplete="name">') + o("Chức vụ, nhiệm vụ", '<input name="chucVu" required maxlength="80" placeholder="Ví dụ: Phó Bí thư chi bộ">') + '<button class="btn red">Lưu, tiếp tục</button></form></section>';
     main.querySelector("input").focus();
   }
-  function veBatXt(x) {
-    var t = '<section class="panel vao"><h2>Bật xác thực 02 lớp</h2><ol class="buoc"><li>Cài ứng dụng Google Authenticator hoặc Microsoft Authenticator trên điện thoại.</li><li>Trong ứng dụng, chọn thêm tài khoản rồi quét mã dưới đây.' + AN_TOAN.hinhQr(x.url) +
-      '<p class="muted">Đang mở trang bằng chính điện thoại đó thì <a href="' + esc(x.url) + '">bấm vào đây để thêm</a>, hoặc nhập khóa: <span class="mk">' + x.bi.match(/.{4}/g).join(" ") + "</span></p></li><li>Nhập mã 6 số ứng dụng đang hiện.</li></ol>" +
-      '<form data-gui="batXt">' + oMa() + '<button class="btn red">Bật xác thực 02 lớp</button></form></section>';
-    main.innerHTML = t;
-  }
   function nhanPhien(h) {
-    cho2 = null; if (h.the) sessionStorage.setItem(KHO, h.the); if (h.may) localStorage.setItem(KHO_MAY + h.ma, h.may); toi = h; dau();
+    if (h.the) sessionStorage.setItem(KHO, h.the); toi = h; dau();
     if (h.phaiDoi) return veDoiMatKhau(true); if (h.canKhai) return veKhai();
-    if (h.canXt) return goi("batDauXt").then(veBatXt).catch(function (e) { if (!toi) return; main.innerHTML = '<section class="panel vao">' + nut("moLai", "Tải lại") + "</section>"; hienLoi(main.firstChild, e); });
     moMuc(dsMuc()[0][0]);
   }
-  /** Mục Đổi mật khẩu có thêm phần người sử dụng và xác thực 02 lớp. */
+  /** Mục Đổi mật khẩu có thêm phần người sử dụng. */
   function veCuaToi() {
     veDoiMatKhau(false);
-    main.insertAdjacentHTML("beforeend", '<section class="panel vao"><h2>Xác thực 02 lớp</h2><p class="muted">Người sử dụng: ' + esc(toi.nguoi) + ".</p>" + (toi.coXt ?
-      '<p>Đang bật. Đổi điện thoại thì nhập mật khẩu để lấy mã QR mới; điện thoại cũ hết tác dụng.</p><form data-gui="doiXt">' + o("Mật khẩu hiện tại", '<input name="mk" type="password" required autocomplete="current-password">') + '<button class="btn line">Đổi điện thoại</button></form>' :
-      "<p>Chưa bật. Nên bật để người khác biết mật khẩu cũng không vào được.</p>" + '<div class="nut">' + nut("moXt", "Bật xác thực 02 lớp", "red") + "</div>") + "</section>");
+    main.insertAdjacentHTML("beforeend", '<section class="panel vao"><h2>Người sử dụng tài khoản</h2><p>' + esc(toi.nguoi) + '</p><p class="muted">Thay người thì báo UBKT Đảng ủy xã cấp lại mật khẩu để người mới khai lại.</p></section>');
   }
-  function thoat() { cho2 = null; sessionStorage.removeItem(KHO); nhapDo = false; dongHop(); veVao(); }
+  function thoat() { sessionStorage.removeItem(KHO); nhapDo = false; dongHop(); veVao(); }
   function dsMuc() {
     if (toi.vaiTro === "don_vi") return [["nhap", "Báo cáo tháng"], ["daGui", "Báo cáo đã gửi"]].concat(toi.mau[toi.donVi.loai].phanKy ? [["ky", "Báo cáo quý, năm"]] : []);
     var m = [["tienDo", "Bảng theo dõi"], ["tongHop", "Tổng hợp"], ["ky", "Báo cáo quý, năm"]];
@@ -157,7 +139,7 @@
     return toi.vaiTro === "quan_tri" ? m.concat([["taiKhoan", "Tài khoản"], ["donVi", "Đơn vị báo cáo"], ["quanTri", "Quản trị"], ["nhatKy", "Nhật ký"]]) : m;
   }
   function dau() {
-    $("toi").hidden = !toi; $("muc").hidden = !toi || toi.phaiDoi || toi.canKhai || toi.canXt;
+    $("toi").hidden = !toi; $("muc").hidden = !toi || toi.phaiDoi || toi.canKhai;
     if (!toi) return;
     $("toi").innerHTML = "<span><b>" + esc(toi.donVi ? toi.donVi.ten : toi.ten) + "</b>" + esc(toi.dm.vaiTro[toi.vaiTro]) + "</span>" + nut("thoat", "Đăng xuất", "line khong-in");
     $("muc").innerHTML = dsMuc().concat([["matKhau", "Đổi mật khẩu"]]).map(function (m) { return '<button type="button" data-muc="' + m[0] + '" aria-pressed="' + (m[0] === muc) + '">' + m[1] + "</button>"; }).join("");
@@ -592,7 +574,7 @@
         (tam.length ? '<p class="muted">' + tam.length + " tài khoản đang dùng mật khẩu tạm. Mật khẩu đã cấp không xem lại được; mất danh sách thì cấp lại. Cấp xong, tải được phiếu Word để gửi từng nơi.</p>" + '<div class="nut">' + nut("capLaiTam", "Cấp lại và xem mật khẩu tạm của " + tam.length + " tài khoản", "line nho") + "</div>" : "") +
         khung('<table class="ds"><thead><tr><th>Tài khoản</th><th>Người sử dụng</th><th>Vai trò</th><th>Tình trạng</th><th>Đăng nhập gần nhất</th><th></th></tr></thead><tbody>' + ch.taiKhoan.map(function (t) {
           var m = 'data-ma="' + esc(t.ma) + '"';
-          return "<tr><td>" + esc(t.ten) + "<small>" + esc(t.ma) + "</small></td><td>" + (t.nguoi ? esc(t.nguoi) : '<span class="muted">Chưa khai</span>') + "</td><td>" + toi.dm.vaiTro[t.vaiTro] + "</td><td>" + (!t.hoatDong ? '<span class="tag old">Đã khóa</span>' : !t.coMatKhau ? '<span class="tag none">Chưa cấp mật khẩu</span>' : t.phaiDoi ? '<span class="tag new">Đang dùng mật khẩu tạm</span>' : '<span class="tag ok">Đang dùng</span>') + (t.xt ? "<small>02 lớp: đã bật</small>" : "<small>02 lớp: chưa bật</small>") +
+          return "<tr><td>" + esc(t.ten) + "<small>" + esc(t.ma) + "</small></td><td>" + (t.nguoi ? esc(t.nguoi) : '<span class="muted">Chưa khai</span>') + "</td><td>" + toi.dm.vaiTro[t.vaiTro] + "</td><td>" + (!t.hoatDong ? '<span class="tag old">Đã khóa</span>' : !t.coMatKhau ? '<span class="tag none">Chưa cấp mật khẩu</span>' : t.phaiDoi ? '<span class="tag new">Đang dùng mật khẩu tạm</span>' : '<span class="tag ok">Đang dùng</span>') +
             "</td><td>" + (gio(t.lanCuoi) || "Chưa đăng nhập") + '</td><td><div class="viec">' + nut("suaTK", "Sửa", "line nho", m) + (t.ma === toi.ma ? "" : nut("capMot", "Cấp mật khẩu", "line nho", m)) + "</div></td></tr>";
         }).join("") + "</tbody></table>") + "</section>";
     });
@@ -660,12 +642,12 @@
         (cachDay(a.phLan, 183) ? '<p class="warn">' + (a.phLan ? "Lần thử đạt gần nhất đã quá 06 tháng: " + gio(a.phLan) + "." : "Chưa thử phục hồi lần nào.") + "</p>" : '<p class="muted">Lần thử đạt gần nhất: ' + gio(a.phLan) + ".</p>") +
         '<form data-gui="phucHoi"><div class="luoi">' + o("Tệp sao lưu", '<input name="tep" type="file" required accept=".ktgs">') + o("Mật khẩu của tệp", '<input name="mkTep" type="password" required autocomplete="off">') + oMk() + '</div><div class="nut"><button class="btn red">Thử phục hồi</button></div></form><div id="kq-ph"></div></section>' +
         '<section class="panel"><h2>Thiết lập an toàn</h2><form data-gui="anToan"><div class="luoi">' + o("Người kiểm tra nhật ký", '<select name="nguoiKiem">' + chon(kt, a.nguoiKiem, "Chưa giao") + "</select>", "Không phải người quản trị. Mỗi tháng kiểm tra một lần.") + "</div>" +
-        '<label class="chon"><input type="checkbox" name="xtDonVi"' + (a.xtDonVi ? " checked" : "") + '>Bắt buộc xác thực 02 lớp với cả đơn vị báo cáo</label><p class="muted">Tài khoản UBKT luôn phải bật. Với đơn vị, hướng dẫn xong rồi hãy chọn ô này; từ lần làm việc tiếp theo, đơn vị phải bật mới dùng được.</p><div class="nut"><button class="btn red">Lưu thiết lập</button></div></form>' +
+        '<div class="nut"><button class="btn red">Lưu thiết lập</button></div></form>' +
         '<h3 style="margin-top:22px">Tài khoản Google giữ dữ liệu</h3><p class="muted">Người giữ tài khoản này mở được toàn bộ Bảng tính, không qua phân quyền của trang. Dùng tài khoản của cơ quan, bật xác minh hai bước, chỉ mở khi có việc. Khi mở bằng quyền chỉnh sửa hoặc sửa thẳng Bảng tính, nhật ký có ghi lại; mở ở chế độ chỉ xem thì không ghi được.</p>' +
         (a.chiaSe == null ? "" : a.chiaSe > 1 ? '<p class="warn">Bảng tính đang chia sẻ đích danh cho ' + a.chiaSe + " tài khoản Google, kể cả chủ sở hữu. Chỉ nên để một tài khoản của cơ quan; gỡ bớt trong phần Chia sẻ của Bảng tính.</p>" : '<p class="muted">Bảng tính chưa chia sẻ đích danh cho tài khoản nào khác. Định kỳ mở phần Chia sẻ để kiểm tra thêm quyền truy cập chung vẫn ở mức Bị hạn chế.</p>') + "</section>" +
         '<section class="panel"><h2>Chuyển quyền quản trị</h2><p class="muted">Dùng khi thay đổi vị trí công tác. Người nhận phải đã đăng nhập và tự đổi mật khẩu. Sau khi chuyển, đồng chí chỉ còn quyền xem và tổng hợp.</p><form data-gui="chuyen"><div class="luoi">' +
         o("Người nhận quyền", '<select name="den" required>' + chon(cb, "", "Chọn tài khoản") + "</select>") + oMk("Mật khẩu của đồng chí") + '</div><div class="nut"><button class="btn red">Chuyển quyền</button></div></form></section>' +
-        '<section class="panel"><h2>Mã khôi phục</h2><p class="muted">Dùng để giao quyền quản trị cho người khác khi người quản trị đột xuất không còn đăng nhập được, kể cả khi mất điện thoại xác thực. In ra, niêm phong và lưu tại cơ quan. Tạo mã mới thì mã cũ hết tác dụng.</p><form data-gui="maKP"><div class="luoi">' +
+        '<section class="panel"><h2>Mã khôi phục</h2><p class="muted">Dùng để giao quyền quản trị cho người khác khi người quản trị đột xuất không còn đăng nhập được. In ra, niêm phong và lưu tại cơ quan. Tạo mã mới thì mã cũ hết tác dụng.</p><form data-gui="maKP"><div class="luoi">' +
         oMk("Mật khẩu của đồng chí") + '</div><div class="nut"><button class="btn line">Tạo mã khôi phục</button></div></form></section>';
     });
   }
@@ -700,8 +682,6 @@
     moKhoiPhuc: function () { dongHop(); veKhoiPhuc(); }, veVao: veVao,
     thoat: function () { if (nhapDo && !window.confirm("Số liệu vừa nhập chưa gửi và chưa lưu nháp. Vẫn đăng xuất?")) return; goi("dangXuat").catch(function () {}); toi = null; thoat(); },
     taiLai: function () { moMuc(muc); }, moLai: function () { nhanPhien(toi); },
-    matMay: function () { moHop('<h2 id="hop-h">Mất hoặc đổi điện thoại</h2><p>Liên hệ người quản trị của UBKT Đảng ủy xã để được cấp lại mật khẩu tạm. Đăng nhập bằng mật khẩu tạm rồi bật lại xác thực 02 lớp trên điện thoại mới.</p><p class="muted" style="margin-top:10px">Người quản trị thì dùng mã khôi phục đã niêm phong.</p><div class="nut">' + nut("dong", "Đóng", "red") + "</div>"); },
-    moXt: function (b) { cho(b, goi("batDauXt")).then(veBatXt).catch(function (e) { if (toi) hienLoi(b.closest("section"), e); }); },
     phucHoiThat: function (b) {
       if (!tepMo || !window.confirm("Bổ sung vào trang các dòng đang thiếu so với bản sao lưu? Đơn vị, báo cáo đã xóa trước đây cũng sẽ có lại.")) return;
       cho(b, goi("phucHoi", tepMo)).then(function (r) { tepMo = null; $("kq-ph").innerHTML = '<p class="muted" style="margin-top:16px"><b>' + (r.length ? "Đã bổ sung: " + r.map(function (x) { return x[1] + " dòng " + TEN_BANG[x[0]].toLowerCase(); }).join(", ") + ". Tài khoản bổ sung đang khóa, cần mở và cấp mật khẩu." : "Trang không thiếu dòng nào so với bản sao lưu.") + "</b></p>"; }).catch(function (e) { if (toi) hienLoi($("kq-ph"), e); });
@@ -745,12 +725,9 @@
   };
   function haiKhop(f, ma) { var m = f.moi.value !== f.lai.value ? "Hai lần nhập mật khẩu mới không giống nhau." : yeuMatKhau(ma, f.moi.value); if (m) throw new Error(m); }
   var GUI = {
-    vao: function (f) { return bam(f.ma.value, f.mk.value).then(function (k) { var d = { ma: f.ma.value, khoa: k, may: localStorage.getItem(KHO_MAY + f.ma.value.trim().toLowerCase()) || "" }; return goi("dangNhap", d).then(nhanPhien, function (e) { if (e.ma !== "can_ma") throw e; cho2 = d; veMa(); }); }); },
-    ma2: function (f) { return cho2 ? goi("dangNhap", { ma: cho2.ma, khoa: cho2.khoa, otp: f.otp.value, nho: f.nho.checked }).then(nhanPhien) : veVao(); },
+    vao: function (f) { return bam(f.ma.value, f.mk.value).then(function (k) { return goi("dangNhap", { ma: f.ma.value, khoa: k }); }).then(nhanPhien); },
     khai: function (f) { return goi("khaiNguoi", { hoTen: f.hoTen.value, chucVu: f.chucVu.value }).then(nhanPhien); },
-    batXt: function (f) { return goi("batXt", { otp: f.otp.value }).then(function (h) { nhanPhien(h); bao("Đã bật xác thực 02 lớp."); }); },
-    doiXt: function (f) { return bam(toi.ma, f.mk.value).then(function (k) { return goi("batDauXt", { khoa: k }); }).then(veBatXt); },
-    anToan: function (f) { return goi("luuAnToan", { nguoiKiem: f.nguoiKiem.value, xtDonVi: f.xtDonVi.checked }).then(function () { bao("Đã lưu thiết lập an toàn."); return veQuanTri(); }); },
+    anToan: function (f) { return goi("luuAnToan", { nguoiKiem: f.nguoiKiem.value }).then(function () { bao("Đã lưu thiết lập an toàn."); return veQuanTri(); }); },
     xacNhanNk: function (f) { return goi("xacNhanNk", { ghiChu: f.ghiChu.value }).then(function () { bao("Đã ghi nhận lần kiểm tra."); return veNhatKy(); }); },
     saoLuu: function (f) {
       var mk = f.tep1.value; if (mk !== f.tep2.value) throw new Error("Hai lần nhập mật khẩu tệp không giống nhau."); if (mk.length < 12) throw new Error("Mật khẩu tệp cần ít nhất 12 ký tự."); if (mk === f.mk.value) throw new Error("Mật khẩu tệp phải khác mật khẩu đăng nhập.");
