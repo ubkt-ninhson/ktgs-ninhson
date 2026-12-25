@@ -49,7 +49,7 @@
         '<w:tbl><w:tblPr><w:tblW w:w="9355" w:type="dxa"/><w:tblBorders>' + vien + '</w:tblBorders><w:tblLayout w:type="fixed"/><w:tblCellMar><w:top w:w="100" w:type="dxa"/><w:left w:w="120" w:type="dxa"/><w:bottom w:w="100" w:type="dxa"/><w:right w:w="120" w:type="dxa"/></w:tblCellMar></w:tblPr><w:tblGrid><w:gridCol w:w="2700"/><w:gridCol w:w="6655"/></w:tblGrid>' + dong + "</w:tbl>" +
         p(r("Cách dùng", { d: 1 }), "both", cach(240)) + [
           "1. Mở địa chỉ trang, nhập đúng tên đăng nhập và mật khẩu tạm, kể cả dấu gạch nối. Nhập sai 5 lần thì tài khoản tạm khóa 15 phút.",
-          "2. Lần đăng nhập đầu, hệ thống yêu cầu đổi mật khẩu. Mật khẩu mới có ít nhất 8 ký tự, gồm cả chữ và số, không chứa tên đăng nhập.",
+          "2. Lần đăng nhập đầu, hệ thống yêu cầu đổi mật khẩu, rồi khai họ tên, chức vụ người sử dụng. Mật khẩu mới có ít nhất 8 ký tự, gồm cả chữ và số, không chứa tên đăng nhập.",
           "3. Phiếu này chỉ dành cho nơi có tên ở trên. Không chuyển tiếp, không gửi vào nhóm chung; đổi mật khẩu xong thì hủy phiếu.",
           "4. Quên mật khẩu hoặc đăng nhập không được thì liên hệ Ủy ban Kiểm tra Đảng ủy xã để được cấp lại."
         ].map(function (c) { return p(r(c), "both", CACH + LUI); }).join("");
