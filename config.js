@@ -23,7 +23,7 @@ window.APP_CONFIG = {
 
   // 4. Hệ thống báo cáo có đăng nhập: dán link ứng dụng web Apps Script (kết thúc bằng /exec).
   // Link này không phải mật khẩu; người không có tài khoản không đọc được số liệu.
-  BAO_CAO_API_URL: "https://script.google.com/macros/s/AKfycbz3pAfC7IAzXP1zVBPeClEDMJF8T8fw7kwTCYRJAroq-dQkga3dTGxAOySEEV3Z0FoX/exec",
+  BAO_CAO_API_URL: "https://script.google.com/macros/s/AKfycbwgjIrCJ_vTqcsA6L20Kg12Gu_sAtCyg4gQHXX9S7vxp4cxb2mPVT5hLOY2POSdToqz/exec",
 
   // Số ngày gắn nhãn "Mới cập nhật" tính từ updated_at
   SO_NGAY_MOI: 14,
