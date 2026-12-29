@@ -150,3 +150,14 @@ textarea { font: inherit; color: inherit; }
 .dem + .muted, .dem + .warn { margin-top: 16px; }
 @media (min-width: 901px) { .muc-bao .tabs button { padding-inline: 10px; } .muc-bao .ve-chu { margin-right: 4px; padding-right: 12px; } }
 .vao + .vao { margin-top: 0; }
+
+/* Báo cáo từng chi bộ của đảng ủy trực thuộc */
+.so .con th { padding-left: 24px; font-weight: 400; }
+.mot-cb { margin-top: 14px; padding: 16px; border: 1px solid var(--line); border-radius: 12px; }
+.mot-cb > h3 { color: var(--red); }
+#tinh-cb { min-width: 860px; }
+.bc #chi-bo > .frame.trong { overflow-x: auto; }
+.ds-cb { margin-top: 16px; padding: 14px 16px; border: 1px solid var(--line); border-radius: 12px; }
+.ds-cb legend { padding: 0 6px; font-weight: 600; }
+.dong-cb { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 16px; margin-top: 8px; }
+.dong-cb > input { flex: 1 1 260px; min-height: 44px; padding: 8px 12px; border: 1px solid var(--edge); border-radius: 8px; font: inherit; }
