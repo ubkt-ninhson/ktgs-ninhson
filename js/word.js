@@ -19,7 +19,15 @@
     return D + "<w:footnotes" + W + ">" + ke(-1, "separator", "separator") + ke(0, "continuationSeparator", "continuationSeparator") +
       chuThich.map(function (c, i) { return '<w:footnote w:id="' + (i + 1) + '">' + p("<w:r><w:rPr>" + '<w:sz w:val="22"/>' + SO_TREN + "</w:rPr><w:footnoteRef/></w:r>" + r(" " + c, { co: 11 }), "both") + "</w:footnote>"; }).join("") + "</w:footnotes>";
   }
+  /** Bảng số liệu trong văn bản. b: { rong, cot, dong: [{ d: đậm, o: [...] }] }; dòng tiêu đề lặp lại khi sang trang. */
+  function bangSo(b) {
+    var vien = ["top", "left", "bottom", "right", "insideH", "insideV"].map(function (c) { return "<w:" + c + ' w:val="single" w:sz="4" w:space="0" w:color="auto"/>'; }).join("");
+    var hang = function (ds, dam, dau) { return "<w:tr><w:trPr><w:cantSplit/>" + (dau ? "<w:tblHeader/>" : "") + "</w:trPr>" + ds.map(function (c, i) { return o(b.rong[i], p(r(c, { d: dam }), dau || i !== 1 ? "center" : "left", '<w:spacing w:before="40" w:after="40"/>')); }).join("") + "</w:tr>"; };
+    return '<w:p><w:pPr><w:keepNext/><w:spacing w:before="0" w:after="0" w:line="120" w:lineRule="exact"/></w:pPr></w:p><w:tbl><w:tblPr><w:tblW w:w="' + b.rong.reduce(function (s, n) { return s + n; }, 0) + '" w:type="dxa"/><w:tblBorders>' + vien + '</w:tblBorders><w:tblLayout w:type="fixed"/><w:tblCellMar><w:left w:w="50" w:type="dxa"/><w:right w:w="50" w:type="dxa"/></w:tblCellMar></w:tblPr><w:tblGrid>' +
+      b.rong.map(function (n) { return '<w:gridCol w:w="' + n + '"/>'; }).join("") + "</w:tblGrid>" + hang(b.cot, 1, true) + b.dong.map(function (d) { return hang(d.o, d.d); }).join("") + "</w:tbl>";
+  }
   function than(o) {
+    if (o[0] === "bang") return bangSo(o[1]);
     if (o[0] === "cham") return p('<w:r><w:tab/></w:r>', "left", '<w:tabs><w:tab w:val="right" w:leader="dot" w:pos="9355"/></w:tabs>' + CACH + LUI);
     if (o[0] === "p") return p(o[2] ? coChuThich(o) : r(o[1]), "both", CACH + LUI);
     return p(r(o[1], CAP[o[0]]), "both", "<w:keepNext/>" + CACH + LUI + "");
