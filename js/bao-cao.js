@@ -663,16 +663,17 @@
     EXCEL.tai(trang, "tong-hop-ktgs-" + tu + (tu === den ? "" : "-den-" + den));
   }
   /* ---------- Chương trình năm, cảnh báo tiến độ ---------- */
-  var ctNam = "", ctLoc = "", ctX = null, ctSua = null, MAU_MUC = { khong_co: "none", xong: "ok", dung: "ok", sap: "new", chua_ct: "none", thieu_bc: "none", cham: "old", nguy_co: "old", khong: "old" };
+  var ctNam = "", ctThem = 0, ctLoc = "", ctX = null, ctSua = null, MAU_MUC = { khong_co: "none", xong: "ok", dung: "ok", sap: "new", chua_ct: "none", thieu_bc: "none", cham: "old", nguy_co: "old", khong: "old" };
   var LOC_CT = { can: ["Cần đôn đốc", ["sap", "cham", "nguy_co", "khong"]], cham: ["Chậm, không hoàn thành chỉ tiêu", ["cham", "nguy_co", "khong"]], thieu: ["Chưa đủ căn cứ", ["thieu_bc"]], chua: ["Chưa nhập chương trình", ["chua_ct"]] };
   function theMuc(m, chu) { return '<span class="tag ' + MAU_MUC[m] + '">' + ctX.muc[m] + "</span>" + (chu ? "<small>" + esc(chu) + "</small>" : ""); }
-  function dsNam() { var n = Math.max(2027, namBaoCao()), ra = {}, i; for (i = 2027; i <= n + 1; i++) ra[i] = "Năm " + i; return ra; }
+  /** Danh sách năm do máy chủ trả; năm vừa bấm Thêm năm được giữ hẳn khi đã lưu chương trình của năm đó. */
+  function dsNam(x) { var ra = {}, i, m = x.dsNam[x.dsNam.length - 1]; x.dsNam.forEach(function (n) { ra[n] = "Năm " + n; }); if (toi.vaiTro === "don_vi") ra[x.nam] = "Năm " + x.nam; else for (i = m + 1; i <= Math.max(ctThem, x.nam); i++) ra[i] = "Năm " + i; return ra; }
   /** Câu cảnh báo máy chủ tính lúc đăng nhập, hiện ở trang đầu của từng loại tài khoản. */
   function cauCanhBao() { return toi.canhBao ? '<div class="' + (toi.canhBao.nang ? "warn" : "warn nhe") + ' canh-ct khong-in"><span>' + esc(toi.canhBao.chu) + "</span>" + nut("moCt", "Xem chương trình năm", "line nho") + "</div>" : ""; }
   function veCt() {
-    ctSua = null; ctNam = ctNam || String(Math.max(2027, namBaoCao()));
+    ctSua = null; ctNam = ctNam || String(namBaoCao());
     return goi("tienDoNam", { nam: Number(ctNam) }).then(function (x) {
-      ctX = x; var chonNam = o("Năm chương trình", '<select data-doi="ctNam">' + chon(dsNam(), ctNam) + "</select>");
+      ctX = x; var chonNam = o("Năm chương trình", '<select data-doi="ctNam">' + chon(dsNam(x), ctNam) + "</select>") + (x.nhap ? nut("themNam", "Thêm năm") : "");
       if (toi.vaiTro === "don_vi") {
         var d = x.dong[0]; main.innerHTML = '<section class="panel"><div class="loc">' + chonNam + "</div>" + (d.co ? "<h2>Chương trình kiểm tra, giám sát năm " + x.nam + "</h2>" + chiTietCt(d) : '<p class="empty">UBKT Đảng ủy xã chưa nhập chương trình năm ' + x.nam + " của đơn vị.</p>") + "</section>"; return;
       }
@@ -899,6 +900,7 @@
       if (!ds.length) return bao("Các đơn vị đã gửi đủ.");
       navigator.clipboard.writeText("Các đơn vị chưa gửi báo cáo tháng " + thang(ky) + ":\n" + ds.map(function (d, i) { return (i + 1) + ". " + d.ten; }).join("\n")).then(function () { bao("Đã chép " + ds.length + " đơn vị, dán vào tin nhắn để nhắc."); }, function () { bao("Trình duyệt không cho chép."); });
     },
+    themNam: function () { var ds = Object.keys(dsNam(ctX)); ctThem = Number(ds[ds.length - 1]) + 1; if (ctThem > 2099) { ctThem = 2099; return bao("Không thêm được năm nữa."); } ctNam = String(ctThem); moMuc("ct"); bao("Đã thêm năm " + ctNam + ". Nhập chương trình của ít nhất một đơn vị để giữ năm này."); },
     moCt: function () { ctNam = ""; ctLoc = ""; moMuc("ct"); }, xuatCt: xuatCt, chepCham: chepCham,
     xemCt: function (b) { var d = dongCt(b.dataset.ma); moHop('<h2 id="hop-h">' + esc(d.ten) + "</h2><p>Chương trình kiểm tra, giám sát năm " + ctX.nam + "</p>" + chiTietCt(d) + '<div class="nut khong-in">' + nut("in", "In") + nut("dong", "Đóng") + "</div>", true); },
     suaCt: function (b) { veNhapCt(dongCt(b.dataset.ma)); }, boCt: function () { moMuc("ct"); },
